@@ -1,0 +1,1 @@
+# ADOXA-QL-SHOPI

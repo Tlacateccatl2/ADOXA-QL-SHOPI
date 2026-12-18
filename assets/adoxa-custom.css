@@ -1,0 +1,1175 @@
+/* ==========================================================================
+   Adoxa — A Life in Weeks | Architectural Gallery Visual System
+   All custom styles are scoped under .adoxa-* and .adoxa-theme so Dawn
+   theme upgrades remain clean and native Shopify mechanics stay untouched.
+   ========================================================================== */
+
+:root {
+  --adoxa-canvas: #F8F7F4;
+  --adoxa-surface: #FFFFFF;
+  --adoxa-surface-warm: #F1EFE9;
+  --adoxa-ink: #141414;
+  --adoxa-muted: #66625B;
+  --adoxa-border: #E6E2D8;
+  --adoxa-border-strong: #CFC9BC;
+  --adoxa-dark: #0E1114;
+  --adoxa-dark-elevated: #171B20;
+  --adoxa-dark-border: rgba(248, 247, 244, 0.14);
+  --adoxa-dark-muted: rgba(248, 247, 244, 0.68);
+  --adoxa-accent: #C2593F;
+  --adoxa-radius-sm: 2px;
+  --adoxa-radius-md: 4px;
+  --adoxa-track-eyebrow: 0.14em;
+  --adoxa-font-sans: var(--font-body-family, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  --adoxa-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Base Canvas & Zero Horizontal Overflow Guard
+   ========================================================================== */
+html {
+  overflow-x: clip;
+}
+
+body.adoxa-theme {
+  background-color: var(--adoxa-canvas);
+  color: var(--adoxa-ink);
+  font-family: var(--adoxa-font-sans);
+  letter-spacing: 0.01em;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.adoxa-section {
+  background-color: var(--adoxa-canvas);
+  color: var(--adoxa-ink);
+  overflow-x: clip;
+}
+
+.adoxa-container {
+  width: 100%;
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+  box-sizing: border-box;
+}
+
+@media screen and (min-width: 750px) {
+  .adoxa-container {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}
+
+/* Architectural Typography Helpers
+   ========================================================================== */
+.adoxa-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: var(--adoxa-track-eyebrow);
+  text-transform: uppercase;
+  color: var(--adoxa-muted);
+}
+
+.adoxa-eyebrow--light {
+  color: var(--adoxa-dark-muted);
+}
+
+.adoxa-eyebrow--accent {
+  color: var(--adoxa-accent);
+}
+
+.adoxa-section-header {
+  max-width: 680px;
+  margin-bottom: 40px;
+}
+
+.adoxa-section-header--center {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.adoxa-section-title {
+  margin: 12px 0 14px;
+  font-size: clamp(26px, 3.4vw, 38px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--adoxa-ink);
+}
+
+.adoxa-section-subtitle {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--adoxa-muted);
+}
+
+/* Sharp Minimal Buttons (2px radius)
+   ========================================================================== */
+.adoxa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 13px 24px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: var(--adoxa-radius-sm);
+  border: 1px solid var(--adoxa-ink);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.adoxa-btn--primary {
+  background-color: var(--adoxa-ink);
+  color: var(--adoxa-canvas);
+  border-color: var(--adoxa-ink);
+}
+
+.adoxa-btn--primary:hover {
+  background-color: #292929;
+  border-color: #292929;
+  color: var(--adoxa-canvas);
+}
+
+.adoxa-btn--secondary {
+  background-color: transparent;
+  color: var(--adoxa-ink);
+  border-color: var(--adoxa-border-strong);
+}
+
+.adoxa-btn--secondary:hover {
+  border-color: var(--adoxa-ink);
+  background-color: rgba(20, 20, 20, 0.04);
+}
+
+.adoxa-btn--light {
+  background-color: var(--adoxa-canvas);
+  color: var(--adoxa-dark);
+  border-color: var(--adoxa-canvas);
+}
+
+.adoxa-btn--light:hover {
+  background-color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+.adoxa-btn--full {
+  width: 100%;
+}
+
+/* Clean Minimal Header & Footer Refinements (Dawn Scoped)
+   ========================================================================== */
+body.adoxa-theme .announcement-bar-section .announcement-bar__message {
+  font-size: 11px;
+  letter-spacing: var(--adoxa-track-eyebrow);
+  text-transform: uppercase;
+  padding: 9px 12px;
+}
+
+body.adoxa-theme .header-wrapper {
+  background-color: var(--adoxa-canvas);
+  border-bottom: 1px solid var(--adoxa-border);
+}
+
+body.adoxa-theme .header__heading-link .h2,
+body.adoxa-theme .header__heading-link span {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--adoxa-ink);
+}
+
+body.adoxa-theme .header__menu-item {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: var(--adoxa-track-eyebrow);
+  text-transform: uppercase;
+  color: var(--adoxa-muted);
+}
+
+body.adoxa-theme .header__menu-item:hover,
+body.adoxa-theme .header__active-menu-item {
+  color: var(--adoxa-ink);
+  text-underline-offset: 6px;
+}
+
+body.adoxa-theme .footer {
+  background-color: var(--adoxa-canvas);
+  border-top: 1px solid var(--adoxa-border);
+}
+
+body.adoxa-theme .footer-block__heading {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: var(--adoxa-track-eyebrow);
+  text-transform: uppercase;
+  color: var(--adoxa-ink);
+}
+
+body.adoxa-theme .footer__content-bottom {
+  border-top: 1px solid var(--adoxa-border);
+}
+
+body.adoxa-theme .footer__copyright,
+body.adoxa-theme .policies li a {
+  font-size: 12px;
+  color: var(--adoxa-muted);
+}
+
+/* Native Dawn Product Page Polish (Preserving All Native Mechanics)
+   ========================================================================== */
+body.adoxa-theme .product__text.caption-with-letter-spacing {
+  font-size: 11px;
+  letter-spacing: var(--adoxa-track-eyebrow);
+  color: var(--adoxa-muted);
+}
+
+body.adoxa-theme .product__title h1 {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--adoxa-ink);
+}
+
+body.adoxa-theme .product-form__input--pill input[type='radio'] + label {
+  border-radius: var(--adoxa-radius-sm);
+  border-color: var(--adoxa-border-strong);
+  background-color: var(--adoxa-surface);
+  color: var(--adoxa-ink);
+  font-size: 13px;
+  padding: 10px 16px;
+}
+
+body.adoxa-theme .product-form__input--pill input[type='radio']:checked + label {
+  background-color: var(--adoxa-ink);
+  border-color: var(--adoxa-ink);
+  color: var(--adoxa-canvas);
+}
+
+body.adoxa-theme .product-form__submit.button {
+  border-radius: var(--adoxa-radius-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 500;
+  min-height: 50px;
+}
+
+body.adoxa-theme .shopify-payment-button__button {
+  border-radius: var(--adoxa-radius-sm) !important;
+  min-height: 48px;
+}
+
+body.adoxa-theme .product__media-wrapper .product-media-container {
+  border: 1px solid var(--adoxa-border);
+  border-radius: var(--adoxa-radius-md);
+  background-color: var(--adoxa-surface);
+}
+
+/* Cart Drawer & /cart Line Item Properties Readability
+   ========================================================================== */
+body.adoxa-theme .cart-item__details dl {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  background-color: var(--adoxa-surface-warm);
+  border: 1px solid var(--adoxa-border);
+  border-radius: var(--adoxa-radius-sm);
+}
+
+body.adoxa-theme .cart-item__details dl .product-option {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  margin-top: 3px;
+  color: var(--adoxa-ink);
+}
+
+body.adoxa-theme .cart-item__details dl .product-option:first-child {
+  margin-top: 0;
+}
+
+body.adoxa-theme .cart-item__details dl .product-option dt {
+  color: var(--adoxa-muted);
+  font-weight: 500;
+}
+
+body.adoxa-theme .cart-item__details dl .product-option dd {
+  margin: 0;
+  font-weight: 500;
+  color: var(--adoxa-ink);
+  word-break: break-word;
+}
+
+/* ==========================================================================
+   Personalization Fields Widget (templates/product.personalized.json ONLY)
+   Mobile-first: ALL inputs >= 16px to prevent iOS Safari auto-zoom.
+   ========================================================================== */
+.adoxa-personalize-box {
+  margin: 20px 0 22px;
+  padding: 20px;
+  background-color: var(--adoxa-surface);
+  border: 1px solid var(--adoxa-border);
+  border-radius: var(--adoxa-radius-md);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+}
+
+.adoxa-personalize-header {
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--adoxa-border);
+}
+
+.adoxa-personalize-sub {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--adoxa-muted);
+}
+
+.adoxa-field-group {
+  margin-bottom: 16px;
+  min-width: 0;
+}
+
+.adoxa-field-group:last-of-type {
+  margin-bottom: 16px;
+}
+
+.adoxa-field-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media screen and (min-width: 520px) {
+  .adoxa-field-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+.adoxa-label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: var(--adoxa-track-eyebrow);
+  text-transform: uppercase;
+  color: var(--adoxa-ink);
+}
+
+.adoxa-required {
+  color: var(--adoxa-accent);
+  font-weight: 700;
+}
+
+.adoxa-optional {
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--adoxa-muted);
+  font-size: 12px;
+}
+
+/* Strictly >= 16px font-size on all inputs to prevent iOS Safari auto-zoom */
+.adoxa-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  font-family: var(--adoxa-font-sans);
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--adoxa-ink);
+  background-color: var(--adoxa-canvas);
+  border: 1px solid var(--adoxa-border-strong);
+  border-radius: var(--adoxa-radius-sm);
+  box-sizing: border-box;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.adoxa-input::placeholder {
+  color: #9A958C;
+  font-size: 15px;
+}
+
+.adoxa-input:focus {
+  outline: none;
+  border-color: var(--adoxa-ink);
+  background-color: var(--adoxa-surface);
+  box-shadow: 0 0 0 1px var(--adoxa-ink);
+}
+
+.adoxa-input[aria-invalid='true'] {
+  border-color: var(--adoxa-accent);
+  box-shadow: 0 0 0 1px var(--adoxa-accent);
+}
+
+.adoxa-helper {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--adoxa-muted);
+}
+
+.adoxa-error {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--adoxa-accent);
+}
+
+.adoxa-error[hidden] {
+  display: none;
+}
+
+.adoxa-pill-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.adoxa-pill {
+  position: relative;
+  display: block;
+  margin: 0;
+  cursor: pointer;
+}
+
+.adoxa-pill input[type='radio'] {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  pointer-events: none;
+  font-size: 16px;
+}
+
+.adoxa-pill span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 10px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--adoxa-ink);
+  background-color: var(--adoxa-canvas);
+  border: 1px solid var(--adoxa-border-strong);
+  border-radius: var(--adoxa-radius-sm);
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.adoxa-pill small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 400;
+  opacity: 0.72;
+}
+
+.adoxa-pill input[type='radio']:checked + span {
+  background-color: var(--adoxa-dark);
+  border-color: var(--adoxa-dark);
+  color: var(--adoxa-canvas);
+}
+
+.adoxa-pill input[type='radio']:focus-visible + span {
+  outline: 2px solid var(--adoxa-ink);
+  outline-offset: 2px;
+}
+
+.adoxa-preview-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 14px;
+  background-color: var(--adoxa-dark);
+  color: var(--adoxa-canvas);
+  border-radius: var(--adoxa-radius-sm);
+}
+
+.adoxa-preview-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: var(--adoxa-track-eyebrow);
+  text-transform: uppercase;
+  color: var(--adoxa-dark-muted);
+}
+
+.adoxa-preview-code {
+  font-family: var(--adoxa-font-mono);
+  font-size: 12.5px;
+  line-height: 1.45;
+  letter-spacing: 0.06em;
+  color: var(--adoxa-canvas);
+  word-break: break-word;
+}
+
+.adoxa-preview-meta {
+  font-size: 11.5px;
+  color: var(--adoxa-dark-muted);
+}
+
+/* ==========================================================================
+   Product Trust & Delivery Block (Below Buy Buttons on BOTH templates)
+   ========================================================================== */
+.adoxa-trust-block {
+  margin-top: 18px;
+  padding: 16px 18px;
+  background-color: var(--adoxa-surface);
+  border: 1px solid var(--adoxa-border);
+  border-radius: var(--adoxa-radius-md);
+}
+
+.adoxa-trust-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.adoxa-trust-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.adoxa-trust-icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: var(--adoxa-ink);
+}
+
+.adoxa-trust-text {
+  min-width: 0;
+}
+
+.adoxa-trust-title {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--adoxa-ink);
+  line-height: 1.35;
+}
+
+.adoxa-trust-desc {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--adoxa-muted);
+}
+
+.adoxa-trust-payments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--adoxa-border);
+}
+
+.adoxa-pay-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--adoxa-ink);
+  background-color: var(--adoxa-canvas);
+  border: 1px solid var(--adoxa-border);
+  border-radius: var(--adoxa-radius-sm);
+}
+
+/* ==========================================================================
+   Homepage Section 1: Split Gallery Hero (sections/adoxa-hero.liquid)
+   ========================================================================== */
+.adoxa-hero {
+  padding: 44px 0 56px;
+  border-bottom: 1px solid var(--adoxa-border);
+}
+
+@media screen and (min-width: 990px) {
+  .adoxa-hero {
+    padding: 72px 0 84px;
+  }
+}
+
+.adoxa-hero__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+@media screen and (min-width: 990px) {
+  .adoxa-hero__grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 64px;
+  }
+}
+
+.adoxa-hero__title {
+  margin: 16px 0 20px;
+  font-size: clamp(34px, 5vw, 56px);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: var(--adoxa-ink);
+}
+
+.adoxa-hero__subcopy {
+  margin: 0 0 28px;
+  max-width: 520px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--adoxa-muted);
+}
+
+.adoxa-hero__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media screen and (min-width: 520px) {
+  .adoxa-hero__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+.adoxa-hero__specs {
+  margin: 24px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--adoxa-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  list-style: none;
+  padding-left: 0;
+}
+
+.adoxa-hero__specs li {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--adoxa-muted);
+}
+
+.adoxa-hero__media {
+  position: relative;
+  background-color: var(--adoxa-surface-warm);
+  border: 1px solid var(--adoxa-border);
+  border-radius: var(--adoxa-radius-md);
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+}
+
+.adoxa-hero__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.adoxa-hero__caption {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  padding: 10px 14px;
+  background-color: rgba(14, 17, 20, 0.88);
+  color: var(--adoxa-canvas);
+  border-radius: var(--adoxa-radius-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  letter-spacing: var(--adoxa-track-eyebrow);
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Homepage Section 2: Local Shipping Bar (sections/adoxa-local-shipping-bar.liquid)
+   ========================================================================== */
+.adoxa-shipping-bar {
+  background-color: var(--adoxa-surface);
+  border-bottom: 1px solid var(--adoxa-border);
+  padding: 26px 0;
+}
+
+.adoxa-shipping-bar__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media screen and (min-width: 600px) {
+  .adoxa-shipping-bar__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .adoxa-shipping-bar__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+.adoxa-shipping-bar__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.adoxa-shipping-bar__icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  color: var(--adoxa-ink);
+}
+
+.adoxa-shipping-bar__title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--adoxa-ink);
+  line-height: 1.35;
+}
+
+.adoxa-shipping-bar__text {
+  margin: 3px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--adoxa-muted);
+}
+
+/* ==========================================================================
+   Homepage Section 3: Edition Comparison (sections/adoxa-edition-compare.liquid)
+   ========================================================================== */
+.adoxa-editions {
+  padding: 64px 0;
+  border-bottom: 1px solid var(--adoxa-border);
+}
+
+@media screen and (min-width: 990px) {
+  .adoxa-editions {
+    padding: 88px 0;
+  }
+}
+
+.adoxa-editions__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media screen and (min-width: 820px) {
+  .adoxa-editions__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+}
+
+.adoxa-edition-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--adoxa-radius-md);
+  overflow: hidden;
+  border: 1px solid var(--adoxa-border);
+  background-color: var(--adoxa-surface);
+  color: var(--adoxa-ink);
+}
+
+.adoxa-edition-card--dark {
+  background-color: var(--adoxa-dark);
+  border-color: var(--adoxa-dark);
+  color: var(--adoxa-canvas);
+}
+
+.adoxa-edition-card__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background-color: var(--adoxa-surface-warm);
+  overflow: hidden;
+  border-bottom: 1px solid var(--adoxa-border);
+}
+
+.adoxa-edition-card--dark .adoxa-edition-card__media {
+  background-color: var(--adoxa-dark-elevated);
+  border-bottom-color: var(--adoxa-dark-border);
+}
+
+.adoxa-edition-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.adoxa-edition-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 28px 24px 30px;
+}
+
+@media screen and (min-width: 750px) {
+  .adoxa-edition-card__body {
+    padding: 34px 32px 36px;
+  }
+}
+
+.adoxa-edition-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.adoxa-edition-card__price {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--adoxa-muted);
+}
+
+.adoxa-edition-card--dark .adoxa-edition-card__price {
+  color: var(--adoxa-dark-muted);
+}
+
+.adoxa-edition-card__title {
+  margin: 12px 0 10px;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: inherit;
+}
+
+.adoxa-edition-card__desc {
+  margin: 0 0 20px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--adoxa-muted);
+}
+
+.adoxa-edition-card--dark .adoxa-edition-card__desc {
+  color: var(--adoxa-dark-muted);
+}
+
+.adoxa-edition-card__list {
+  list-style: none;
+  margin: 0 0 26px;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--adoxa-border);
+  display: grid;
+  gap: 10px;
+  flex: 1;
+}
+
+.adoxa-edition-card--dark .adoxa-edition-card__list {
+  border-top-color: var(--adoxa-dark-border);
+}
+
+.adoxa-edition-card__list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.adoxa-edition-card__list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  background-color: var(--adoxa-accent);
+  border-radius: 1px;
+}
+
+/* ==========================================================================
+   Homepage Section 4: 3-Tier Physical Showcase (sections/adoxa-tier-showcase.liquid)
+   ========================================================================== */
+.adoxa-tiers {
+  padding: 64px 0;
+  border-bottom: 1px solid var(--adoxa-border);
+}
+
+@media screen and (min-width: 990px) {
+  .adoxa-tiers {
+    padding: 88px 0;
+  }
+}
+
+.adoxa-tiers__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media screen and (min-width: 820px) {
+  .adoxa-tiers__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+.adoxa-tier-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--adoxa-surface);
+  border: 1px solid var(--adoxa-border);
+  border-radius: var(--adoxa-radius-md);
+  overflow: hidden;
+}
+
+.adoxa-tier-card--featured {
+  border-color: var(--adoxa-ink);
+}
+
+.adoxa-tier-card__badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: 5px 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: var(--adoxa-track-eyebrow);
+  text-transform: uppercase;
+  background-color: var(--adoxa-dark);
+  color: var(--adoxa-canvas);
+  border-radius: var(--adoxa-radius-sm);
+}
+
+.adoxa-tier-card__media {
+  aspect-ratio: 4 / 5;
+  background-color: var(--adoxa-surface-warm);
+  border-bottom: 1px solid var(--adoxa-border);
+  overflow: hidden;
+}
+
+.adoxa-tier-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.adoxa-tier-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 24px 22px 26px;
+}
+
+.adoxa-tier-card__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.adoxa-tier-card__price {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--adoxa-ink);
+}
+
+.adoxa-tier-card__title {
+  margin: 10px 0 8px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--adoxa-ink);
+}
+
+.adoxa-tier-card__desc {
+  margin: 0 0 18px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--adoxa-muted);
+}
+
+.adoxa-tier-card__specs {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--adoxa-border);
+  display: grid;
+  gap: 8px;
+  flex: 1;
+}
+
+.adoxa-tier-card__specs li {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--adoxa-muted);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.adoxa-tier-card__specs li::before {
+  content: '—';
+  color: var(--adoxa-ink);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Homepage Section 5: FAQ Accordion (sections/adoxa-faq.liquid)
+   ========================================================================== */
+.adoxa-faq {
+  padding: 64px 0 80px;
+}
+
+@media screen and (min-width: 990px) {
+  .adoxa-faq {
+    padding: 88px 0 104px;
+  }
+}
+
+.adoxa-faq__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+@media screen and (min-width: 990px) {
+  .adoxa-faq__layout {
+    grid-template-columns: minmax(0, 0.4fr) minmax(0, 0.6fr);
+    gap: 64px;
+    align-items: start;
+  }
+}
+
+.adoxa-faq__list {
+  border-top: 1px solid var(--adoxa-border);
+}
+
+.adoxa-faq__item {
+  border-bottom: 1px solid var(--adoxa-border);
+}
+
+.adoxa-faq__summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--adoxa-ink);
+  cursor: pointer;
+}
+
+.adoxa-faq__summary::-webkit-details-marker {
+  display: none;
+}
+
+.adoxa-faq__plus {
+  position: relative;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+}
+
+.adoxa-faq__plus::before,
+.adoxa-faq__plus::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--adoxa-ink);
+  transform: translateY(-50%);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.adoxa-faq__plus::after {
+  transform: translateY(-50%) rotate(90deg);
+}
+
+.adoxa-faq__item[open] .adoxa-faq__plus::after {
+  transform: translateY(-50%) rotate(0deg);
+  opacity: 0;
+}
+
+.adoxa-faq__answer {
+  padding: 0 0 22px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--adoxa-muted);
+}
+
+.adoxa-faq__answer p {
+  margin: 0;
+}
+
+/* Mobile 390px Polish
+   ========================================================================== */
+@media screen and (max-width: 480px) {
+  .adoxa-personalize-box {
+    padding: 16px;
+  }
+
+  .adoxa-hero__caption {
+    font-size: 10px;
+    padding: 8px 10px;
+  }
+
+  .adoxa-btn {
+    width: 100%;
+  }
+}

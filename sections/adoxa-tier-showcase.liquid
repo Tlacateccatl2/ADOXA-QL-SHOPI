@@ -1,0 +1,258 @@
+{% comment %}
+  Adoxa — 3-Column Physical Tier Showcase (OS 2.0)
+  1. Poster Paper | 2. Magnetic Wood Hanger [Most Popular] | 3. Wooden Frame
+{% endcomment %}
+
+<section class="adoxa-section adoxa-tiers" id="adoxa-tiers">
+  <div class="adoxa-container">
+    <div class="adoxa-section-header adoxa-section-header--center">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="adoxa-eyebrow">{{ section.settings.eyebrow | escape }}</span>
+      {%- endif -%}
+      <h2 class="adoxa-section-title">
+        {{ section.settings.heading | default: 'Three Gallery Formats, Built to Last.' | escape }}
+      </h2>
+      {%- if section.settings.subtitle != blank -%}
+        <p class="adoxa-section-subtitle">{{ section.settings.subtitle | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="adoxa-tiers__grid">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign fallback_asset = 'adoxa-tier-paper.webp'
+          if forloop.index == 2
+            assign fallback_asset = 'adoxa-tier-hanger.webp'
+          elsif forloop.index == 3
+            assign fallback_asset = 'adoxa-tier-frame.webp'
+          endif
+        -%}
+        <article
+          class="adoxa-tier-card{% if block.settings.is_popular %} adoxa-tier-card--featured{% endif %}"
+          {{ block.shopify_attributes }}
+        >
+          {%- if block.settings.is_popular -%}
+            <span class="adoxa-tier-card__badge">
+              {{ block.settings.badge_text | default: 'Most Popular' | escape }}
+            </span>
+          {%- endif -%}
+
+          <div class="adoxa-tier-card__media">
+            {%- if block.settings.image != blank -%}
+              {{
+                block.settings.image
+                | image_url: width: 900
+                | image_tag:
+                  class: 'adoxa-tier-card__img',
+                  widths: '400, 650, 900',
+                  sizes: '(min-width: 820px) 30vw, 100vw',
+                  loading: 'lazy',
+                  alt: block.settings.image.alt | default: block.settings.title
+              }}
+            {%- else -%}
+              <img
+                src="{{ fallback_asset | asset_url }}"
+                alt="{{ block.settings.title | escape }}"
+                class="adoxa-tier-card__img"
+                width="900"
+                height="1125"
+                loading="lazy"
+              >
+            {%- endif -%}
+          </div>
+
+          <div class="adoxa-tier-card__body">
+            <div class="adoxa-tier-card__meta">
+              <span class="adoxa-eyebrow">{{ block.settings.tier_label | escape }}</span>
+              {%- if block.settings.price_label != blank -%}
+                <span class="adoxa-tier-card__price">{{ block.settings.price_label | escape }}</span>
+              {%- endif -%}
+            </div>
+
+            <h3 class="adoxa-tier-card__title">{{ block.settings.title | escape }}</h3>
+
+            {%- if block.settings.description != blank -%}
+              <p class="adoxa-tier-card__desc">{{ block.settings.description | escape }}</p>
+            {%- endif -%}
+
+            <ul class="adoxa-tier-card__specs">
+              {%- if block.settings.spec_1 != blank -%}
+                <li>{{ block.settings.spec_1 | escape }}</li>
+              {%- endif -%}
+              {%- if block.settings.spec_2 != blank -%}
+                <li>{{ block.settings.spec_2 | escape }}</li>
+              {%- endif -%}
+              {%- if block.settings.spec_3 != blank -%}
+                <li>{{ block.settings.spec_3 | escape }}</li>
+              {%- endif -%}
+            </ul>
+
+            <a
+              href="{{ block.settings.cta_link | default: routes.all_products_collection_url }}"
+              class="adoxa-btn {% if block.settings.is_popular %}adoxa-btn--primary{% else %}adoxa-btn--secondary{% endif %} adoxa-btn--full"
+            >
+              {{ block.settings.cta_label | default: 'Explore Format' | escape }}
+            </a>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Adoxa Tier Showcase",
+  "tag": "div",
+  "class": "adoxa-tiers-section",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow label",
+      "default": "Materials & Presentation"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section heading",
+      "default": "Three Gallery Formats, Built to Last."
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Section subtitle",
+      "default": "Every tier starts with 170–200 gsm uncoated archival matte paper — glare-free, thick enough to hang crisp, and pen-friendly for weekly marking."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tier",
+      "name": "Physical Tier",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Tier photo"
+        },
+        {
+          "type": "checkbox",
+          "id": "is_popular",
+          "label": "Highlight as Most Popular",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Highlight badge text",
+          "default": "Most Popular"
+        },
+        {
+          "type": "text",
+          "id": "tier_label",
+          "label": "Tier label",
+          "default": "Tier 01"
+        },
+        {
+          "type": "text",
+          "id": "price_label",
+          "label": "Price label",
+          "default": "From $29"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Poster Paper"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Museum-grade uncoated matte art print ready for your own frame or minimalist tape mounting."
+        },
+        {
+          "type": "text",
+          "id": "spec_1",
+          "label": "Spec bullet 1",
+          "default": "170–200 gsm uncoated archival matte paper"
+        },
+        {
+          "type": "text",
+          "id": "spec_2",
+          "label": "Spec bullet 2",
+          "default": "Zero glare · fine-liner pen & marker friendly"
+        },
+        {
+          "type": "text",
+          "id": "spec_3",
+          "label": "Spec bullet 3",
+          "default": "18×24″ (45×60 cm) & 20×28″ (50×70 cm)"
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "CTA label",
+          "default": "Shop Poster Paper"
+        },
+        {
+          "type": "url",
+          "id": "cta_link",
+          "label": "CTA link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Adoxa Tier Showcase",
+      "blocks": [
+        {
+          "type": "tier",
+          "settings": {
+            "is_popular": false,
+            "tier_label": "01 · Basic",
+            "price_label": "From $29",
+            "title": "Poster Paper",
+            "description": "Uncoated museum-grade matte art print — easy to write on directly and fits any standard gallery frame.",
+            "spec_1": "170–200 gsm uncoated archival matte paper",
+            "spec_2": "Zero glare · pen & marker friendly surface",
+            "spec_3": "Ships rolled locally in US & EU (3–7 days)",
+            "cta_label": "Shop Poster Paper"
+          }
+        },
+        {
+          "type": "tier",
+          "settings": {
+            "is_popular": true,
+            "badge_text": "Most Popular",
+            "tier_label": "02 · Mid Tier",
+            "price_label": "From $49",
+            "title": "Magnetic Wood Hanger",
+            "description": "Solid pine magnetic rails clamp top and bottom cleanly — effortless to hang and easy to mark every Sunday.",
+            "spec_1": "170–200 gsm uncoated matte + magnetic wood rails",
+            "spec_2": "Natural, Black, White & Dark Wood finishes",
+            "spec_3": "Open paper surface — mark weeks without unframing",
+            "cta_label": "Shop Wood Hanger"
+          }
+        },
+        {
+          "type": "tier",
+          "settings": {
+            "is_popular": false,
+            "tier_label": "03 · Premium",
+            "price_label": "From $79",
+            "title": "Wooden Frame",
+            "description": "Ready-to-hang gallery wooden frame with crystal-clear shatterproof plexiglass and hanging hardware included.",
+            "spec_1": "170–200 gsm uncoated matte inside solid wood frame",
+            "spec_2": "Shatterproof gallery plexiglass & wall hardware",
+            "spec_3": "Ready to hang out of the box · ideal heirloom gift",
+            "cta_label": "Shop Wooden Frame"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

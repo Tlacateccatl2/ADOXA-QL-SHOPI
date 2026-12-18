@@ -1,0 +1,266 @@
+{% comment %}
+  Adoxa — Side-by-Side Personalized vs Generic Blank Edition Comparison (OS 2.0)
+{% endcomment %}
+
+<section class="adoxa-section adoxa-editions" id="adoxa-editions">
+  <div class="adoxa-container">
+    <div class="adoxa-section-header">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="adoxa-eyebrow">{{ section.settings.eyebrow | escape }}</span>
+      {%- endif -%}
+      <h2 class="adoxa-section-title">
+        {{ section.settings.heading | default: 'Two Editions. One Architectural Grid.' | escape }}
+      </h2>
+      {%- if section.settings.subtitle != blank -%}
+        <p class="adoxa-section-subtitle">{{ section.settings.subtitle | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="adoxa-editions__grid">
+      <article class="adoxa-edition-card adoxa-edition-card--dark">
+        <div class="adoxa-edition-card__media">
+          {%- if section.settings.personalized_image != blank -%}
+            {{
+              section.settings.personalized_image
+              | image_url: width: 1000
+              | image_tag:
+                class: 'adoxa-edition-card__img',
+                widths: '480, 720, 1000',
+                sizes: '(min-width: 820px) 46vw, 100vw',
+                loading: 'lazy',
+                alt: section.settings.personalized_image.alt | default: 'Adoxa Personalized Edition poster'
+            }}
+          {%- else -%}
+            <img
+              src="{{ 'adoxa-edition-personalized.webp' | asset_url }}"
+              alt="Adoxa Personalized Edition custom pre-filled week calendar"
+              class="adoxa-edition-card__img"
+              width="900"
+              height="1200"
+              loading="lazy"
+            >
+          {%- endif -%}
+        </div>
+
+        <div class="adoxa-edition-card__body">
+          <div class="adoxa-edition-card__top">
+            <span class="adoxa-eyebrow adoxa-eyebrow--light">
+              {{ section.settings.personalized_badge | default: 'Custom Pre-Filled' | escape }}
+            </span>
+            <span class="adoxa-edition-card__price">
+              {{ section.settings.personalized_price | default: 'From $35' | escape }}
+            </span>
+          </div>
+
+          <h3 class="adoxa-edition-card__title">
+            {{ section.settings.personalized_title | default: 'Personalized Edition' | escape }}
+          </h3>
+          <p class="adoxa-edition-card__desc">
+            {{
+              section.settings.personalized_desc
+              | default: 'Enter your birth date, choose Dark Gallery or Light Archival, pick an 80- or 90-year grid, and add an optional country or personal subtitle. Every lived week arrives pre-filled at 300 DPI.'
+              | escape
+            }}
+          </p>
+
+          <ul class="adoxa-edition-card__list">
+            <li>Exact lived weeks calculated from your birth date</li>
+            <li>Dark Gallery or Light Archival colorway</li>
+            <li>80-year (4,160 weeks) or 90-year (4,680 weeks) grid</li>
+            <li>Optional custom top title &amp; bottom-left country/subtitle</li>
+          </ul>
+
+          <a
+            href="{{ section.settings.personalized_link | default: routes.all_products_collection_url }}"
+            class="adoxa-btn adoxa-btn--light adoxa-btn--full"
+          >
+            {{ section.settings.personalized_cta | default: 'Personalize Your Poster' | escape }}
+          </a>
+        </div>
+      </article>
+
+      <article class="adoxa-edition-card">
+        <div class="adoxa-edition-card__media">
+          {%- if section.settings.blank_image != blank -%}
+            {{
+              section.settings.blank_image
+              | image_url: width: 1000
+              | image_tag:
+                class: 'adoxa-edition-card__img',
+                widths: '480, 720, 1000',
+                sizes: '(min-width: 820px) 46vw, 100vw',
+                loading: 'lazy',
+                alt: section.settings.blank_image.alt | default: 'Adoxa Generic Blank Edition poster'
+            }}
+          {%- else -%}
+            <img
+              src="{{ 'adoxa-edition-blank.webp' | asset_url }}"
+              alt="Adoxa Generic Blank Edition fillable matte life calendar"
+              class="adoxa-edition-card__img"
+              width="900"
+              height="1200"
+              loading="lazy"
+            >
+          {%- endif -%}
+        </div>
+
+        <div class="adoxa-edition-card__body">
+          <div class="adoxa-edition-card__top">
+            <span class="adoxa-eyebrow">
+              {{ section.settings.blank_badge | default: 'Fillable by Hand' | escape }}
+            </span>
+            <span class="adoxa-edition-card__price">
+              {{ section.settings.blank_price | default: 'From $29' | escape }}
+            </span>
+          </div>
+
+          <h3 class="adoxa-edition-card__title">
+            {{ section.settings.blank_title | default: 'Generic Blank Edition' | escape }}
+          </h3>
+          <p class="adoxa-edition-card__desc">
+            {{
+              section.settings.blank_desc
+              | default: '4,160 crisp hollow week squares printed on thick uncoated archival matte paper — ready for a tactile weekly ritual with your favorite fine-liner pen or marker, or effortless gifting.'
+              | escape
+            }}
+          </p>
+
+          <ul class="adoxa-edition-card__list">
+            <li>Uncoated 170–200 gsm paper — zero smudging, zero glare</li>
+            <li>Instant production with zero customization wait</li>
+            <li>Ideal thoughtful gift when you don&rsquo;t need a birth date</li>
+            <li>Available in Paper, Magnetic Wood Hanger, or Wooden Frame</li>
+          </ul>
+
+          <a
+            href="{{ section.settings.blank_link | default: routes.all_products_collection_url }}"
+            class="adoxa-btn adoxa-btn--primary adoxa-btn--full"
+          >
+            {{ section.settings.blank_cta | default: 'Shop Blank Edition' | escape }}
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Adoxa Edition Comparison",
+  "tag": "div",
+  "class": "adoxa-editions-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow label",
+      "default": "Choose Your Edition"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section heading",
+      "default": "Two Editions. One Architectural Grid."
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Section subtitle",
+      "default": "Both editions are printed locally to gallery standards across all three physical tiers."
+    },
+    {
+      "type": "header",
+      "content": "Personalized Edition Card"
+    },
+    {
+      "type": "image_picker",
+      "id": "personalized_image",
+      "label": "Personalized preview image"
+    },
+    {
+      "type": "text",
+      "id": "personalized_badge",
+      "label": "Badge label",
+      "default": "Custom Pre-Filled"
+    },
+    {
+      "type": "text",
+      "id": "personalized_price",
+      "label": "Starting price label",
+      "default": "From $35"
+    },
+    {
+      "type": "text",
+      "id": "personalized_title",
+      "label": "Card title",
+      "default": "Personalized Edition"
+    },
+    {
+      "type": "textarea",
+      "id": "personalized_desc",
+      "label": "Card description",
+      "default": "Enter your birth date, choose Dark Gallery or Light Archival, pick an 80- or 90-year grid, and add an optional country or personal subtitle. Every lived week arrives pre-filled at 300 DPI."
+    },
+    {
+      "type": "text",
+      "id": "personalized_cta",
+      "label": "CTA label",
+      "default": "Personalize Your Poster"
+    },
+    {
+      "type": "url",
+      "id": "personalized_link",
+      "label": "CTA link"
+    },
+    {
+      "type": "header",
+      "content": "Generic Blank Edition Card"
+    },
+    {
+      "type": "image_picker",
+      "id": "blank_image",
+      "label": "Blank preview image"
+    },
+    {
+      "type": "text",
+      "id": "blank_badge",
+      "label": "Badge label",
+      "default": "Fillable by Hand"
+    },
+    {
+      "type": "text",
+      "id": "blank_price",
+      "label": "Starting price label",
+      "default": "From $29"
+    },
+    {
+      "type": "text",
+      "id": "blank_title",
+      "label": "Card title",
+      "default": "Generic Blank Edition"
+    },
+    {
+      "type": "textarea",
+      "id": "blank_desc",
+      "label": "Card description",
+      "default": "4,160 crisp hollow week squares printed on thick uncoated archival matte paper — ready for a tactile weekly ritual with your favorite fine-liner pen or marker, or effortless gifting."
+    },
+    {
+      "type": "text",
+      "id": "blank_cta",
+      "label": "CTA label",
+      "default": "Shop Blank Edition"
+    },
+    {
+      "type": "url",
+      "id": "blank_link",
+      "label": "CTA link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Adoxa Edition Comparison"
+    }
+  ]
+}
+{% endschema %}

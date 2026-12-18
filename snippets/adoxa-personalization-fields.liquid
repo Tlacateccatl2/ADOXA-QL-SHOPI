@@ -1,13 +1,27 @@
 {% comment %}
   Adoxa Life in Weeks — Native Shopify Line Item Properties (Zero Paid Apps)
-  Usage inside sections/main-product.liquid (only rendered on templates/product.personalized.json):
-    {% render 'adoxa-personalization-fields', product_form_id: product_form_id %}
+  Rendered ONLY inside templates/product.personalized.json via the
+  `adoxa_personalization` block in sections/main-product.liquid.
+  Every input binds via form="{{ product_form_id }}" to the exact
+  <form action="/cart/add" id="{{ product_form_id }}"> in snippets/buy-buttons.liquid.
 {% endcomment %}
 
-<div class="adoxa-personalize-box" data-adoxa-personalize data-form-id="{{ product_form_id }}">
+<div
+  class="adoxa-personalize-box"
+  data-adoxa-personalize
+  data-form-id="{{ product_form_id }}"
+  {% if block != blank %}{{ block.shopify_attributes }}{% endif %}
+>
   <div class="adoxa-personalize-header">
-    <span class="adoxa-eyebrow">PERSONALIZE YOUR POSTER</span>
-    <p class="adoxa-personalize-sub">We generate your exact week grid from your birth date and verify every layout before printing.</p>
+    <span class="adoxa-eyebrow">
+      {{- block.settings.eyebrow | default: 'Personalize Your Poster' -}}
+    </span>
+    <p class="adoxa-personalize-sub">
+      {{-
+        block.settings.subcopy
+        | default: 'We calculate your exact week grid from your birth date and verify every margin at 300 DPI before local printing.'
+      -}}
+    </p>
   </div>
 
   <div class="adoxa-field-group">
@@ -23,15 +37,28 @@
       min="1920-01-01"
       max="{{ 'now' | date: '%Y-%m-%d' }}"
       required
+      aria-describedby="adoxa-birth-date-error-{{ section.id }}"
       data-adoxa-dob
     >
-    <span class="adoxa-error" data-adoxa-dob-error hidden>Please select a birth date so we can calculate your weeks.</span>
+    <span
+      id="adoxa-birth-date-error-{{ section.id }}"
+      class="adoxa-error"
+      role="alert"
+      data-adoxa-dob-error
+      hidden
+    >
+      Please select a birth date so we can calculate your exact weeks.
+    </span>
   </div>
 
   <div class="adoxa-field-row">
     <div class="adoxa-field-group">
-      <span class="adoxa-label">Poster Theme</span>
-      <div class="adoxa-pill-group" role="radiogroup" aria-label="Poster Theme">
+      <span class="adoxa-label" id="adoxa-theme-label-{{ section.id }}">Color Theme</span>
+      <div
+        class="adoxa-pill-group"
+        role="radiogroup"
+        aria-labelledby="adoxa-theme-label-{{ section.id }}"
+      >
         <label class="adoxa-pill">
           <input
             type="radio"
@@ -41,7 +68,7 @@
             checked
             data-adoxa-theme
           >
-          <span>Dark Gallery</span>
+          <span>Dark Gallery<small>Charcoal ink</small></span>
         </label>
         <label class="adoxa-pill">
           <input
@@ -51,14 +78,18 @@
             form="{{ product_form_id }}"
             data-adoxa-theme
           >
-          <span>Light Archival</span>
+          <span>Light Archival<small>Warm ivory</small></span>
         </label>
       </div>
     </div>
 
     <div class="adoxa-field-group">
-      <span class="adoxa-label">Life Span Grid</span>
-      <div class="adoxa-pill-group" role="radiogroup" aria-label="Life Span Grid">
+      <span class="adoxa-label" id="adoxa-span-label-{{ section.id }}">Life Span</span>
+      <div
+        class="adoxa-pill-group"
+        role="radiogroup"
+        aria-labelledby="adoxa-span-label-{{ section.id }}"
+      >
         <label class="adoxa-pill">
           <input
             type="radio"
@@ -68,7 +99,7 @@
             checked
             data-adoxa-span
           >
-          <span>80 Years</span>
+          <span>80 Years<small>4,160 weeks</small></span>
         </label>
         <label class="adoxa-pill">
           <input
@@ -78,7 +109,7 @@
             form="{{ product_form_id }}"
             data-adoxa-span
           >
-          <span>90 Years</span>
+          <span>90 Years<small>4,680 weeks</small></span>
         </label>
       </div>
     </div>
@@ -86,7 +117,7 @@
 
   <div class="adoxa-field-group">
     <label class="adoxa-label" for="adoxa-country-{{ section.id }}">
-      Country or Subtitle <span class="adoxa-optional">(Optional — bottom left)</span>
+      Country / Subtitle <span class="adoxa-optional">(Optional — prints bottom left)</span>
     </label>
     <input
       id="adoxa-country-{{ section.id }}"
@@ -99,11 +130,12 @@
       autocomplete="country-name"
       data-adoxa-subtitle
     >
+    <span class="adoxa-helper">Printed cleanly at the bottom left: e.g. BORN 2001 · UNITED STATES</span>
   </div>
 
   <div class="adoxa-field-group">
     <label class="adoxa-label" for="adoxa-title-{{ section.id }}">
-      Top Title <span class="adoxa-optional">(Optional — defaults to A LIFE IN WEEKS)</span>
+      Custom Title <span class="adoxa-optional">(Optional — defaults to A LIFE IN WEEKS)</span>
     </label>
     <input
       id="adoxa-title-{{ section.id }}"
@@ -119,53 +151,10 @@
   </div>
 
   <div class="adoxa-preview-strip" aria-live="polite">
-    <span class="adoxa-preview-label">Footer Preview:</span>
-    <code class="adoxa-preview-code" data-adoxa-caption-preview>BORN YYYY · UNITED STATES</code>
+    <span class="adoxa-preview-label">Print Caption Verification</span>
+    <code class="adoxa-preview-code" data-adoxa-caption-preview>BORN YYYY</code>
+    <span class="adoxa-preview-meta" data-adoxa-meta-preview>A LIFE IN WEEKS — Dark Gallery · 80 Years</span>
   </div>
 </div>
 
-<script>
-  (function () {
-    const container = document.querySelector('[data-adoxa-personalize][data-form-id="{{ product_form_id }}"]');
-    if (!container || container.dataset.initialized) return;
-    container.dataset.initialized = 'true';
-
-    const formId = container.dataset.formId;
-    const dobInput = container.querySelector('[data-adoxa-dob]');
-    const dobError = container.querySelector('[data-adoxa-dob-error]');
-    const subtitleInput = container.querySelector('[data-adoxa-subtitle]');
-    const previewEl = container.querySelector('[data-adoxa-caption-preview]');
-
-    function updateCaptionPreview() {
-      const year = dobInput && dobInput.value ? dobInput.value.slice(0, 4) : 'YYYY';
-      const sub = subtitleInput && subtitleInput.value.trim()
-        ? subtitleInput.value.trim().toUpperCase()
-        : '';
-      previewEl.textContent = sub ? `BORN ${year} · ${sub}` : `BORN ${year}`;
-    }
-
-    if (dobInput) {
-      dobInput.addEventListener('change', () => {
-        if (dobInput.value && dobError) dobError.hidden = true;
-        updateCaptionPreview();
-      });
-    }
-    if (subtitleInput) {
-      subtitleInput.addEventListener('input', updateCaptionPreview);
-    }
-
-    const form = document.getElementById(formId);
-    if (form) {
-      form.addEventListener('submit', (e) => {
-        if (dobInput && !dobInput.value) {
-          e.preventDefault();
-          e.stopPropagation();
-          if (dobError) dobError.hidden = false;
-          dobInput.focus();
-        }
-      }, true);
-    }
-
-    updateCaptionPreview();
-  })();
-</script>
+<script src="{{ 'adoxa-personalization.js' | asset_url }}" defer="defer"></script>

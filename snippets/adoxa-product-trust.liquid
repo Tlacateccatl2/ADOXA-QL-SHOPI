@@ -1,0 +1,75 @@
+{% comment %}
+  Adoxa — Product Trust & Delivery Block
+  Rendered directly below the Buy Buttons on BOTH templates/product.json
+  and templates/product.personalized.json via the `adoxa_product_trust` block.
+{% endcomment %}
+
+<aside
+  class="adoxa-trust-block"
+  aria-label="Shipping, replacement guarantee, and payment methods"
+  {% if block != blank %}{{ block.shopify_attributes }}{% endif %}
+>
+  <ul class="adoxa-trust-list">
+    <li class="adoxa-trust-item">
+      <span class="adoxa-trust-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/></svg>
+      </span>
+      <div class="adoxa-trust-text">
+        <span class="adoxa-trust-title">
+          {{- block.settings.shipping_heading | default: 'Local US & EU Printing · 3–7 Business Days' | escape -}}
+        </span>
+        <span class="adoxa-trust-desc">
+          {{-
+            block.settings.shipping_subcopy
+            | default: 'Printed near you across 32 countries (USA, Europe, UK, Canada & Australia) with tracked delivery and no surprise customs fees.'
+            | escape
+          -}}
+        </span>
+      </div>
+    </li>
+
+    <li class="adoxa-trust-item">
+      <span class="adoxa-trust-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v5c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V7l7-4z"/><path d="M9.5 12.2l1.8 1.8 3.5-3.8"/></svg>
+      </span>
+      <div class="adoxa-trust-text">
+        <span class="adoxa-trust-title">
+          {{- block.settings.guarantee_heading | default: 'Free Damaged Replacement Guarantee' | escape -}}
+        </span>
+        <span class="adoxa-trust-desc">
+          {{-
+            block.settings.guarantee_subcopy
+            | default: 'Arrives bent or damaged? Send a quick photo and we reprint and reship it free.'
+            | escape
+          -}}
+        </span>
+      </div>
+    </li>
+
+    <li class="adoxa-trust-item">
+      <span class="adoxa-trust-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+      </span>
+      <div class="adoxa-trust-text">
+        <span class="adoxa-trust-title">
+          {{- block.settings.payment_heading | default: 'Secure Express Checkout' | escape -}}
+        </span>
+        <span class="adoxa-trust-desc">
+          {{-
+            block.settings.payment_subcopy
+            | default: 'Apple Pay, Google Pay & major cards via encrypted Shopify Checkout.'
+            | escape
+          -}}
+        </span>
+      </div>
+    </li>
+  </ul>
+
+  <div class="adoxa-trust-payments" aria-label="Accepted payment methods">
+    <span class="adoxa-pay-pill">Apple Pay</span>
+    <span class="adoxa-pay-pill">Google Pay</span>
+    <span class="adoxa-pay-pill">Visa</span>
+    <span class="adoxa-pay-pill">Mastercard</span>
+    <span class="adoxa-pay-pill">Amex</span>
+  </div>
+</aside>

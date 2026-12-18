@@ -1,0 +1,144 @@
+{% comment %}
+  Adoxa — 6-Question Clean Accordion FAQ (OS 2.0)
+  Uses native semantic <details>/<summary> for instant zero-JS accessibility.
+{% endcomment %}
+
+<section class="adoxa-section adoxa-faq" id="adoxa-faq">
+  <div class="adoxa-container">
+    <div class="adoxa-faq__layout">
+      <div class="adoxa-section-header">
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="adoxa-eyebrow">{{ section.settings.eyebrow | escape }}</span>
+        {%- endif -%}
+        <h2 class="adoxa-section-title">
+          {{ section.settings.heading | default: 'Frequently Asked Questions' | escape }}
+        </h2>
+        {%- if section.settings.subtitle != blank -%}
+          <p class="adoxa-section-subtitle">{{ section.settings.subtitle | escape }}</p>
+        {%- endif -%}
+      </div>
+
+      <div class="adoxa-faq__list">
+        {%- for block in section.blocks -%}
+          <details
+            class="adoxa-faq__item"
+            {% if forloop.first and section.settings.open_first %}open{% endif %}
+            {{ block.shopify_attributes }}
+          >
+            <summary class="adoxa-faq__summary">
+              <span>{{ block.settings.question | escape }}</span>
+              <span class="adoxa-faq__plus" aria-hidden="true"></span>
+            </summary>
+            <div class="adoxa-faq__answer">
+              <p>{{ block.settings.answer | escape }}</p>
+            </div>
+          </details>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Adoxa FAQ Accordion",
+  "tag": "div",
+  "class": "adoxa-faq-section",
+  "max_blocks": 10,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow label",
+      "default": "Questions & Details"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section heading",
+      "default": "Frequently Asked Questions"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Section subtitle",
+      "default": "Everything you need to know about personalization, uncoated matte paper, local US & EU fulfillment, and our replacement guarantee."
+    },
+    {
+      "type": "checkbox",
+      "id": "open_first",
+      "label": "Open first question by default",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "How does personalization work?"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer",
+          "default": "Enter your birth date, preferred colorway (Dark Gallery or Light Archival), 80- or 90-year grid, and optional country or title right on the product page. We render your exact 300 DPI print file and check every margin before local production."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Adoxa FAQ Accordion",
+      "blocks": [
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "How does the Personalized Edition work?",
+            "answer": "Enter your birth date, choose Dark Gallery or Light Archival, select an 80-year or 90-year grid, and add an optional country/subtitle or custom top title right on the product page. We calculate every week you have lived, highlight your current week, and generate a crisp 300 DPI print file before sending it to your nearest local print studio."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I write on the Blank Edition with pens or markers?",
+            "answer": "Yes. Every Adoxa poster is printed on thick 170–200 gsm uncoated archival matte paper specifically chosen so fine-liner pens, archival pigment markers, and pencils absorb cleanly with zero smudging and zero glare. The Magnetic Wood Hanger tier keeps the paper surface completely open for weekly marking."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Where are posters printed and shipped from?",
+            "answer": "We fulfill orders locally across 32 countries — including the USA, European Union, UK, Canada, and Australia — via Gelato's local print network. Your poster is produced at the studio closest to your delivery address, cutting transit time and avoiding surprise import customs fees."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What sizes, hanger finishes, and frame options are available?",
+            "answer": "Posters are offered in standard gallery sizes including 18×24″ (45×60 cm) and 20×28″ (50×70 cm) so they fit effortlessly into US and European interiors. Choose Poster Paper alone, our Magnetic Wood Hanger (natural, black, white, or dark pine rails), or our ready-to-hang Wooden Frame with shatterproof plexiglass."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long does production and delivery take?",
+            "answer": "Blank Edition prints typically dispatch within 1–3 business days and arrive in 3–7 business days with tracking. Personalized Edition prints include a brief human layout verification before entering local production, arriving in roughly 4–8 business days."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What if my poster or frame arrives bent or damaged?",
+            "answer": "You are covered by our Free Damaged Replacement Guarantee. If your print, magnetic hanger, or wooden frame arrives creased, scratched, or damaged in transit, email us a quick photo within 30 days and we will reprint and reship a brand-new replacement at zero cost."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

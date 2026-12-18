@@ -1,0 +1,216 @@
+{
+  "sections": {
+    "adoxa_hero": {
+      "type": "adoxa-hero",
+      "settings": {
+        "eyebrow": "Adoxa · A Life in Weeks",
+        "heading": "Your Entire Life, Framed in Weeks.",
+        "subcopy": "Minimalist architectural life calendars in two editions — custom pre-filled from your birth date or blank to mark by hand every Sunday. Printed locally across the US, Europe, and OECD.",
+        "primary_cta_label": "Create Personalized Poster",
+        "primary_cta_link": "/collections/all",
+        "secondary_cta_label": "Shop Blank Edition",
+        "secondary_cta_link": "/collections/all",
+        "media_caption_left": "80-Year / 90-Year Grids",
+        "media_caption_right": "18×24″ · 50×70 cm",
+        "spec_1": "170–200 GSM Archival Matte",
+        "spec_2": "Local US & EU Fulfillment",
+        "spec_3": "3–7 Day Tracked Delivery"
+      }
+    },
+    "adoxa_shipping_bar": {
+      "type": "adoxa-local-shipping-bar",
+      "blocks": {
+        "trust_local": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "globe",
+            "title": "Local US & EU Print in 32 Countries",
+            "text": "Produced closest to your address across USA, Europe, UK, CA & AU."
+          }
+        },
+        "trust_speed": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "clock",
+            "title": "3–7 Day Tracked Delivery",
+            "text": "Fast domestic courier dispatch with end-to-end tracking."
+          }
+        },
+        "trust_customs": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "check",
+            "title": "No Surprise Customs Fees",
+            "text": "Printed inside your region so parcels clear smoothly."
+          }
+        },
+        "trust_guarantee": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "shield",
+            "title": "Free Damaged Replacement",
+            "text": "Arrives bent or creased? Send a photo and we reprint free."
+          }
+        }
+      },
+      "block_order": [
+        "trust_local",
+        "trust_speed",
+        "trust_customs",
+        "trust_guarantee"
+      ],
+      "settings": {}
+    },
+    "adoxa_edition_compare": {
+      "type": "adoxa-edition-compare",
+      "settings": {
+        "eyebrow": "Choose Your Edition",
+        "heading": "Two Editions. One Architectural Grid.",
+        "subtitle": "Both editions are printed locally to gallery standards across all three physical tiers.",
+        "personalized_badge": "Custom Pre-Filled",
+        "personalized_price": "From $35",
+        "personalized_title": "Personalized Edition",
+        "personalized_desc": "Enter your birth date, choose Dark Gallery or Light Archival, pick an 80- or 90-year grid, and add an optional country or personal subtitle. Every lived week arrives pre-filled at 300 DPI.",
+        "personalized_cta": "Personalize Your Poster",
+        "personalized_link": "/collections/all",
+        "blank_badge": "Fillable by Hand",
+        "blank_price": "From $29",
+        "blank_title": "Generic Blank Edition",
+        "blank_desc": "4,160 crisp hollow week squares printed on thick uncoated archival matte paper — ready for a tactile weekly ritual with your favorite fine-liner pen or marker, or effortless gifting.",
+        "blank_cta": "Shop Blank Edition",
+        "blank_link": "/collections/all"
+      }
+    },
+    "adoxa_tier_showcase": {
+      "type": "adoxa-tier-showcase",
+      "blocks": {
+        "tier_paper": {
+          "type": "tier",
+          "settings": {
+            "is_popular": false,
+            "badge_text": "Most Popular",
+            "tier_label": "01 · Basic",
+            "price_label": "From $29",
+            "title": "Poster Paper",
+            "description": "Uncoated museum-grade matte art print — easy to write on directly and fits any standard gallery frame.",
+            "spec_1": "170–200 gsm uncoated archival matte paper",
+            "spec_2": "Zero glare · pen & marker friendly surface",
+            "spec_3": "Ships rolled locally in US & EU (3–7 days)",
+            "cta_label": "Shop Poster Paper",
+            "cta_link": "/collections/all"
+          }
+        },
+        "tier_hanger": {
+          "type": "tier",
+          "settings": {
+            "is_popular": true,
+            "badge_text": "Most Popular",
+            "tier_label": "02 · Mid Tier",
+            "price_label": "From $49",
+            "title": "Magnetic Wood Hanger",
+            "description": "Solid pine magnetic rails clamp top and bottom cleanly — effortless to hang and easy to mark every Sunday.",
+            "spec_1": "170–200 gsm uncoated matte + magnetic wood rails",
+            "spec_2": "Natural, Black, White & Dark Wood finishes",
+            "spec_3": "Open paper surface — mark weeks without unframing",
+            "cta_label": "Shop Wood Hanger",
+            "cta_link": "/collections/all"
+          }
+        },
+        "tier_frame": {
+          "type": "tier",
+          "settings": {
+            "is_popular": false,
+            "badge_text": "Most Popular",
+            "tier_label": "03 · Premium",
+            "price_label": "From $79",
+            "title": "Wooden Frame",
+            "description": "Ready-to-hang gallery wooden frame with crystal-clear shatterproof plexiglass and hanging hardware included.",
+            "spec_1": "170–200 gsm uncoated matte inside solid wood frame",
+            "spec_2": "Shatterproof gallery plexiglass & wall hardware",
+            "spec_3": "Ready to hang out of the box · ideal heirloom gift",
+            "cta_label": "Shop Wooden Frame",
+            "cta_link": "/collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "tier_paper",
+        "tier_hanger",
+        "tier_frame"
+      ],
+      "settings": {
+        "eyebrow": "Materials & Presentation",
+        "heading": "Three Gallery Formats, Built to Last.",
+        "subtitle": "Every tier starts with 170–200 gsm uncoated archival matte paper — glare-free, thick enough to hang crisp, and pen-friendly for weekly marking."
+      }
+    },
+    "adoxa_faq": {
+      "type": "adoxa-faq",
+      "blocks": {
+        "faq_1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How does the Personalized Edition work?",
+            "answer": "Enter your birth date, choose Dark Gallery or Light Archival, select an 80-year or 90-year grid, and add an optional country/subtitle or custom top title right on the product page. We calculate every week you have lived, highlight your current week, and generate a crisp 300 DPI print file before sending it to your nearest local print studio."
+          }
+        },
+        "faq_2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I write on the Blank Edition with pens or markers?",
+            "answer": "Yes. Every Adoxa poster is printed on thick 170–200 gsm uncoated archival matte paper specifically chosen so fine-liner pens, archival pigment markers, and pencils absorb cleanly with zero smudging and zero glare. The Magnetic Wood Hanger tier keeps the paper surface completely open for weekly marking."
+          }
+        },
+        "faq_3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Where are posters printed and shipped from?",
+            "answer": "We fulfill orders locally across 32 countries — including the USA, European Union, UK, Canada, and Australia — via Gelato's local print network. Your poster is produced at the studio closest to your delivery address, cutting transit time and avoiding surprise import customs fees."
+          }
+        },
+        "faq_4": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What sizes, hanger finishes, and frame options are available?",
+            "answer": "Posters are offered in standard gallery sizes including 18×24″ (45×60 cm) and 20×28″ (50×70 cm) so they fit effortlessly into US and European interiors. Choose Poster Paper alone, our Magnetic Wood Hanger (natural, black, white, or dark pine rails), or our ready-to-hang Wooden Frame with shatterproof plexiglass."
+          }
+        },
+        "faq_5": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long does production and delivery take?",
+            "answer": "Blank Edition prints typically dispatch within 1–3 business days and arrive in 3–7 business days with tracking. Personalized Edition prints include a brief human layout verification before entering local production, arriving in roughly 4–8 business days."
+          }
+        },
+        "faq_6": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What if my poster or frame arrives bent or damaged?",
+            "answer": "You are covered by our Free Damaged Replacement Guarantee. If your print, magnetic hanger, or wooden frame arrives creased, scratched, or damaged in transit, email us a quick photo within 30 days and we will reprint and reship a brand-new replacement at zero cost."
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6"
+      ],
+      "settings": {
+        "eyebrow": "Questions & Details",
+        "heading": "Frequently Asked Questions",
+        "subtitle": "Everything you need to know about personalization, uncoated matte paper, local US & EU fulfillment, and our replacement guarantee.",
+        "open_first": true
+      }
+    }
+  },
+  "order": [
+    "adoxa_hero",
+    "adoxa_shipping_bar",
+    "adoxa_edition_compare",
+    "adoxa_tier_showcase",
+    "adoxa_faq"
+  ]
+}

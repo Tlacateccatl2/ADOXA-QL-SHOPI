@@ -1,0 +1,168 @@
+{% comment %}
+  Adoxa — Split Gallery Hero Section (OS 2.0)
+  Editable headline, subcopy, dual CTAs (Personalized vs Blank), and framed mockup image slot.
+{% endcomment %}
+
+<section class="adoxa-section adoxa-hero" id="adoxa-hero-{{ section.id }}">
+  <div class="adoxa-container">
+    <div class="adoxa-hero__grid">
+      <div class="adoxa-hero__content">
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="adoxa-eyebrow">{{ section.settings.eyebrow | escape }}</span>
+        {%- endif -%}
+
+        <h1 class="adoxa-hero__title">
+          {{ section.settings.heading | default: 'Your Entire Life, Framed in Weeks.' | escape }}
+        </h1>
+
+        {%- if section.settings.subcopy != blank -%}
+          <p class="adoxa-hero__subcopy">{{ section.settings.subcopy | escape }}</p>
+        {%- endif -%}
+
+        <div class="adoxa-hero__actions">
+          <a
+            href="{{ section.settings.primary_cta_link | default: routes.all_products_collection_url }}"
+            class="adoxa-btn adoxa-btn--primary"
+          >
+            {{ section.settings.primary_cta_label | default: 'Create Personalized Poster' | escape }}
+          </a>
+          <a
+            href="{{ section.settings.secondary_cta_link | default: routes.all_products_collection_url }}"
+            class="adoxa-btn adoxa-btn--secondary"
+          >
+            {{ section.settings.secondary_cta_label | default: 'Shop Blank Edition' | escape }}
+          </a>
+        </div>
+
+        <ul class="adoxa-hero__specs" aria-label="Poster specifications">
+          <li>{{ section.settings.spec_1 | default: '170–200 GSM Archival Matte' | escape }}</li>
+          <li>{{ section.settings.spec_2 | default: 'Local US & EU Fulfillment' | escape }}</li>
+          <li>{{ section.settings.spec_3 | default: '3–7 Day Tracked Delivery' | escape }}</li>
+        </ul>
+      </div>
+
+      <div class="adoxa-hero__media">
+        {%- if section.settings.hero_image != blank -%}
+          {{
+            section.settings.hero_image
+            | image_url: width: 1400
+            | image_tag:
+              class: 'adoxa-hero__img',
+              widths: '480, 720, 960, 1200, 1400',
+              sizes: '(min-width: 990px) 46vw, 100vw',
+              loading: 'eager',
+              fetchpriority: 'high',
+              alt: section.settings.hero_image.alt | default: 'Adoxa A Life in Weeks framed gallery poster'
+          }}
+        {%- else -%}
+          <img
+            src="{{ 'adoxa-hero-framed.webp' | asset_url }}"
+            alt="Adoxa A Life in Weeks framed architectural gallery poster"
+            class="adoxa-hero__img"
+            width="1600"
+            height="2000"
+            loading="eager"
+            fetchpriority="high"
+          >
+        {%- endif -%}
+
+        {%- if section.settings.media_caption_left != blank or section.settings.media_caption_right != blank -%}
+          <div class="adoxa-hero__caption">
+            <span>{{ section.settings.media_caption_left | escape }}</span>
+            <span>{{ section.settings.media_caption_right | escape }}</span>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Adoxa Split Gallery Hero",
+  "tag": "div",
+  "class": "adoxa-hero-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow label",
+      "default": "Adoxa · A Life in Weeks"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your Entire Life, Framed in Weeks."
+    },
+    {
+      "type": "textarea",
+      "id": "subcopy",
+      "label": "Subcopy",
+      "default": "Minimalist architectural life calendars in two editions — custom pre-filled from your birth date or blank to mark by hand every Sunday. Printed locally across the US, Europe, and OECD."
+    },
+    {
+      "type": "text",
+      "id": "primary_cta_label",
+      "label": "Primary CTA label (Personalized)",
+      "default": "Create Personalized Poster"
+    },
+    {
+      "type": "url",
+      "id": "primary_cta_link",
+      "label": "Primary CTA link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_cta_label",
+      "label": "Secondary CTA label (Blank)",
+      "default": "Shop Blank Edition"
+    },
+    {
+      "type": "url",
+      "id": "secondary_cta_link",
+      "label": "Secondary CTA link"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Framed poster mockup image"
+    },
+    {
+      "type": "text",
+      "id": "media_caption_left",
+      "label": "Image caption (left)",
+      "default": "80-Year / 90-Year Grids"
+    },
+    {
+      "type": "text",
+      "id": "media_caption_right",
+      "label": "Image caption (right)",
+      "default": "18×24″ · 50×70 cm"
+    },
+    {
+      "type": "text",
+      "id": "spec_1",
+      "label": "Spec pill 1",
+      "default": "170–200 GSM Archival Matte"
+    },
+    {
+      "type": "text",
+      "id": "spec_2",
+      "label": "Spec pill 2",
+      "default": "Local US & EU Fulfillment"
+    },
+    {
+      "type": "text",
+      "id": "spec_3",
+      "label": "Spec pill 3",
+      "default": "3–7 Day Tracked Delivery"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Adoxa Split Gallery Hero"
+    }
+  ]
+}
+{% endschema %}

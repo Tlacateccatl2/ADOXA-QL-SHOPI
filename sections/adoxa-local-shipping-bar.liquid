@@ -1,0 +1,112 @@
+{% comment %}
+  Adoxa — 4-Item Local Print & Delivery Trust Bar (OS 2.0)
+{% endcomment %}
+
+<section class="adoxa-section adoxa-shipping-bar" aria-label="Fulfillment and shipping guarantees">
+  <div class="adoxa-container">
+    <div class="adoxa-shipping-bar__grid">
+      {%- for block in section.blocks -%}
+        <div class="adoxa-shipping-bar__item" {{ block.shopify_attributes }}>
+          <span class="adoxa-shipping-bar__icon" aria-hidden="true">
+            {%- case block.settings.icon -%}
+              {%- when 'globe' -%}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/></svg>
+              {%- when 'clock' -%}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              {%- when 'check' -%}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+              {%- else -%}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v5c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V7l7-4z"/><path d="M9.5 12.2l1.8 1.8 3.5-3.8"/></svg>
+            {%- endcase -%}
+          </span>
+          <div>
+            <h2 class="adoxa-shipping-bar__title">{{ block.settings.title | escape }}</h2>
+            {%- if block.settings.text != blank -%}
+              <p class="adoxa-shipping-bar__text">{{ block.settings.text | escape }}</p>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Adoxa Local Shipping Bar",
+  "tag": "div",
+  "class": "adoxa-shipping-bar-section",
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "trust_item",
+      "name": "Trust item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "globe", "label": "Local Print (Globe)" },
+            { "value": "clock", "label": "Fast Delivery (Clock)" },
+            { "value": "check", "label": "No Customs (Check)" },
+            { "value": "shield", "label": "Guarantee (Shield)" }
+          ],
+          "default": "globe"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Local US & EU Print"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Subtitle",
+          "default": "Fulfilled locally across 32 countries"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Adoxa Local Shipping Bar",
+      "blocks": [
+        {
+          "type": "trust_item",
+          "settings": {
+            "icon": "globe",
+            "title": "Local US & EU Print in 32 Countries",
+            "text": "Produced closest to your address across USA, Europe, UK, CA & AU."
+          }
+        },
+        {
+          "type": "trust_item",
+          "settings": {
+            "icon": "clock",
+            "title": "3–7 Day Tracked Delivery",
+            "text": "Fast domestic courier dispatch with end-to-end tracking."
+          }
+        },
+        {
+          "type": "trust_item",
+          "settings": {
+            "icon": "check",
+            "title": "No Surprise Customs Fees",
+            "text": "Printed inside your region so parcels clear smoothly."
+          }
+        },
+        {
+          "type": "trust_item",
+          "settings": {
+            "icon": "shield",
+            "title": "Free Damaged Replacement",
+            "text": "Arrives bent or creased? Send a photo and we reprint free."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

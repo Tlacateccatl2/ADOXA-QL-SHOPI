@@ -1,0 +1,36 @@
+{% comment %}
+  Adoxa — 3x3 Optical Prism Brand Mark (inline SVG)
+  Usage: {% render 'adoxa-brand-mark', size: 26 %}
+{% endcomment %}
+{%- assign mark_size = size | default: 26 -%}
+<svg
+  class="adoxa-brand-mark"
+  width="{{ mark_size }}"
+  height="{{ mark_size }}"
+  viewBox="0 0 64 64"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <linearGradient id="adoxaPrismMark-{{ mark_size }}" x1="8" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7C7074"/>
+      <stop offset="22%" stop-color="#5743A4"/>
+      <stop offset="44%" stop-color="#B4CFDA"/>
+      <stop offset="68%" stop-color="#E9C360"/>
+      <stop offset="84%" stop-color="#A24C2B"/>
+      <stop offset="100%" stop-color="#2B231D"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#adoxaPrismMark-{{ mark_size }})" stroke="rgba(27,23,20,0.12)" stroke-width="2"/>
+  <g fill="#FFFFFF">
+    <rect x="14" y="14" width="10" height="10" rx="2.5"/>
+    <rect x="27" y="14" width="10" height="10" rx="2.5"/>
+    <rect x="40" y="14" width="10" height="10" rx="2.5"/>
+    <rect x="14" y="27" width="10" height="10" rx="2.5"/>
+    <rect x="27" y="27" width="10" height="10" rx="2.5"/>
+    <rect x="40" y="27" width="10" height="10" rx="2.5"/>
+    <rect x="14" y="40" width="10" height="10" rx="2.5"/>
+    <rect x="27" y="40" width="10" height="10" rx="2.5"/>
+    <rect x="40" y="40" width="10" height="10" rx="2.5"/>
+  </g>
+</svg>

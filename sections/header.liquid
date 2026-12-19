@@ -205,7 +205,10 @@
             }}
           </div>
         {%- else -%}
-          <span class="h2">{{ shop.name }}</span>
+          <span class="adoxa-brand-lockup">
+            {%- render 'adoxa-brand-mark', size: 26 -%}
+            <span class="h2">{{ shop.name }}</span>
+          </span>
         {%- endif -%}
       </a>
       {%- if request.page_type == 'index' -%}
@@ -248,7 +251,10 @@
             }}
           </div>
         {%- else -%}
-          <span class="h2">{{ shop.name }}</span>
+          <span class="adoxa-brand-lockup">
+            {%- render 'adoxa-brand-mark', size: 26 -%}
+            <span class="h2">{{ shop.name }}</span>
+          </span>
         {%- endif -%}
       </a>
       {%- if request.page_type == 'index' -%}

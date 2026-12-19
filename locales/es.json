@@ -225,6 +225,10 @@
     }
   },
   "templates": {
+    "404": {
+      "title": "Página no encontrada",
+      "subtext": "404"
+    },
     "search": {
       "no_results": "No se encontraron resultados para “{{ terms }}” Revisa la ortografía o usa una palabra o frase diferente.",
       "results_with_count": {
@@ -273,10 +277,6 @@
         "error_heading": "Por favor, ajusta lo siguiente:",
         "title": "Formulario de contacto"
       }
-    },
-    "404": {
-      "title": "Página no encontrada",
-      "subtext": "404"
     }
   },
   "sections": {
@@ -542,6 +542,69 @@
       "send_on_label": "Enviar el (opcional)",
       "expanded": "Formulario del destinatario de la tarjeta de regalo expandido",
       "collapsed": "Formulario del destinatario de tarjeta de regalo contraído"
+    }
+  },
+  "adoxa": {
+    "personalize": {
+      "eyebrow": "Personaliza Tu Póster",
+      "subcopy": "Calculamos tu retícula exacta de semanas desde tu fecha de nacimiento y verificamos cada margen a 300 DPI antes de imprimir localmente.",
+      "birth_date_label": "Fecha de Nacimiento",
+      "error_required": "Selecciona tu fecha de nacimiento para calcular tus semanas exactas.",
+      "error_range": "Ingresa una fecha de nacimiento entre 1920 y hoy.",
+      "color_theme_label": "Tema de Color",
+      "theme_dark": "Galería Oscura",
+      "theme_dark_sub": "Tinta carbón",
+      "theme_light": "Archivo Claro",
+      "theme_light_sub": "Marfil cálido",
+      "life_span_label": "Retícula de Vida",
+      "span_80": "80 Años",
+      "span_80_sub": "4,160 semanas",
+      "span_90": "90 Años",
+      "span_90_sub": "4,680 semanas",
+      "subtitle_label": "País o Subtítulo",
+      "subtitle_optional": "(Opcional — abajo a la izquierda)",
+      "subtitle_placeholder": "ej. MÉXICO, ESPAÑA, UNITED STATES",
+      "subtitle_helper": "Se imprime limpio abajo a la izquierda: ej. BORN 2001 · MÉXICO",
+      "title_label": "Título Superior",
+      "title_optional": "(Opcional — por defecto A LIFE IN WEEKS)",
+      "preview_aria": "Vista previa visual en vivo de tu póster personalizado",
+      "preview_heading": "Vista Previa y Verificación de Impresión",
+      "weeks_lived": "semanas vividas",
+      "weeks_ahead": "por delante",
+      "awaiting_dob": "Elige tu fecha de nacimiento para ver tus semanas exactas.",
+      "preview_note": "Vista esquemática · La impresión final se genera en vector a 300 DPI.",
+      "born_prefix": "BORN"
+    },
+    "trust": {
+      "aria_label": "Envío local, garantía de reemplazo y métodos de pago",
+      "shipping_heading": "Impresión Local en EE. UU. y Europa · 3–7 Días Hábiles",
+      "shipping_subcopy": "Impreso cerca de ti en 32 países (EE. UU., Europa, Reino Unido, Canadá y Australia) con rastreo y sin sorpresas aduanales.",
+      "guarantee_heading": "Reemplazo Gratis si Llega Dañado",
+      "guarantee_subcopy": "¿Llega doblado o dañado? Envíanos una foto rápida y lo reimprimimos y reenviamos sin costo.",
+      "payment_heading": "Pago Rápido y Seguro",
+      "payment_subcopy": "Apple Pay, Google Pay y tarjetas principales mediante Shopify Checkout encriptado.",
+      "payments_aria": "Métodos de pago aceptados"
+    },
+    "size_guide": {
+      "trigger": "Guía de Tamaños, Papel y Marcos",
+      "eyebrow": "Dimensiones y Materiales",
+      "title": "Guía de Tamaños, Papel y Marcos",
+      "sizes_heading": "Tamaños de Galería (EE. UU. y Métrico)",
+      "col_us": "Pulgadas (US)",
+      "col_eu": "Centímetros (EU)",
+      "col_fit": "Espacio Recomendado",
+      "popular": "Popular",
+      "fit_18x24": "Escritorio, estudio o recámara",
+      "fit_50x70": "Sala o pieza principal de estudio",
+      "fit_24x36": "Pared protagonista de galería",
+      "formats_heading": "Tres Formatos Físicos",
+      "format_paper_title": "01 · Papel Mate de Archivo",
+      "format_paper_desc": "Papel mate sin recubrimiento de 170–200 g/m². Cero reflejos, ideal para bolígrafo o rotulador. Envío enrollado.",
+      "format_hanger_title": "02 · Colgador Magnético de Madera",
+      "format_hanger_desc": "Barras magnéticas de pino macizo (Natural, Negro, Blanco, Oscuro). Superficie abierta para marcar cada domingo sin desenmarcar.",
+      "format_frame_title": "03 · Marco de Madera de Galería",
+      "format_frame_desc": "Marco de madera listo para colgar con acrílico irrompible y herrajes de pared incluidos.",
+      "footnote": "Todas las impresiones incluyen márgenes seguros de 43+ mm arriba y abajo para que las barras magnéticas o marcos nunca cubran tu texto."
     }
   }
 }

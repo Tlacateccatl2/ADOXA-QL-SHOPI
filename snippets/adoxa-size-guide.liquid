@@ -1,0 +1,105 @@
+{% comment %}
+  Adoxa — Size, Paper & Framing Guide Modal
+  Rendered inside snippets/adoxa-product-trust.liquid on BOTH product templates.
+{% endcomment %}
+
+{%- assign modal_uid = modal_id | default: 'adoxa-size-guide-modal' -%}
+
+<div class="adoxa-size-guide-trigger-wrap">
+  <button
+    type="button"
+    class="adoxa-size-guide-trigger"
+    data-adoxa-open-modal="{{ modal_uid }}"
+    aria-haspopup="dialog"
+    aria-controls="{{ modal_uid }}"
+  >
+    <svg class="adoxa-size-guide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 7L7 21l-4-4L17 3l4 4z"/>
+      <path d="M14.5 5.5l2 2M11.5 8.5l2 2M8.5 11.5l2 2"/>
+    </svg>
+    <span>{{ 'adoxa.size_guide.trigger' | t }}</span>
+  </button>
+</div>
+
+<dialog
+  id="{{ modal_uid }}"
+  class="adoxa-modal"
+  aria-labelledby="{{ modal_uid }}-title"
+  data-adoxa-size-dialog
+>
+  <div class="adoxa-modal__card">
+    <div class="adoxa-prism-bar" aria-hidden="true"></div>
+    <div class="adoxa-modal__header">
+      <div>
+        <span class="adoxa-eyebrow">{{ 'adoxa.size_guide.eyebrow' | t }}</span>
+        <h2 id="{{ modal_uid }}-title" class="adoxa-modal__title">{{ 'adoxa.size_guide.title' | t }}</h2>
+      </div>
+      <button
+        type="button"
+        class="adoxa-modal__close"
+        data-adoxa-close-modal
+        aria-label="{{ 'accessibility.close' | t }}"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="adoxa-modal__body">
+      <div class="adoxa-modal__section">
+        <span class="adoxa-eyebrow">{{ 'adoxa.size_guide.sizes_heading' | t }}</span>
+        <div class="adoxa-size-table-wrap">
+          <table class="adoxa-size-table">
+            <thead>
+              <tr>
+                <th>{{ 'adoxa.size_guide.col_us' | t }}</th>
+                <th>{{ 'adoxa.size_guide.col_eu' | t }}</th>
+                <th>{{ 'adoxa.size_guide.col_fit' | t }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>18 × 24″</strong></td>
+                <td>45 × 60 cm</td>
+                <td>{{ 'adoxa.size_guide.fit_18x24' | t }}</td>
+              </tr>
+              <tr>
+                <td><strong>20 × 28″</strong> <span class="adoxa-size-tag">{{ 'adoxa.size_guide.popular' | t }}</span></td>
+                <td>50 × 70 cm</td>
+                <td>{{ 'adoxa.size_guide.fit_50x70' | t }}</td>
+              </tr>
+              <tr>
+                <td><strong>24 × 36″</strong></td>
+                <td>60 × 90 cm</td>
+                <td>{{ 'adoxa.size_guide.fit_24x36' | t }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="adoxa-modal__section">
+        <span class="adoxa-eyebrow">{{ 'adoxa.size_guide.formats_heading' | t }}</span>
+        <div class="adoxa-format-grid">
+          <div class="adoxa-format-item">
+            <strong class="adoxa-format-item__title">{{ 'adoxa.size_guide.format_paper_title' | t }}</strong>
+            <p class="adoxa-format-item__desc">{{ 'adoxa.size_guide.format_paper_desc' | t }}</p>
+          </div>
+          <div class="adoxa-format-item adoxa-format-item--popular">
+            <strong class="adoxa-format-item__title">{{ 'adoxa.size_guide.format_hanger_title' | t }}</strong>
+            <p class="adoxa-format-item__desc">{{ 'adoxa.size_guide.format_hanger_desc' | t }}</p>
+          </div>
+          <div class="adoxa-format-item">
+            <strong class="adoxa-format-item__title">{{ 'adoxa.size_guide.format_frame_title' | t }}</strong>
+            <p class="adoxa-format-item__desc">{{ 'adoxa.size_guide.format_frame_desc' | t }}</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="adoxa-modal__footnote">{{ 'adoxa.size_guide.footnote' | t }}</p>
+    </div>
+  </div>
+</dialog>
+
+<script src="{{ 'adoxa-size-guide.js' | asset_url }}" defer="defer"></script>

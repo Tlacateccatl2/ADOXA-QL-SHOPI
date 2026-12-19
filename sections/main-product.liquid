@@ -692,7 +692,7 @@
                     section: section
                   %}
                 {%- when 'adoxa_product_trust' -%}
-                  {% render 'adoxa-product-trust', block: block %}
+                  {% render 'adoxa-product-trust', block: block, section: section %}
               {%- endcase -%}
             {%- endfor -%}
             <a href="{{ product.url }}" class="link product__view-details animate-arrow">

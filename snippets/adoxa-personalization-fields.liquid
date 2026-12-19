@@ -1,32 +1,53 @@
 {% comment %}
-  Adoxa Life in Weeks — Native Shopify Line Item Properties (Zero Paid Apps)
+  Adoxa Life in Weeks — Native Shopify Line Item Properties + Live Visual Poster Preview
   Rendered ONLY inside templates/product.personalized.json via the
   `adoxa_personalization` block in sections/main-product.liquid.
   Every input binds via form="{{ product_form_id }}" to the exact
   <form action="/cart/add" id="{{ product_form_id }}"> in snippets/buy-buttons.liquid.
 {% endcomment %}
 
+{%- liquid
+  assign is_es = false
+  if request.locale.iso_code == 'es'
+    assign is_es = true
+  endif
+-%}
+
 <div
   class="adoxa-personalize-box"
   data-adoxa-personalize
   data-form-id="{{ product_form_id }}"
+  data-i18n-error-required="{{ 'adoxa.personalize.error_required' | t }}"
+  data-i18n-error-range="{{ 'adoxa.personalize.error_range' | t }}"
+  data-i18n-weeks-lived="{{ 'adoxa.personalize.weeks_lived' | t }}"
+  data-i18n-weeks-ahead="{{ 'adoxa.personalize.weeks_ahead' | t }}"
+  data-i18n-awaiting-dob="{{ 'adoxa.personalize.awaiting_dob' | t }}"
+  data-i18n-born="{{ 'adoxa.personalize.born_prefix' | t }}"
   {% if block != blank %}{{ block.shopify_attributes }}{% endif %}
 >
   <div class="adoxa-personalize-header">
     <span class="adoxa-eyebrow">
-      {{- block.settings.eyebrow | default: 'Personalize Your Poster' -}}
+      {%- if is_es -%}
+        {{ 'adoxa.personalize.eyebrow' | t }}
+      {%- else -%}
+        {{ block.settings.eyebrow | default: 'Personalize Your Poster' }}
+      {%- endif -%}
     </span>
     <p class="adoxa-personalize-sub">
-      {{-
-        block.settings.subcopy
-        | default: 'We calculate your exact week grid from your birth date and verify every margin at 300 DPI before local printing.'
-      -}}
+      {%- if is_es -%}
+        {{ 'adoxa.personalize.subcopy' | t }}
+      {%- else -%}
+        {{
+          block.settings.subcopy
+          | default: 'We calculate your exact week grid from your birth date and verify every margin at 300 DPI before local printing.'
+        }}
+      {%- endif -%}
     </p>
   </div>
 
   <div class="adoxa-field-group">
     <label class="adoxa-label" for="adoxa-birth-date-{{ section.id }}">
-      Birth Date <span class="adoxa-required" aria-hidden="true">*</span>
+      {{ 'adoxa.personalize.birth_date_label' | t }} <span class="adoxa-required" aria-hidden="true">*</span>
     </label>
     <input
       id="adoxa-birth-date-{{ section.id }}"
@@ -47,13 +68,15 @@
       data-adoxa-dob-error
       hidden
     >
-      Please select a birth date so we can calculate your exact weeks.
+      {{ 'adoxa.personalize.error_required' | t }}
     </span>
   </div>
 
   <div class="adoxa-field-row">
     <div class="adoxa-field-group">
-      <span class="adoxa-label" id="adoxa-theme-label-{{ section.id }}">Color Theme</span>
+      <span class="adoxa-label" id="adoxa-theme-label-{{ section.id }}">
+        {{ 'adoxa.personalize.color_theme_label' | t }}
+      </span>
       <div
         class="adoxa-pill-group"
         role="radiogroup"
@@ -68,7 +91,10 @@
             checked
             data-adoxa-theme
           >
-          <span>Dark Gallery<small>Charcoal ink</small></span>
+          <span>
+            {{- 'adoxa.personalize.theme_dark' | t -}}
+            <small>{{ 'adoxa.personalize.theme_dark_sub' | t }}</small>
+          </span>
         </label>
         <label class="adoxa-pill">
           <input
@@ -78,13 +104,18 @@
             form="{{ product_form_id }}"
             data-adoxa-theme
           >
-          <span>Light Archival<small>Warm ivory</small></span>
+          <span>
+            {{- 'adoxa.personalize.theme_light' | t -}}
+            <small>{{ 'adoxa.personalize.theme_light_sub' | t }}</small>
+          </span>
         </label>
       </div>
     </div>
 
     <div class="adoxa-field-group">
-      <span class="adoxa-label" id="adoxa-span-label-{{ section.id }}">Life Span</span>
+      <span class="adoxa-label" id="adoxa-span-label-{{ section.id }}">
+        {{ 'adoxa.personalize.life_span_label' | t }}
+      </span>
       <div
         class="adoxa-pill-group"
         role="radiogroup"
@@ -99,7 +130,10 @@
             checked
             data-adoxa-span
           >
-          <span>80 Years<small>4,160 weeks</small></span>
+          <span>
+            {{- 'adoxa.personalize.span_80' | t -}}
+            <small>{{ 'adoxa.personalize.span_80_sub' | t }}</small>
+          </span>
         </label>
         <label class="adoxa-pill">
           <input
@@ -109,7 +143,10 @@
             form="{{ product_form_id }}"
             data-adoxa-span
           >
-          <span>90 Years<small>4,680 weeks</small></span>
+          <span>
+            {{- 'adoxa.personalize.span_90' | t -}}
+            <small>{{ 'adoxa.personalize.span_90_sub' | t }}</small>
+          </span>
         </label>
       </div>
     </div>
@@ -117,7 +154,8 @@
 
   <div class="adoxa-field-group">
     <label class="adoxa-label" for="adoxa-country-{{ section.id }}">
-      Country / Subtitle <span class="adoxa-optional">(Optional — prints bottom left)</span>
+      {{ 'adoxa.personalize.subtitle_label' | t }}
+      <span class="adoxa-optional">{{ 'adoxa.personalize.subtitle_optional' | t }}</span>
     </label>
     <input
       id="adoxa-country-{{ section.id }}"
@@ -126,16 +164,17 @@
       name="properties[Country / Subtitle]"
       form="{{ product_form_id }}"
       maxlength="32"
-      placeholder="e.g. UNITED STATES, ESPAÑA, LONDON"
+      placeholder="{{ 'adoxa.personalize.subtitle_placeholder' | t }}"
       autocomplete="country-name"
       data-adoxa-subtitle
     >
-    <span class="adoxa-helper">Printed cleanly at the bottom left: e.g. BORN 2001 · UNITED STATES</span>
+    <span class="adoxa-helper">{{ 'adoxa.personalize.subtitle_helper' | t }}</span>
   </div>
 
   <div class="adoxa-field-group">
     <label class="adoxa-label" for="adoxa-title-{{ section.id }}">
-      Custom Title <span class="adoxa-optional">(Optional — defaults to A LIFE IN WEEKS)</span>
+      {{ 'adoxa.personalize.title_label' | t }}
+      <span class="adoxa-optional">{{ 'adoxa.personalize.title_optional' | t }}</span>
     </label>
     <input
       id="adoxa-title-{{ section.id }}"
@@ -150,10 +189,27 @@
     >
   </div>
 
-  <div class="adoxa-preview-strip" aria-live="polite">
-    <span class="adoxa-preview-label">Print Caption Verification</span>
-    <code class="adoxa-preview-code" data-adoxa-caption-preview>BORN YYYY</code>
-    <span class="adoxa-preview-meta" data-adoxa-meta-preview>A LIFE IN WEEKS — Dark Gallery · 80 Years</span>
+  <div class="adoxa-live-poster" aria-live="polite">
+    <div class="adoxa-live-poster__frame">
+      <canvas
+        class="adoxa-poster-canvas"
+        width="540"
+        height="720"
+        role="img"
+        aria-label="{{ 'adoxa.personalize.preview_aria' | t }}"
+        data-adoxa-canvas
+      ></canvas>
+    </div>
+
+    <div class="adoxa-live-poster__details">
+      <span class="adoxa-preview-label">{{ 'adoxa.personalize.preview_heading' | t }}</span>
+      <code class="adoxa-preview-code" data-adoxa-caption-preview>BORN YYYY</code>
+      <span class="adoxa-preview-meta" data-adoxa-meta-preview>A LIFE IN WEEKS — Dark Gallery · 80 Years</span>
+      <span class="adoxa-preview-stats" data-adoxa-stats-preview>
+        {{ 'adoxa.personalize.awaiting_dob' | t }}
+      </span>
+      <span class="adoxa-preview-note">{{ 'adoxa.personalize.preview_note' | t }}</span>
+    </div>
   </div>
 </div>
 

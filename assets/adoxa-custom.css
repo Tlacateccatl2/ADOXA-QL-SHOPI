@@ -1297,7 +1297,274 @@ body.adoxa-theme .field__input {
   font-size: 16px;
 }
 
+/* Live Retina Week-Grid Poster Preview (Inside Personalization Box)
+   ========================================================================== */
+.adoxa-live-poster {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  background-color: var(--adoxa-dark);
+  color: var(--adoxa-canvas);
+  border-radius: var(--adoxa-radius-sm);
+}
+
+.adoxa-live-poster__frame {
+  padding: 5px;
+  background-color: #2A241E;
+  border-radius: 2px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.adoxa-poster-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  border-radius: 1px;
+}
+
+.adoxa-live-poster__details {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.adoxa-preview-stats {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--adoxa-amber);
+}
+
+.adoxa-preview-note {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--adoxa-dark-muted);
+}
+
+/* Size, Paper & Framing Guide Trigger & Native Dialog Modal
+   ========================================================================== */
+.adoxa-size-guide-trigger-wrap {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--adoxa-border);
+}
+
+.adoxa-size-guide-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  background: transparent;
+  border: 0;
+  font-family: var(--adoxa-font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--adoxa-ink);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.adoxa-size-guide-trigger:hover {
+  color: var(--adoxa-accent);
+}
+
+.adoxa-size-guide-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+dialog.adoxa-modal {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: min(640px, calc(100vw - 24px));
+  width: 100%;
+  margin: auto;
+  color: var(--adoxa-ink);
+  overflow: visible;
+}
+
+dialog.adoxa-modal::backdrop {
+  background: rgba(27, 23, 20, 0.62);
+  backdrop-filter: blur(2px);
+}
+
+.adoxa-modal__card {
+  background-color: var(--adoxa-canvas);
+  border: 1px solid var(--adoxa-border);
+  border-radius: var(--adoxa-radius-md);
+  overflow: hidden;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+}
+
+.adoxa-modal__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 22px 16px;
+  border-bottom: 1px solid var(--adoxa-border);
+  background-color: var(--adoxa-surface);
+}
+
+.adoxa-modal__title {
+  margin: 6px 0 0;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--adoxa-ink);
+}
+
+.adoxa-modal__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  background-color: var(--adoxa-canvas);
+  color: var(--adoxa-ink);
+  border: 1px solid var(--adoxa-border);
+  border-radius: var(--adoxa-radius-sm);
+  cursor: pointer;
+}
+
+.adoxa-modal__close:hover {
+  border-color: var(--adoxa-ink);
+}
+
+.adoxa-modal__body {
+  padding: 20px 22px 24px;
+  overflow-y: auto;
+  display: grid;
+  gap: 22px;
+}
+
+.adoxa-modal__section {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.adoxa-size-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--adoxa-border);
+  border-radius: var(--adoxa-radius-sm);
+  background-color: var(--adoxa-surface);
+}
+
+.adoxa-size-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  text-align: left;
+}
+
+.adoxa-size-table th,
+.adoxa-size-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--adoxa-border);
+  vertical-align: middle;
+}
+
+.adoxa-size-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.adoxa-size-table th {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--adoxa-muted);
+  background-color: var(--adoxa-surface-warm);
+}
+
+.adoxa-size-tag {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background-color: var(--adoxa-dark);
+  color: var(--adoxa-canvas);
+  border-radius: 2px;
+}
+
+.adoxa-format-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media screen and (min-width: 560px) {
+  .adoxa-format-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.adoxa-format-item {
+  padding: 13px;
+  background-color: var(--adoxa-surface);
+  border: 1px solid var(--adoxa-border);
+  border-radius: var(--adoxa-radius-sm);
+}
+
+.adoxa-format-item--popular {
+  border-color: var(--adoxa-ink);
+}
+
+.adoxa-format-item__title {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--adoxa-ink);
+  margin-bottom: 5px;
+}
+
+.adoxa-format-item__desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--adoxa-muted);
+}
+
+.adoxa-modal__footnote {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--adoxa-muted);
+}
+
 @media screen and (max-width: 480px) {
+  .adoxa-live-poster {
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .adoxa-modal__header,
+  .adoxa-modal__body {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
   .adoxa-hero {
     padding: 32px 0 44px;
   }

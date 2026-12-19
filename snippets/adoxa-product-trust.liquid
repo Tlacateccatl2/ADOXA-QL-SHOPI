@@ -1,12 +1,20 @@
 {% comment %}
-  Adoxa — Product Trust & Delivery Block
+  Adoxa — Product Trust, Delivery & Size Guide Block
   Rendered directly below the Buy Buttons on BOTH templates/product.json
   and templates/product.personalized.json via the `adoxa_product_trust` block.
 {% endcomment %}
 
+{%- liquid
+  assign is_es = false
+  if request.locale.iso_code == 'es'
+    assign is_es = true
+  endif
+  assign size_modal_id = 'adoxa-size-guide-' | append: section.id | default: 'main'
+-%}
+
 <aside
   class="adoxa-trust-block"
-  aria-label="Shipping, replacement guarantee, and payment methods"
+  aria-label="{{ 'adoxa.trust.aria_label' | t }}"
   {% if block != blank %}{{ block.shopify_attributes }}{% endif %}
 >
   <ul class="adoxa-trust-list">
@@ -16,14 +24,22 @@
       </span>
       <div class="adoxa-trust-text">
         <span class="adoxa-trust-title">
-          {{- block.settings.shipping_heading | default: 'Local US & EU Printing · 3–7 Business Days' | escape -}}
+          {%- if is_es -%}
+            {{ 'adoxa.trust.shipping_heading' | t }}
+          {%- else -%}
+            {{- block.settings.shipping_heading | default: 'Local US & EU Printing · 3–7 Business Days' | escape -}}
+          {%- endif -%}
         </span>
         <span class="adoxa-trust-desc">
-          {{-
-            block.settings.shipping_subcopy
-            | default: 'Printed near you across 32 countries (USA, Europe, UK, Canada & Australia) with tracked delivery and no surprise customs fees.'
-            | escape
-          -}}
+          {%- if is_es -%}
+            {{ 'adoxa.trust.shipping_subcopy' | t }}
+          {%- else -%}
+            {{-
+              block.settings.shipping_subcopy
+              | default: 'Printed near you across 32 countries (USA, Europe, UK, Canada & Australia) with tracked delivery and no surprise customs fees.'
+              | escape
+            -}}
+          {%- endif -%}
         </span>
       </div>
     </li>
@@ -34,14 +50,22 @@
       </span>
       <div class="adoxa-trust-text">
         <span class="adoxa-trust-title">
-          {{- block.settings.guarantee_heading | default: 'Free Damaged Replacement Guarantee' | escape -}}
+          {%- if is_es -%}
+            {{ 'adoxa.trust.guarantee_heading' | t }}
+          {%- else -%}
+            {{- block.settings.guarantee_heading | default: 'Free Damaged Replacement Guarantee' | escape -}}
+          {%- endif -%}
         </span>
         <span class="adoxa-trust-desc">
-          {{-
-            block.settings.guarantee_subcopy
-            | default: 'Arrives bent or damaged? Send a quick photo and we reprint and reship it free.'
-            | escape
-          -}}
+          {%- if is_es -%}
+            {{ 'adoxa.trust.guarantee_subcopy' | t }}
+          {%- else -%}
+            {{-
+              block.settings.guarantee_subcopy
+              | default: 'Arrives bent or damaged? Send a quick photo and we reprint and reship it free.'
+              | escape
+            -}}
+          {%- endif -%}
         </span>
       </div>
     </li>
@@ -52,24 +76,34 @@
       </span>
       <div class="adoxa-trust-text">
         <span class="adoxa-trust-title">
-          {{- block.settings.payment_heading | default: 'Secure Express Checkout' | escape -}}
+          {%- if is_es -%}
+            {{ 'adoxa.trust.payment_heading' | t }}
+          {%- else -%}
+            {{- block.settings.payment_heading | default: 'Secure Express Checkout' | escape -}}
+          {%- endif -%}
         </span>
         <span class="adoxa-trust-desc">
-          {{-
-            block.settings.payment_subcopy
-            | default: 'Apple Pay, Google Pay & major cards via encrypted Shopify Checkout.'
-            | escape
-          -}}
+          {%- if is_es -%}
+            {{ 'adoxa.trust.payment_subcopy' | t }}
+          {%- else -%}
+            {{-
+              block.settings.payment_subcopy
+              | default: 'Apple Pay, Google Pay & major cards via encrypted Shopify Checkout.'
+              | escape
+            -}}
+          {%- endif -%}
         </span>
       </div>
     </li>
   </ul>
 
-  <div class="adoxa-trust-payments" aria-label="Accepted payment methods">
+  <div class="adoxa-trust-payments" aria-label="{{ 'adoxa.trust.payments_aria' | t }}">
     <span class="adoxa-pay-pill">Apple Pay</span>
     <span class="adoxa-pay-pill">Google Pay</span>
     <span class="adoxa-pay-pill">Visa</span>
     <span class="adoxa-pay-pill">Mastercard</span>
     <span class="adoxa-pay-pill">Amex</span>
   </div>
+
+  {%- render 'adoxa-size-guide', modal_id: size_modal_id -%}
 </aside>

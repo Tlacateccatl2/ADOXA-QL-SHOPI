@@ -1240,6 +1240,63 @@ input[type='date'].adoxa-input {
   height: 46px;
 }
 
+/* Collection Pages & Product Card Gallery Polish (Palette B)
+   ========================================================================== */
+body.adoxa-theme .collection-hero {
+  border-bottom: 1px solid var(--adoxa-border);
+  padding-bottom: 24px;
+}
+
+body.adoxa-theme .collection-hero__title {
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--adoxa-ink);
+}
+
+body.adoxa-theme .collection-hero__description {
+  color: var(--adoxa-muted);
+  max-width: 640px;
+}
+
+body.adoxa-theme .card-wrapper .card__inner {
+  background-color: var(--adoxa-surface);
+  border: 1px solid var(--adoxa-border);
+  border-radius: var(--adoxa-radius-md);
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+body.adoxa-theme .card-wrapper:hover .card__inner {
+  border-color: var(--adoxa-border-strong);
+}
+
+body.adoxa-theme .card__heading {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--adoxa-ink);
+}
+
+body.adoxa-theme .card-information .price {
+  font-size: 14px;
+  color: var(--adoxa-muted);
+}
+
+body.adoxa-theme .facets__summary,
+body.adoxa-theme .facet-filters__label,
+body.adoxa-theme .product-count__text {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--adoxa-muted);
+}
+
+body.adoxa-theme .facet-filters__sort,
+body.adoxa-theme .field__input {
+  font-size: 16px;
+}
+
 @media screen and (max-width: 480px) {
   .adoxa-hero {
     padding: 32px 0 44px;

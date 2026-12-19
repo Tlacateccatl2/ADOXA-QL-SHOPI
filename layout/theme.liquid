@@ -15,16 +15,23 @@
       <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
     {%- endunless -%}
 
+    {%- liquid
+      assign adoxa_default_description = 'Adoxa — Minimalist A Life in Weeks posters in Personalized and Generic Blank editions. Printed locally across the US, Europe, UK & OECD on 170–200 gsm uncoated archival matte paper.'
+      assign adoxa_meta_description = page_description | default: shop.description | default: adoxa_default_description
+    -%}
+
     <title>
-      {{ page_title }}
-      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
-      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
-      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+      {%- if request.page_type == 'index' and page_title == shop.name -%}
+        {{ shop.name }} &mdash; A Life in Weeks | Minimalist Architectural Life Calendar Posters
+      {%- else -%}
+        {{ page_title }}
+        {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+        {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+        {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+      {%- endif -%}
     </title>
 
-    {% if page_description %}
-      <meta name="description" content="{{ page_description | escape }}">
-    {% endif %}
+    <meta name="description" content="{{ adoxa_meta_description | strip_html | truncate: 160 | escape }}">
 
     {% render 'meta-tags' %}
 

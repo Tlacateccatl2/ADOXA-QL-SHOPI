@@ -281,22 +281,35 @@ body.adoxa-theme .product__media-wrapper .product-media-container {
 
 /* Cart Drawer & /cart Line Item Properties Readability
    ========================================================================== */
+body.adoxa-theme .cart-item__details {
+  min-width: 0;
+}
+
 body.adoxa-theme .cart-item__details dl {
   margin: 8px 0 0;
   padding: 10px 12px;
   background-color: var(--adoxa-surface-warm);
   border: 1px solid var(--adoxa-border);
   border-radius: var(--adoxa-radius-sm);
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+}
+
+body.adoxa-theme .cart-item__details dl:empty {
+  display: none;
 }
 
 body.adoxa-theme .cart-item__details dl .product-option {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 6px;
+  gap: 2px 6px;
   font-size: 12.5px;
   line-height: 1.45;
-  margin-top: 3px;
+  margin-top: 4px;
   color: var(--adoxa-ink);
+  min-width: 0;
+  max-width: 100%;
 }
 
 body.adoxa-theme .cart-item__details dl .product-option:first-child {
@@ -306,13 +319,16 @@ body.adoxa-theme .cart-item__details dl .product-option:first-child {
 body.adoxa-theme .cart-item__details dl .product-option dt {
   color: var(--adoxa-muted);
   font-weight: 500;
+  flex-shrink: 0;
 }
 
 body.adoxa-theme .cart-item__details dl .product-option dd {
   margin: 0;
   font-weight: 500;
   color: var(--adoxa-ink);
+  min-width: 0;
   word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 /* ==========================================================================
@@ -1157,9 +1173,53 @@ body.adoxa-theme .cart-item__details dl .product-option dd {
   margin: 0;
 }
 
+.adoxa-faq__layout .adoxa-section-header {
+  margin-bottom: 0;
+}
+
 /* Mobile 390px Polish
    ========================================================================== */
+.adoxa-hero__grid,
+.adoxa-shipping-bar__grid,
+.adoxa-editions__grid,
+.adoxa-tiers__grid,
+.adoxa-faq__layout,
+.adoxa-field-row {
+  min-width: 0;
+}
+
+.adoxa-hero__grid > *,
+.adoxa-shipping-bar__grid > *,
+.adoxa-editions__grid > *,
+.adoxa-tiers__grid > *,
+.adoxa-faq__layout > * {
+  min-width: 0;
+}
+
+.adoxa-hero__caption {
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+input[type='date'].adoxa-input {
+  text-align: left;
+  height: 46px;
+}
+
 @media screen and (max-width: 480px) {
+  .adoxa-hero {
+    padding: 32px 0 44px;
+  }
+
+  .adoxa-editions,
+  .adoxa-tiers {
+    padding: 48px 0;
+  }
+
+  .adoxa-faq {
+    padding: 48px 0 64px;
+  }
+
   .adoxa-personalize-box {
     padding: 16px;
   }

@@ -57,6 +57,16 @@
       dobInput.removeAttribute('aria-invalid');
     }
 
+    function getTodayIso() {
+      const now = new Date();
+      const tzOffsetMs = now.getTimezoneOffset() * 60000;
+      return new Date(now.getTime() - tzOffsetMs).toISOString().slice(0, 10);
+    }
+
+    if (dobInput) {
+      dobInput.setAttribute('max', getTodayIso());
+    }
+
     function validatePersonalization() {
       if (!dobInput) return true;
       const raw = dobInput.value ? dobInput.value.trim() : '';
@@ -69,7 +79,7 @@
       }
 
       const minDate = dobInput.getAttribute('min') || '1920-01-01';
-      const maxDate = dobInput.getAttribute('max') || new Date().toISOString().slice(0, 10);
+      const maxDate = getTodayIso();
 
       if (raw < minDate || raw > maxDate) {
         showDobError(`Please enter a birth date between ${minDate.slice(0, 4)} and today.`);
@@ -112,6 +122,9 @@
     themeInputs.forEach((input) => input.addEventListener('change', updatePreview));
     spanInputs.forEach((input) => input.addEventListener('change', updatePreview));
 
+    const paymentButtonSelector =
+      '.shopify-payment-button, .shopify-payment-button__button, shopify-accelerated-checkout, shopify-buy-it-now-button, [data-testid="Checkout-button"]';
+
     const form = formId ? document.getElementById(formId) : null;
     if (form) {
       // Intercept native Add to Cart submit in capture phase before Dawn's <product-form> handler
@@ -126,16 +139,22 @@
         true
       );
 
-      // Also guard Shopify Dynamic Checkout (Buy It Now) clicks inside the same product form
+      // Guard Shopify Dynamic Checkout (Buy It Now / Shop Pay / Apple Pay) pointer & keyboard triggers
+      const guardDynamicCheckout = (event) => {
+        const target = event.target instanceof Element ? event.target : null;
+        const paymentTrigger = target ? target.closest(paymentButtonSelector) : null;
+        if (paymentTrigger && !validatePersonalization()) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        }
+      };
+
+      form.addEventListener('click', guardDynamicCheckout, true);
       form.addEventListener(
-        'click',
+        'keydown',
         (event) => {
-          const paymentTrigger = event.target.closest(
-            '.shopify-payment-button, .shopify-payment-button__button, [data-testid="Checkout-button"]'
-          );
-          if (paymentTrigger && !validatePersonalization()) {
-            event.preventDefault();
-            event.stopImmediatePropagation();
+          if (event.key === 'Enter' || event.key === ' ') {
+            guardDynamicCheckout(event);
           }
         },
         true
@@ -156,6 +175,10 @@
   }
 
   document.addEventListener('shopify:section:load', (event) => {
+    initAll(event.target);
+  });
+
+  document.addEventListener('product-info:loaded', (event) => {
     initAll(event.target);
   });
 })();

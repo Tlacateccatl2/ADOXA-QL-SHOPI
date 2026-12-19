@@ -5,23 +5,48 @@
    ========================================================================== */
 
 :root {
-  --adoxa-canvas: #F8F7F4;
+  --adoxa-canvas: #F6F4EF;
   --adoxa-surface: #FFFFFF;
-  --adoxa-surface-warm: #F1EFE9;
-  --adoxa-ink: #141414;
-  --adoxa-muted: #66625B;
-  --adoxa-border: #E6E2D8;
-  --adoxa-border-strong: #CFC9BC;
-  --adoxa-dark: #0E1114;
-  --adoxa-dark-elevated: #171B20;
-  --adoxa-dark-border: rgba(248, 247, 244, 0.14);
-  --adoxa-dark-muted: rgba(248, 247, 244, 0.68);
-  --adoxa-accent: #C2593F;
+  --adoxa-surface-warm: #EDEAE2;
+  --adoxa-ink: #1B1714;
+  --adoxa-muted: #69625B;
+  --adoxa-border: #E2DDD2;
+  --adoxa-border-strong: #C9C1B3;
+  --adoxa-dark: #1B1714;
+  --adoxa-dark-elevated: #26211C;
+  --adoxa-dark-border: rgba(246, 244, 239, 0.14);
+  --adoxa-dark-muted: rgba(246, 244, 239, 0.72);
+  --adoxa-accent: #A24C2B;
+  --adoxa-amber: #E9C360;
+  --adoxa-prism-line: linear-gradient(90deg, #5743A4 0%, #8CB1CF 28%, #E9C360 62%, #A24C2B 84%, #2B231D 100%);
   --adoxa-radius-sm: 2px;
   --adoxa-radius-md: 4px;
   --adoxa-track-eyebrow: 0.14em;
   --adoxa-font-sans: var(--font-body-family, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
   --adoxa-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Ultra-clean 2px Optical Prism Top Hairline (restrained brand signature)
+   ========================================================================== */
+.adoxa-prism-bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--adoxa-prism-line);
+}
+
+/* Header 3x3 Prism Brand Lockup
+   ========================================================================== */
+.adoxa-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.adoxa-brand-mark {
+  display: block;
+  flex-shrink: 0;
+  border-radius: 6px;
 }
 
 /* Base Canvas & Zero Horizontal Overflow Guard
@@ -139,8 +164,8 @@ body.adoxa-theme {
 }
 
 .adoxa-btn--primary:hover {
-  background-color: #292929;
-  border-color: #292929;
+  background-color: #2E2722;
+  border-color: #2E2722;
   color: var(--adoxa-canvas);
 }
 
@@ -730,7 +755,7 @@ body.adoxa-theme .cart-item__details dl .product-option dd {
   right: 14px;
   bottom: 14px;
   padding: 10px 14px;
-  background-color: rgba(14, 17, 20, 0.88);
+  background-color: rgba(27, 23, 20, 0.9);
   color: var(--adoxa-canvas);
   border-radius: var(--adoxa-radius-sm);
   display: flex;
@@ -840,9 +865,18 @@ body.adoxa-theme .cart-item__details dl .product-option dd {
 }
 
 .adoxa-edition-card--dark {
+  position: relative;
   background-color: var(--adoxa-dark);
   border-color: var(--adoxa-dark);
   color: var(--adoxa-canvas);
+}
+
+.adoxa-edition-card--dark::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--adoxa-prism-line);
 }
 
 .adoxa-edition-card__media {
@@ -1204,6 +1238,63 @@ body.adoxa-theme .cart-item__details dl .product-option dd {
 input[type='date'].adoxa-input {
   text-align: left;
   height: 46px;
+}
+
+/* Collection Pages & Product Card Gallery Polish (Palette B)
+   ========================================================================== */
+body.adoxa-theme .collection-hero {
+  border-bottom: 1px solid var(--adoxa-border);
+  padding-bottom: 24px;
+}
+
+body.adoxa-theme .collection-hero__title {
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--adoxa-ink);
+}
+
+body.adoxa-theme .collection-hero__description {
+  color: var(--adoxa-muted);
+  max-width: 640px;
+}
+
+body.adoxa-theme .card-wrapper .card__inner {
+  background-color: var(--adoxa-surface);
+  border: 1px solid var(--adoxa-border);
+  border-radius: var(--adoxa-radius-md);
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+body.adoxa-theme .card-wrapper:hover .card__inner {
+  border-color: var(--adoxa-border-strong);
+}
+
+body.adoxa-theme .card__heading {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--adoxa-ink);
+}
+
+body.adoxa-theme .card-information .price {
+  font-size: 14px;
+  color: var(--adoxa-muted);
+}
+
+body.adoxa-theme .facets__summary,
+body.adoxa-theme .facet-filters__label,
+body.adoxa-theme .product-count__text {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--adoxa-muted);
+}
+
+body.adoxa-theme .facet-filters__sort,
+body.adoxa-theme .field__input {
+  font-size: 16px;
 }
 
 @media screen and (max-width: 480px) {

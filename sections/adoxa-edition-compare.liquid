@@ -1,5 +1,5 @@
 {% comment %}
-  Adoxa — Side-by-Side Semi-Personalized vs Blank (Normal & Colored) Comparison (OS 2.0, EN/ES Bilingual)
+  Adoxa — 3-Edition Comparison: Personalized vs Milestone Age vs Generic Blank (OS 2.0, EN/ES Bilingual)
 {% endcomment %}
 
 {%- liquid
@@ -21,7 +21,7 @@
         {%- if is_es -%}
           {{ 'adoxa.home.editions.heading' | t }}
         {%- else -%}
-          {{ section.settings.heading | default: 'Two Editions. One Architectural Grid.' | escape }}
+          {{ section.settings.heading | default: 'Three Editions. One Architectural Grid.' | escape }}
         {%- endif -%}
       </h2>
       {%- if is_es -%}
@@ -41,7 +41,7 @@
               | image_tag:
                 class: 'adoxa-edition-card__img',
                 widths: '480, 720, 1000',
-                sizes: '(min-width: 820px) 46vw, 100vw',
+                sizes: '(min-width: 980px) 30vw, 100vw',
                 loading: 'lazy',
                 alt: section.settings.personalized_image.alt | default: 'Adoxa Personalized Edition poster'
             }}
@@ -64,14 +64,14 @@
               {%- if is_es -%}
                 {{ 'adoxa.home.editions.personalized_badge' | t }}
               {%- else -%}
-                {{ section.settings.personalized_badge | default: 'Semi-Personalized' | escape }}
+                {{ section.settings.personalized_badge | default: 'Custom Birth Date' | escape }}
               {%- endif -%}
             </span>
             <span class="adoxa-edition-card__price">
               {%- if is_es -%}
                 {{ 'adoxa.home.editions.personalized_price' | t }}
               {%- else -%}
-                {{ section.settings.personalized_price | default: 'From $35' | escape }}
+                {{ section.settings.personalized_price | default: 'From $39' | escape }}
               {%- endif -%}
             </span>
           </div>
@@ -89,7 +89,7 @@
             {%- else -%}
               {{
                 section.settings.personalized_desc
-                | default: 'Enter your birth date, choose Dark Gallery or Light Archival, pick an 80- or 90-year grid, and add an optional country or personal subtitle. Every lived week arrives pre-filled at 300 DPI.'
+                | default: 'Enter your exact birth date, choose Dark Gallery or Light Archival, pick an 80- or 90-year grid, and add an optional country or personal subtitle. Every lived week arrives pre-filled at 300 DPI.'
                 | escape
               }}
             {%- endif -%}
@@ -117,6 +117,89 @@
 
       <article class="adoxa-edition-card">
         <div class="adoxa-edition-card__media">
+          {%- if section.settings.milestone_image != blank -%}
+            {{
+              section.settings.milestone_image
+              | image_url: width: 1000
+              | image_tag:
+                class: 'adoxa-edition-card__img',
+                widths: '480, 720, 1000',
+                sizes: '(min-width: 980px) 30vw, 100vw',
+                loading: 'lazy',
+                alt: section.settings.milestone_image.alt | default: 'Adoxa Milestone Age pre-filled poster'
+            }}
+          {%- else -%}
+            <img
+              src="{{ 'adoxa-edition-milestone.webp' | asset_url }}"
+              alt="Adoxa Milestone Age Edition pre-filled architectural life calendar"
+              class="adoxa-edition-card__img"
+              width="900"
+              height="1200"
+              loading="lazy"
+              decoding="async"
+            >
+          {%- endif -%}
+        </div>
+
+        <div class="adoxa-edition-card__body">
+          <div class="adoxa-edition-card__top">
+            <span class="adoxa-eyebrow">
+              {%- if is_es -%}
+                {{ 'adoxa.home.editions.milestone_badge' | t }}
+              {%- else -%}
+                {{ section.settings.milestone_badge | default: 'Most Popular · Ready to Ship' | escape }}
+              {%- endif -%}
+            </span>
+            <span class="adoxa-edition-card__price">
+              {%- if is_es -%}
+                {{ 'adoxa.home.editions.milestone_price' | t }}
+              {%- else -%}
+                {{ section.settings.milestone_price | default: 'From $32' | escape }}
+              {%- endif -%}
+            </span>
+          </div>
+
+          <h3 class="adoxa-edition-card__title">
+            {%- if is_es -%}
+              {{ 'adoxa.home.editions.milestone_title' | t }}
+            {%- else -%}
+              {{ section.settings.milestone_title | default: 'Milestone Age Edition' | escape }}
+            {%- endif -%}
+          </h3>
+          <p class="adoxa-edition-card__desc">
+            {%- if is_es -%}
+              {{ 'adoxa.home.editions.milestone_desc' | t }}
+            {%- else -%}
+              {{
+                section.settings.milestone_desc
+                | default: 'Pre-filled to Age 20, 25, 30, 35, or 40 so you skip coloring 1,000+ past weeks on Day 1. Pick Hollow Fillable or a signature gallery tone (Terracotta, Slate Blue, Sage, Amber, or Spectrum).'
+                | escape
+              }}
+            {%- endif -%}
+          </p>
+
+          <ul class="adoxa-edition-card__list">
+            <li>{{ 'adoxa.home.editions.milestone_b1' | t }}</li>
+            <li>{{ 'adoxa.home.editions.milestone_b2' | t }}</li>
+            <li>{{ 'adoxa.home.editions.milestone_b3' | t }}</li>
+            <li>{{ 'adoxa.home.editions.milestone_b4' | t }}</li>
+          </ul>
+
+          <a
+            href="{{ section.settings.milestone_link | default: routes.all_products_collection_url }}"
+            class="adoxa-btn adoxa-btn--primary adoxa-btn--full"
+          >
+            {%- if is_es -%}
+              {{ 'adoxa.home.editions.milestone_cta' | t }}
+            {%- else -%}
+              {{ section.settings.milestone_cta | default: 'Shop Milestone Editions' | escape }}
+            {%- endif -%}
+          </a>
+        </div>
+      </article>
+
+      <article class="adoxa-edition-card">
+        <div class="adoxa-edition-card__media">
           {%- if section.settings.blank_image != blank -%}
             {{
               section.settings.blank_image
@@ -124,14 +207,14 @@
               | image_tag:
                 class: 'adoxa-edition-card__img',
                 widths: '480, 720, 1000',
-                sizes: '(min-width: 820px) 46vw, 100vw',
+                sizes: '(min-width: 980px) 30vw, 100vw',
                 loading: 'lazy',
-                alt: section.settings.blank_image.alt | default: 'Adoxa Blank Edition poster'
+                alt: section.settings.blank_image.alt | default: 'Adoxa Generic Blank Edition poster'
             }}
           {%- else -%}
             <img
               src="{{ 'adoxa-edition-blank.webp' | asset_url }}"
-              alt="Adoxa Blank Edition fillable matte life calendar"
+              alt="Adoxa Generic Blank Edition fillable matte life calendar"
               class="adoxa-edition-card__img"
               width="900"
               height="1200"
@@ -147,7 +230,7 @@
               {%- if is_es -%}
                 {{ 'adoxa.home.editions.blank_badge' | t }}
               {%- else -%}
-                {{ section.settings.blank_badge | default: 'Normal & Colored · Fillable' | escape }}
+                {{ section.settings.blank_badge | default: 'Fillable by Hand' | escape }}
               {%- endif -%}
             </span>
             <span class="adoxa-edition-card__price">
@@ -163,7 +246,7 @@
             {%- if is_es -%}
               {{ 'adoxa.home.editions.blank_title' | t }}
             {%- else -%}
-              {{ section.settings.blank_title | default: 'Blank Editions (Normal & Colored)' | escape }}
+              {{ section.settings.blank_title | default: 'Generic Blank Edition' | escape }}
             {%- endif -%}
           </h3>
           <p class="adoxa-edition-card__desc">
@@ -172,7 +255,7 @@
             {%- else -%}
               {{
                 section.settings.blank_desc
-                | default: '4,160 crisp hollow week squares in Classic Monochrome or Colored Decade styles on thick uncoated archival matte paper — ready for a tactile Sunday ritual or effortless gifting.'
+                | default: '4,160 crisp hollow week squares printed on thick 200–250 gsm uncoated archival matte paper — ready for a tactile weekly ritual with your favorite fine-liner pen or marker.'
                 | escape
               }}
             {%- endif -%}
@@ -192,7 +275,7 @@
             {%- if is_es -%}
               {{ 'adoxa.home.editions.blank_cta' | t }}
             {%- else -%}
-              {{ section.settings.blank_cta | default: 'Shop Blank Editions' | escape }}
+              {{ section.settings.blank_cta | default: 'Shop Blank Edition' | escape }}
             {%- endif -%}
           </a>
         </div>
@@ -217,13 +300,13 @@
       "type": "text",
       "id": "heading",
       "label": "Section heading",
-      "default": "Two Editions. One Architectural Grid."
+      "default": "Three Editions. One Architectural Grid."
     },
     {
       "type": "textarea",
       "id": "subtitle",
       "label": "Section subtitle",
-      "default": "Both editions are printed locally to gallery standards across all three physical tiers."
+      "default": "Every edition is printed locally on 200–250 gsm uncoated archival matte paper across all three physical tiers."
     },
     {
       "type": "header",
@@ -238,13 +321,13 @@
       "type": "text",
       "id": "personalized_badge",
       "label": "Badge label",
-      "default": "Semi-Personalized"
+      "default": "Custom Birth Date"
     },
     {
       "type": "text",
       "id": "personalized_price",
       "label": "Starting price label",
-      "default": "From $35"
+      "default": "From $39"
     },
     {
       "type": "text",
@@ -256,7 +339,7 @@
       "type": "textarea",
       "id": "personalized_desc",
       "label": "Card description",
-      "default": "Enter your birth date, choose Dark Gallery or Light Archival, pick an 80- or 90-year grid, and add an optional country or personal subtitle. Every lived week arrives pre-filled at 300 DPI."
+      "default": "Enter your exact birth date, choose Dark Gallery or Light Archival, pick an 80- or 90-year grid, and add an optional country or personal subtitle. Every lived week arrives pre-filled at 300 DPI."
     },
     {
       "type": "text",
@@ -271,7 +354,51 @@
     },
     {
       "type": "header",
-      "content": "Blank Editions Card"
+      "content": "Milestone Age Edition Card"
+    },
+    {
+      "type": "image_picker",
+      "id": "milestone_image",
+      "label": "Milestone preview image"
+    },
+    {
+      "type": "text",
+      "id": "milestone_badge",
+      "label": "Badge label",
+      "default": "Most Popular · Ready to Ship"
+    },
+    {
+      "type": "text",
+      "id": "milestone_price",
+      "label": "Starting price label",
+      "default": "From $32"
+    },
+    {
+      "type": "text",
+      "id": "milestone_title",
+      "label": "Card title",
+      "default": "Milestone Age Edition"
+    },
+    {
+      "type": "textarea",
+      "id": "milestone_desc",
+      "label": "Card description",
+      "default": "Pre-filled to Age 20, 25, 30, 35, or 40 so you skip coloring 1,000+ past weeks on Day 1. Pick Hollow Fillable or a signature gallery tone (Terracotta, Slate Blue, Sage, Amber, or Spectrum)."
+    },
+    {
+      "type": "text",
+      "id": "milestone_cta",
+      "label": "CTA label",
+      "default": "Shop Milestone Editions"
+    },
+    {
+      "type": "url",
+      "id": "milestone_link",
+      "label": "CTA link"
+    },
+    {
+      "type": "header",
+      "content": "Generic Blank Edition Card"
     },
     {
       "type": "image_picker",
@@ -282,7 +409,7 @@
       "type": "text",
       "id": "blank_badge",
       "label": "Badge label",
-      "default": "Normal & Colored · Fillable"
+      "default": "Fillable by Hand"
     },
     {
       "type": "text",
@@ -294,19 +421,19 @@
       "type": "text",
       "id": "blank_title",
       "label": "Card title",
-      "default": "Blank Editions (Normal & Colored)"
+      "default": "Generic Blank Edition"
     },
     {
       "type": "textarea",
       "id": "blank_desc",
       "label": "Card description",
-      "default": "4,160 crisp hollow week squares in Classic Monochrome or Colored Decade styles on thick uncoated archival matte paper — ready for a tactile Sunday ritual or effortless gifting."
+      "default": "4,160 crisp hollow week squares printed on thick 200–250 gsm uncoated archival matte paper — ready for a tactile weekly ritual with your favorite fine-liner pen or marker."
     },
     {
       "type": "text",
       "id": "blank_cta",
       "label": "CTA label",
-      "default": "Shop Blank Editions"
+      "default": "Shop Blank Edition"
     },
     {
       "type": "url",

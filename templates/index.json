@@ -5,14 +5,14 @@
       "settings": {
         "eyebrow": "Adoxa · A Life in Weeks",
         "heading": "Your Entire Life, Framed in Weeks.",
-        "subcopy": "Minimalist architectural life calendars in Blank (Classic Monochrome & Colored) and Semi-Personalized editions. Printed locally across the US, Europe, and OECD.",
-        "primary_cta_label": "Create Personalized Poster",
-        "primary_cta_link": "/collections/personalized",
-        "secondary_cta_label": "Shop Blank Editions",
-        "secondary_cta_link": "/collections/blank-edition",
-        "media_caption_left": "80-Year / 90-Year Grids",
-        "media_caption_right": "18×24″ · 50×70 cm",
-        "spec_1": "170–200 GSM Archival Matte",
+        "subcopy": "Minimalist architectural life calendars in three editions — pre-filled Milestone Age colorways, crisp hollow Blank prints to mark every Sunday, or custom birth-date prints. Printed locally across the US, Europe, and OECD.",
+        "primary_cta_label": "Shop Milestone & Blank",
+        "primary_cta_link": "/collections/all",
+        "secondary_cta_label": "Create Personalized Poster",
+        "secondary_cta_link": "/collections/personalized",
+        "media_caption_left": "80-Year · 4,160 Weeks",
+        "media_caption_right": "18×24″ · 50×70 · 24×36″",
+        "spec_1": "200–250 GSM Archival Matte",
         "spec_2": "Local US & EU Fulfillment",
         "spec_3": "3–7 Day Tracked Delivery"
       }
@@ -65,19 +65,25 @@
       "type": "adoxa-edition-compare",
       "settings": {
         "eyebrow": "Choose Your Edition",
-        "heading": "Two Editions. One Architectural Grid.",
-        "subtitle": "Both editions are printed locally to gallery standards across all three physical tiers.",
-        "personalized_badge": "Semi-Personalized",
-        "personalized_price": "From $35",
+        "heading": "Three Editions. One Architectural Grid.",
+        "subtitle": "Every edition is printed locally on 200–250 gsm uncoated archival matte paper across all three physical tiers.",
+        "personalized_badge": "Custom Birth Date",
+        "personalized_price": "From $39",
         "personalized_title": "Personalized Edition",
-        "personalized_desc": "Enter your birth date, choose Dark Gallery or Light Archival, pick an 80- or 90-year grid, and add an optional country or personal subtitle. Every lived week arrives pre-filled at 300 DPI.",
+        "personalized_desc": "Enter your exact birth date, choose Dark Gallery or Light Archival, pick an 80- or 90-year grid, and add an optional country or personal subtitle. Every lived week arrives pre-filled at 300 DPI.",
         "personalized_cta": "Personalize Your Poster",
         "personalized_link": "/collections/personalized",
-        "blank_badge": "Normal & Colored · Fillable",
+        "milestone_badge": "Most Popular · Ready to Ship",
+        "milestone_price": "From $32",
+        "milestone_title": "Milestone Age Edition",
+        "milestone_desc": "Pre-filled to Age 20, 25, 30, 35, or 40 so you skip coloring 1,000+ past weeks on Day 1. Pick Hollow Fillable or a signature gallery tone (Terracotta, Slate Blue, Sage, Amber, or Spectrum).",
+        "milestone_cta": "Shop Milestone Editions",
+        "milestone_link": "/collections/all",
+        "blank_badge": "Fillable by Hand",
         "blank_price": "From $29",
-        "blank_title": "Blank Editions (Normal & Colored)",
-        "blank_desc": "4,160 crisp hollow week squares in Classic Monochrome or Colored Decade styles on thick uncoated archival matte paper — ready for a tactile Sunday ritual or effortless gifting.",
-        "blank_cta": "Shop Blank Editions",
+        "blank_title": "Generic Blank Edition",
+        "blank_desc": "4,160 crisp hollow week squares printed on thick 200–250 gsm uncoated archival matte paper — ready for a tactile weekly ritual with your favorite fine-liner pen or marker.",
+        "blank_cta": "Shop Blank Edition",
         "blank_link": "/collections/blank-edition"
       }
     },
@@ -93,7 +99,7 @@
             "price_label": "From $29",
             "title": "Poster Paper",
             "description": "Uncoated museum-grade matte art print — easy to write on directly and fits any standard gallery frame.",
-            "spec_1": "170–200 gsm uncoated archival matte paper",
+            "spec_1": "200–250 gsm uncoated archival matte paper",
             "spec_2": "Zero glare · pen & marker friendly surface",
             "spec_3": "Ships rolled locally in US & EU (3–7 days)",
             "cta_label": "Shop Poster Paper",
@@ -109,7 +115,7 @@
             "price_label": "From $49",
             "title": "Magnetic Wood Hanger",
             "description": "Solid pine magnetic rails clamp top and bottom cleanly — effortless to hang and easy to mark every Sunday.",
-            "spec_1": "170–200 gsm uncoated matte + magnetic wood rails",
+            "spec_1": "200–250 gsm uncoated matte + magnetic wood rails",
             "spec_2": "Natural, Black, White & Dark Wood finishes",
             "spec_3": "Open paper surface — mark weeks without unframing",
             "cta_label": "Shop Wood Hanger",
@@ -125,7 +131,7 @@
             "price_label": "From $79",
             "title": "Wooden Frame",
             "description": "Ready-to-hang gallery wooden frame with crystal-clear shatterproof plexiglass and hanging hardware included.",
-            "spec_1": "170–200 gsm uncoated matte inside solid wood frame",
+            "spec_1": "200–250 gsm uncoated matte inside solid wood frame",
             "spec_2": "Shatterproof gallery plexiglass & wall hardware",
             "spec_3": "Ready to hang out of the box · ideal heirloom gift",
             "cta_label": "Shop Wooden Frame",
@@ -141,7 +147,7 @@
       "settings": {
         "eyebrow": "Materials & Presentation",
         "heading": "Three Gallery Formats, Built to Last.",
-        "subtitle": "Every tier starts with 170–200 gsm uncoated archival matte paper — glare-free, thick enough to hang crisp, and pen-friendly for weekly marking."
+        "subtitle": "Every tier starts with 200–250 gsm uncoated archival matte paper — glare-free, thick enough to hang crisp, and pen-friendly for weekly marking."
       }
     },
     "adoxa_faq": {
@@ -151,14 +157,14 @@
           "type": "faq_item",
           "settings": {
             "question": "How does the Personalized Edition work?",
-            "answer": "Enter your birth date, choose Dark Gallery or Light Archival, select an 80-year or 90-year grid, and add an optional country/subtitle or custom top title right on the product page. We calculate every week you have lived, highlight your current week, and generate a crisp 300 DPI print file before sending it to your nearest local print studio."
+            "answer": "Enter your birth date, choose Dark Gallery or Light Archival, select an 80-year or 90-year grid, and add an optional country/subtitle or custom top title right on the product page. We calculate every week you have lived, highlight your current week, and generate a crisp vector print file before sending it to your nearest local print studio."
           }
         },
         "faq_2": {
           "type": "faq_item",
           "settings": {
-            "question": "Can I write on the Blank Edition with pens or markers?",
-            "answer": "Yes. Every Adoxa poster is printed on thick 170–200 gsm uncoated archival matte paper specifically chosen so fine-liner pens, archival pigment markers, and pencils absorb cleanly with zero smudging and zero glare. The Magnetic Wood Hanger tier keeps the paper surface completely open for weekly marking."
+            "question": "Can I write on the Blank and Milestone Hollow posters with pens?",
+            "answer": "Yes. Every Adoxa poster is printed on thick 200–250 gsm uncoated archival matte paper with zero ink inside the hollow Light squares so fine-liner pens (Sakura Pigma Micron, Staedtler, Sharpie Ultra-Fine) absorb cleanly with zero smudging. On Dark Gallery prints, we recommend an opaque white or metallic gold gel pen (such as Sakura Gelly Roll White 08 or Posca PC-1M)."
           }
         },
         "faq_3": {
@@ -172,7 +178,7 @@
           "type": "faq_item",
           "settings": {
             "question": "What sizes, hanger finishes, and frame options are available?",
-            "answer": "Posters are offered in standard gallery sizes including 18×24″ (45×60 cm) and 20×28″ (50×70 cm) so they fit effortlessly into US and European interiors. Choose Poster Paper alone, our Magnetic Wood Hanger (natural, black, white, or dark pine rails), or our ready-to-hang Wooden Frame with shatterproof plexiglass."
+            "answer": "Posters are offered in four standard gallery sizes — 18×24″ and 24×36″ (US/CA) plus 50×70 cm and 60×90 cm (EU/Global) — with safe margins built to clear our Magnetic Wood Hanger rails (natural, black, white, or dark wood) and Wooden Frames cleanly."
           }
         },
         "faq_5": {

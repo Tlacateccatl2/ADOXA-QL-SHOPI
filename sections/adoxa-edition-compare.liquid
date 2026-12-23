@@ -82,6 +82,69 @@
 
       <article class="adoxa-edition-card">
         <div class="adoxa-edition-card__media">
+          {%- if section.settings.milestone_image != blank -%}
+            {{
+              section.settings.milestone_image
+              | image_url: width: 1000
+              | image_tag:
+                class: 'adoxa-edition-card__img',
+                widths: '480, 720, 1000',
+                sizes: '(min-width: 980px) 30vw, 100vw',
+                loading: 'lazy',
+                alt: section.settings.milestone_image.alt | default: 'Adoxa Milestone Age pre-filled poster'
+            }}
+          {%- else -%}
+            <img
+              src="{{ 'adoxa-edition-milestone.webp' | asset_url }}"
+              alt="Adoxa Milestone Age Edition pre-filled architectural life calendar"
+              class="adoxa-edition-card__img"
+              width="900"
+              height="1200"
+              loading="lazy"
+              decoding="async"
+            >
+          {%- endif -%}
+        </div>
+
+        <div class="adoxa-edition-card__body">
+          <div class="adoxa-edition-card__top">
+            <span class="adoxa-eyebrow">
+              {{ section.settings.milestone_badge | default: 'Most Popular · Ready to Ship' | escape }}
+            </span>
+            <span class="adoxa-edition-card__price">
+              {{ section.settings.milestone_price | default: 'From $32' | escape }}
+            </span>
+          </div>
+
+          <h3 class="adoxa-edition-card__title">
+            {{ section.settings.milestone_title | default: 'Milestone Age Edition' | escape }}
+          </h3>
+          <p class="adoxa-edition-card__desc">
+            {{
+              section.settings.milestone_desc
+              | default: 'Pre-filled to Age 20, 25, 30, 35, or 40 so you skip coloring 1,000+ past weeks on Day 1. Pick Hollow Fillable or a signature gallery tone (Terracotta, Slate Blue, Sage, Amber, or Spectrum).'
+              | escape
+            }}
+          </p>
+
+          <ul class="adoxa-edition-card__list">
+            <li>Instant automated local fulfillment — ships in 1–3 days</li>
+            <li>6 curated palettes: Hollow, Terracotta, Slate, Sage, Amber &amp; Spectrum</li>
+            <li>Zero ink inside hollow squares — crisp fine-liner pen feel</li>
+            <li>Effortless milestone gift for 20th, 25th, 30th &amp; 40th birthdays</li>
+          </ul>
+
+          <a
+            href="{{ section.settings.milestone_link | default: routes.all_products_collection_url }}"
+            class="adoxa-btn adoxa-btn--primary adoxa-btn--full"
+          >
+            {{ section.settings.milestone_cta | default: 'Shop Milestone Editions' | escape }}
+          </a>
+        </div>
+      </article>
+
+      <article class="adoxa-edition-card">
+        <div class="adoxa-edition-card__media">
           {%- if section.settings.blank_image != blank -%}
             {{
               section.settings.blank_image
@@ -89,7 +152,7 @@
               | image_tag:
                 class: 'adoxa-edition-card__img',
                 widths: '480, 720, 1000',
-                sizes: '(min-width: 820px) 46vw, 100vw',
+                sizes: '(min-width: 980px) 30vw, 100vw',
                 loading: 'lazy',
                 alt: section.settings.blank_image.alt | default: 'Adoxa Generic Blank Edition poster'
             }}
@@ -122,15 +185,15 @@
           <p class="adoxa-edition-card__desc">
             {{
               section.settings.blank_desc
-              | default: '4,160 crisp hollow week squares printed on thick uncoated archival matte paper — ready for a tactile weekly ritual with your favorite fine-liner pen or marker, or effortless gifting.'
+              | default: '4,160 crisp hollow week squares printed on thick 200–250 gsm uncoated archival matte paper — ready for a tactile weekly ritual with your favorite fine-liner pen or marker.'
               | escape
             }}
           </p>
 
           <ul class="adoxa-edition-card__list">
-            <li>Uncoated 170–200 gsm paper — zero smudging, zero glare</li>
-            <li>Instant production with zero customization wait</li>
-            <li>Ideal thoughtful gift when you don&rsquo;t need a birth date</li>
+            <li>Uncoated 200–250 gsm archival matte — zero smudging, zero glare</li>
+            <li>Instant automated production with zero customization wait</li>
+            <li>Ideal thoughtful gift when you don&rsquo;t need an exact birth date</li>
             <li>Available in Paper, Magnetic Wood Hanger, or Wooden Frame</li>
           </ul>
 
@@ -162,13 +225,13 @@
       "type": "text",
       "id": "heading",
       "label": "Section heading",
-      "default": "Two Editions. One Architectural Grid."
+      "default": "Three Editions. One Architectural Grid."
     },
     {
       "type": "textarea",
       "id": "subtitle",
       "label": "Section subtitle",
-      "default": "Both editions are printed locally to gallery standards across all three physical tiers."
+      "default": "Every edition is printed locally on 200–250 gsm uncoated archival matte paper across all three physical tiers."
     },
     {
       "type": "header",
@@ -183,13 +246,13 @@
       "type": "text",
       "id": "personalized_badge",
       "label": "Badge label",
-      "default": "Custom Pre-Filled"
+      "default": "Custom Birth Date"
     },
     {
       "type": "text",
       "id": "personalized_price",
       "label": "Starting price label",
-      "default": "From $35"
+      "default": "From $39"
     },
     {
       "type": "text",
@@ -201,7 +264,7 @@
       "type": "textarea",
       "id": "personalized_desc",
       "label": "Card description",
-      "default": "Enter your birth date, choose Dark Gallery or Light Archival, pick an 80- or 90-year grid, and add an optional country or personal subtitle. Every lived week arrives pre-filled at 300 DPI."
+      "default": "Enter your exact birth date, choose Dark Gallery or Light Archival, pick an 80- or 90-year grid, and add an optional country or personal subtitle. Every lived week arrives pre-filled at 300 DPI."
     },
     {
       "type": "text",
@@ -212,6 +275,50 @@
     {
       "type": "url",
       "id": "personalized_link",
+      "label": "CTA link"
+    },
+    {
+      "type": "header",
+      "content": "Milestone Age Edition Card"
+    },
+    {
+      "type": "image_picker",
+      "id": "milestone_image",
+      "label": "Milestone preview image"
+    },
+    {
+      "type": "text",
+      "id": "milestone_badge",
+      "label": "Badge label",
+      "default": "Most Popular · Ready to Ship"
+    },
+    {
+      "type": "text",
+      "id": "milestone_price",
+      "label": "Starting price label",
+      "default": "From $32"
+    },
+    {
+      "type": "text",
+      "id": "milestone_title",
+      "label": "Card title",
+      "default": "Milestone Age Edition"
+    },
+    {
+      "type": "textarea",
+      "id": "milestone_desc",
+      "label": "Card description",
+      "default": "Pre-filled to Age 20, 25, 30, 35, or 40 so you skip coloring 1,000+ past weeks on Day 1. Pick Hollow Fillable or a signature gallery tone (Terracotta, Slate Blue, Sage, Amber, or Spectrum)."
+    },
+    {
+      "type": "text",
+      "id": "milestone_cta",
+      "label": "CTA label",
+      "default": "Shop Milestone Editions"
+    },
+    {
+      "type": "url",
+      "id": "milestone_link",
       "label": "CTA link"
     },
     {
@@ -245,7 +352,7 @@
       "type": "textarea",
       "id": "blank_desc",
       "label": "Card description",
-      "default": "4,160 crisp hollow week squares printed on thick uncoated archival matte paper — ready for a tactile weekly ritual with your favorite fine-liner pen or marker, or effortless gifting."
+      "default": "4,160 crisp hollow week squares printed on thick 200–250 gsm uncoated archival matte paper — ready for a tactile weekly ritual with your favorite fine-liner pen or marker."
     },
     {
       "type": "text",

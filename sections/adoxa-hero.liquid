@@ -1,21 +1,36 @@
 {% comment %}
-  Adoxa — Split Gallery Hero Section (OS 2.0)
+  Adoxa — Split Gallery Hero Section (OS 2.0, EN/ES Bilingual)
   Editable headline, subcopy, dual CTAs (Personalized vs Blank), and framed mockup image slot.
 {% endcomment %}
+
+{%- liquid
+  assign is_es = false
+  if request.locale.iso_code == 'es'
+    assign is_es = true
+  endif
+-%}
 
 <section class="adoxa-section adoxa-hero" id="adoxa-hero-{{ section.id }}">
   <div class="adoxa-container">
     <div class="adoxa-hero__grid">
       <div class="adoxa-hero__content">
-        {%- if section.settings.eyebrow != blank -%}
+        {%- if is_es -%}
+          <span class="adoxa-eyebrow">{{ 'adoxa.home.hero.eyebrow' | t }}</span>
+        {%- elsif section.settings.eyebrow != blank -%}
           <span class="adoxa-eyebrow">{{ section.settings.eyebrow | escape }}</span>
         {%- endif -%}
 
         <h1 class="adoxa-hero__title">
-          {{ section.settings.heading | default: 'Your Entire Life, Framed in Weeks.' | escape }}
+          {%- if is_es -%}
+            {{ 'adoxa.home.hero.heading' | t }}
+          {%- else -%}
+            {{ section.settings.heading | default: 'Your Entire Life, Framed in Weeks.' | escape }}
+          {%- endif -%}
         </h1>
 
-        {%- if section.settings.subcopy != blank -%}
+        {%- if is_es -%}
+          <p class="adoxa-hero__subcopy">{{ 'adoxa.home.hero.subcopy' | t }}</p>
+        {%- elsif section.settings.subcopy != blank -%}
           <p class="adoxa-hero__subcopy">{{ section.settings.subcopy | escape }}</p>
         {%- endif -%}
 
@@ -24,20 +39,34 @@
             href="{{ section.settings.primary_cta_link | default: routes.all_products_collection_url }}"
             class="adoxa-btn adoxa-btn--primary"
           >
-            {{ section.settings.primary_cta_label | default: 'Create Personalized Poster' | escape }}
+            {%- if is_es -%}
+              {{ 'adoxa.home.hero.primary_cta' | t }}
+            {%- else -%}
+              {{ section.settings.primary_cta_label | default: 'Create Personalized Poster' | escape }}
+            {%- endif -%}
           </a>
           <a
             href="{{ section.settings.secondary_cta_link | default: routes.all_products_collection_url }}"
             class="adoxa-btn adoxa-btn--secondary"
           >
-            {{ section.settings.secondary_cta_label | default: 'Shop Blank Edition' | escape }}
+            {%- if is_es -%}
+              {{ 'adoxa.home.hero.secondary_cta' | t }}
+            {%- else -%}
+              {{ section.settings.secondary_cta_label | default: 'Shop Blank Editions' | escape }}
+            {%- endif -%}
           </a>
         </div>
 
         <ul class="adoxa-hero__specs" aria-label="Poster specifications">
-          <li>{{ section.settings.spec_1 | default: '170–200 GSM Archival Matte' | escape }}</li>
-          <li>{{ section.settings.spec_2 | default: 'Local US & EU Fulfillment' | escape }}</li>
-          <li>{{ section.settings.spec_3 | default: '3–7 Day Tracked Delivery' | escape }}</li>
+          <li>
+            {%- if is_es -%}{{ 'adoxa.home.hero.spec_1' | t }}{%- else -%}{{ section.settings.spec_1 | default: '170–200 GSM Archival Matte' | escape }}{%- endif -%}
+          </li>
+          <li>
+            {%- if is_es -%}{{ 'adoxa.home.hero.spec_2' | t }}{%- else -%}{{ section.settings.spec_2 | default: 'Local US & EU Fulfillment' | escape }}{%- endif -%}
+          </li>
+          <li>
+            {%- if is_es -%}{{ 'adoxa.home.hero.spec_3' | t }}{%- else -%}{{ section.settings.spec_3 | default: '3–7 Day Tracked Delivery' | escape }}{%- endif -%}
+          </li>
         </ul>
       </div>
 
@@ -66,10 +95,14 @@
           >
         {%- endif -%}
 
-        {%- if section.settings.media_caption_left != blank or section.settings.media_caption_right != blank -%}
+        {%- if is_es or section.settings.media_caption_left != blank or section.settings.media_caption_right != blank -%}
           <div class="adoxa-hero__caption">
-            <span>{{ section.settings.media_caption_left | escape }}</span>
-            <span>{{ section.settings.media_caption_right | escape }}</span>
+            <span>
+              {%- if is_es -%}{{ 'adoxa.home.hero.caption_left' | t }}{%- else -%}{{ section.settings.media_caption_left | escape }}{%- endif -%}
+            </span>
+            <span>
+              {%- if is_es -%}{{ 'adoxa.home.hero.caption_right' | t }}{%- else -%}{{ section.settings.media_caption_right | escape }}{%- endif -%}
+            </span>
           </div>
         {%- endif -%}
       </div>
@@ -99,7 +132,7 @@
       "type": "textarea",
       "id": "subcopy",
       "label": "Subcopy",
-      "default": "Minimalist architectural life calendars in two editions — custom pre-filled from your birth date or blank to mark by hand every Sunday. Printed locally across the US, Europe, and OECD."
+      "default": "Minimalist architectural life calendars in Blank (Classic Monochrome & Colored) and Semi-Personalized editions. Printed locally across the US, Europe, and OECD."
     },
     {
       "type": "text",
@@ -116,7 +149,7 @@
       "type": "text",
       "id": "secondary_cta_label",
       "label": "Secondary CTA label (Blank)",
-      "default": "Shop Blank Edition"
+      "default": "Shop Blank Editions"
     },
     {
       "type": "url",

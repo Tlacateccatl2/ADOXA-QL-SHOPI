@@ -39,9 +39,10 @@ THEMES = {
     "light": {
         "bg": "#FFFFFF",
         "title": "#141414",
-        "decade": "#747069",
+        "decade": "#66625B",
         "footer": "#47443E",
         "blank_cell": "#C7C1B8",
+        "blank_stroke": "#4A4742",
         "lived": "#141414",
         "current": "#C96A4B",
         "future_mid": "#C7C1B8",
@@ -51,9 +52,10 @@ THEMES = {
     "dark": {
         "bg": "#0D1014",
         "title": "#F2F1EE",
-        "decade": "#838B96",
+        "decade": "#8E96A2",
         "footer": "#A9B1BC",
         "blank_cell": "#353E49",
+        "blank_stroke": "#6E7886",
         "lived": "#EFECE6",
         "current": "#E0822D",
         "future_mid": "#17522E",
@@ -157,6 +159,15 @@ def main():
     mid_end_week = int(args.years * 0.65 * 52)
     late_end_week = int(args.years * 0.86 * 52)
 
+    blank_stroke_mm = max(0.28, cell_mm * 0.072)
+    blank_inset_mm = blank_stroke_mm / 2.0
+    blank_box_mm = cell_mm - blank_stroke_mm
+    blank_radius_mm = max(0.0, cell_mm * 0.09 - blank_inset_mm * 0.5)
+
+    if args.mode == "blank":
+        c.setStrokeColor(HexColor(theme["blank_stroke"]))
+        c.setLineWidth(blank_stroke_mm * mm)
+
     cur_y_top = grid_y_top_mm
     for r in range(rows):
         if r > 0 and r % 10 == 0:
@@ -173,10 +184,21 @@ def main():
             c.restoreState()
 
         for col in range(cols):
-            week_idx = r * cols + col
+            cell_x = grid_x0_mm + col * (cell_mm + gap_mm)
             if args.mode == "blank":
-                fill_hex = theme["blank_cell"]
-            elif week_idx < weeks_lived:
+                c.roundRect(
+                    (cell_x + blank_inset_mm) * mm,
+                    (cell_y + blank_inset_mm) * mm,
+                    blank_box_mm * mm,
+                    blank_box_mm * mm,
+                    blank_radius_mm * mm,
+                    stroke=1,
+                    fill=0,
+                )
+                continue
+
+            week_idx = r * cols + col
+            if week_idx < weeks_lived:
                 fill_hex = theme["lived"]
             elif week_idx == weeks_lived:
                 fill_hex = theme["current"]
@@ -187,7 +209,6 @@ def main():
             else:
                 fill_hex = theme["future_final"]
 
-            cell_x = grid_x0_mm + col * (cell_mm + gap_mm)
             c.setFillColor(HexColor(fill_hex))
             c.roundRect(cell_x * mm, cell_y * mm, cell_mm * mm, cell_mm * mm, radius_mm * mm, stroke=0, fill=1)
 

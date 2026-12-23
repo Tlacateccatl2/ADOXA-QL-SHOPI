@@ -847,10 +847,10 @@ body.adoxa-theme .cart-item__details dl .product-option dd {
   gap: 24px;
 }
 
-@media screen and (min-width: 820px) {
+@media screen and (min-width: 980px) {
   .adoxa-editions__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
   }
 }
 

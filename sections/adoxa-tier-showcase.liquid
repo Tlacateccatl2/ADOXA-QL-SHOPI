@@ -1,18 +1,33 @@
 {% comment %}
-  Adoxa — 3-Column Physical Tier Showcase (OS 2.0)
+  Adoxa — 3-Column Physical Tier Showcase (OS 2.0, EN/ES Bilingual)
   1. Poster Paper | 2. Magnetic Wood Hanger [Most Popular] | 3. Wooden Frame
 {% endcomment %}
+
+{%- liquid
+  assign is_es = false
+  if request.locale.iso_code == 'es'
+    assign is_es = true
+  endif
+-%}
 
 <section class="adoxa-section adoxa-tiers" id="adoxa-tiers">
   <div class="adoxa-container">
     <div class="adoxa-section-header adoxa-section-header--center">
-      {%- if section.settings.eyebrow != blank -%}
+      {%- if is_es -%}
+        <span class="adoxa-eyebrow">{{ 'adoxa.home.tiers.eyebrow' | t }}</span>
+      {%- elsif section.settings.eyebrow != blank -%}
         <span class="adoxa-eyebrow">{{ section.settings.eyebrow | escape }}</span>
       {%- endif -%}
       <h2 class="adoxa-section-title">
-        {{ section.settings.heading | default: 'Three Gallery Formats, Built to Last.' | escape }}
+        {%- if is_es -%}
+          {{ 'adoxa.home.tiers.heading' | t }}
+        {%- else -%}
+          {{ section.settings.heading | default: 'Three Gallery Formats, Built to Last.' | escape }}
+        {%- endif -%}
       </h2>
-      {%- if section.settings.subtitle != blank -%}
+      {%- if is_es -%}
+        <p class="adoxa-section-subtitle">{{ 'adoxa.home.tiers.subtitle' | t }}</p>
+      {%- elsif section.settings.subtitle != blank -%}
         <p class="adoxa-section-subtitle">{{ section.settings.subtitle | escape }}</p>
       {%- endif -%}
     </div>
@@ -26,6 +41,15 @@
           elsif forloop.index == 3
             assign fallback_asset = 'adoxa-tier-frame.webp'
           endif
+          assign pfx = 'adoxa.home.tiers.t' | append: forloop.index | append: '_'
+          assign k_label = pfx | append: 'label'
+          assign k_price = pfx | append: 'price'
+          assign k_title = pfx | append: 'title'
+          assign k_desc = pfx | append: 'desc'
+          assign k_s1 = pfx | append: 's1'
+          assign k_s2 = pfx | append: 's2'
+          assign k_s3 = pfx | append: 's3'
+          assign k_cta = pfx | append: 'cta'
         -%}
         <article
           class="adoxa-tier-card{% if block.settings.is_popular %} adoxa-tier-card--featured{% endif %}"
@@ -33,7 +57,11 @@
         >
           {%- if block.settings.is_popular -%}
             <span class="adoxa-tier-card__badge">
-              {{ block.settings.badge_text | default: 'Most Popular' | escape }}
+              {%- if is_es -%}
+                {{ 'adoxa.home.tiers.popular' | t }}
+              {%- else -%}
+                {{ block.settings.badge_text | default: 'Most Popular' | escape }}
+              {%- endif -%}
             </span>
           {%- endif -%}
 
@@ -64,27 +92,35 @@
 
           <div class="adoxa-tier-card__body">
             <div class="adoxa-tier-card__meta">
-              <span class="adoxa-eyebrow">{{ block.settings.tier_label | escape }}</span>
-              {%- if block.settings.price_label != blank -%}
+              <span class="adoxa-eyebrow">
+                {%- if is_es and forloop.index <= 3 -%}{{ k_label | t }}{%- else -%}{{ block.settings.tier_label | escape }}{%- endif -%}
+              </span>
+              {%- if is_es and forloop.index <= 3 -%}
+                <span class="adoxa-tier-card__price">{{ k_price | t }}</span>
+              {%- elsif block.settings.price_label != blank -%}
                 <span class="adoxa-tier-card__price">{{ block.settings.price_label | escape }}</span>
               {%- endif -%}
             </div>
 
-            <h3 class="adoxa-tier-card__title">{{ block.settings.title | escape }}</h3>
+            <h3 class="adoxa-tier-card__title">
+              {%- if is_es and forloop.index <= 3 -%}{{ k_title | t }}{%- else -%}{{ block.settings.title | escape }}{%- endif -%}
+            </h3>
 
-            {%- if block.settings.description != blank -%}
+            {%- if is_es and forloop.index <= 3 -%}
+              <p class="adoxa-tier-card__desc">{{ k_desc | t }}</p>
+            {%- elsif block.settings.description != blank -%}
               <p class="adoxa-tier-card__desc">{{ block.settings.description | escape }}</p>
             {%- endif -%}
 
             <ul class="adoxa-tier-card__specs">
-              {%- if block.settings.spec_1 != blank -%}
-                <li>{{ block.settings.spec_1 | escape }}</li>
-              {%- endif -%}
-              {%- if block.settings.spec_2 != blank -%}
-                <li>{{ block.settings.spec_2 | escape }}</li>
-              {%- endif -%}
-              {%- if block.settings.spec_3 != blank -%}
-                <li>{{ block.settings.spec_3 | escape }}</li>
+              {%- if is_es and forloop.index <= 3 -%}
+                <li>{{ k_s1 | t }}</li>
+                <li>{{ k_s2 | t }}</li>
+                <li>{{ k_s3 | t }}</li>
+              {%- else -%}
+                {%- if block.settings.spec_1 != blank -%}<li>{{ block.settings.spec_1 | escape }}</li>{%- endif -%}
+                {%- if block.settings.spec_2 != blank -%}<li>{{ block.settings.spec_2 | escape }}</li>{%- endif -%}
+                {%- if block.settings.spec_3 != blank -%}<li>{{ block.settings.spec_3 | escape }}</li>{%- endif -%}
               {%- endif -%}
             </ul>
 
@@ -92,7 +128,11 @@
               href="{{ block.settings.cta_link | default: routes.all_products_collection_url }}"
               class="adoxa-btn {% if block.settings.is_popular %}adoxa-btn--primary{% else %}adoxa-btn--secondary{% endif %} adoxa-btn--full"
             >
-              {{ block.settings.cta_label | default: 'Explore Format' | escape }}
+              {%- if is_es and forloop.index <= 3 -%}
+                {{ k_cta | t }}
+              {%- else -%}
+                {{ block.settings.cta_label | default: 'Explore Format' | escape }}
+              {%- endif -%}
             </a>
           </div>
         </article>

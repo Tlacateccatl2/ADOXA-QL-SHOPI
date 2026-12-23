@@ -1,11 +1,22 @@
 {% comment %}
-  Adoxa — 4-Item Local Print & Delivery Trust Bar (OS 2.0)
+  Adoxa — 4-Item Local Print & Delivery Trust Bar (OS 2.0, EN/ES Bilingual)
 {% endcomment %}
+
+{%- liquid
+  assign is_es = false
+  if request.locale.iso_code == 'es'
+    assign is_es = true
+  endif
+-%}
 
 <section class="adoxa-section adoxa-shipping-bar" aria-label="Fulfillment and shipping guarantees">
   <div class="adoxa-container">
     <div class="adoxa-shipping-bar__grid">
       {%- for block in section.blocks -%}
+        {%- liquid
+          assign title_key = 'adoxa.home.shipping_bar.item_' | append: forloop.index | append: '_title'
+          assign text_key = 'adoxa.home.shipping_bar.item_' | append: forloop.index | append: '_text'
+        -%}
         <div class="adoxa-shipping-bar__item" {{ block.shopify_attributes }}>
           <span class="adoxa-shipping-bar__icon" aria-hidden="true">
             {%- case block.settings.icon -%}
@@ -20,8 +31,16 @@
             {%- endcase -%}
           </span>
           <div>
-            <h2 class="adoxa-shipping-bar__title">{{ block.settings.title | escape }}</h2>
-            {%- if block.settings.text != blank -%}
+            <h2 class="adoxa-shipping-bar__title">
+              {%- if is_es and forloop.index <= 4 -%}
+                {{ title_key | t }}
+              {%- else -%}
+                {{ block.settings.title | escape }}
+              {%- endif -%}
+            </h2>
+            {%- if is_es and forloop.index <= 4 -%}
+              <p class="adoxa-shipping-bar__text">{{ text_key | t }}</p>
+            {%- elsif block.settings.text != blank -%}
               <p class="adoxa-shipping-bar__text">{{ block.settings.text | escape }}</p>
             {%- endif -%}
           </div>

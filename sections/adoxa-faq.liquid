@@ -1,36 +1,59 @@
 {% comment %}
-  Adoxa — 6-Question Clean Accordion FAQ (OS 2.0)
+  Adoxa — 6-Question Clean Accordion FAQ (OS 2.0, EN/ES Bilingual)
   Uses native semantic <details>/<summary> for instant zero-JS accessibility.
 {% endcomment %}
+
+{%- liquid
+  assign is_es = false
+  if request.locale.iso_code == 'es'
+    assign is_es = true
+  endif
+-%}
 
 <section class="adoxa-section adoxa-faq" id="adoxa-faq">
   <div class="adoxa-container">
     <div class="adoxa-faq__layout">
       <div class="adoxa-section-header">
-        {%- if section.settings.eyebrow != blank -%}
+        {%- if is_es -%}
+          <span class="adoxa-eyebrow">{{ 'adoxa.home.faq.eyebrow' | t }}</span>
+        {%- elsif section.settings.eyebrow != blank -%}
           <span class="adoxa-eyebrow">{{ section.settings.eyebrow | escape }}</span>
         {%- endif -%}
         <h2 class="adoxa-section-title">
-          {{ section.settings.heading | default: 'Frequently Asked Questions' | escape }}
+          {%- if is_es -%}
+            {{ 'adoxa.home.faq.heading' | t }}
+          {%- else -%}
+            {{ section.settings.heading | default: 'Frequently Asked Questions' | escape }}
+          {%- endif -%}
         </h2>
-        {%- if section.settings.subtitle != blank -%}
+        {%- if is_es -%}
+          <p class="adoxa-section-subtitle">{{ 'adoxa.home.faq.subtitle' | t }}</p>
+        {%- elsif section.settings.subtitle != blank -%}
           <p class="adoxa-section-subtitle">{{ section.settings.subtitle | escape }}</p>
         {%- endif -%}
       </div>
 
       <div class="adoxa-faq__list">
         {%- for block in section.blocks -%}
+          {%- liquid
+            assign q_key = 'adoxa.home.faq.q' | append: forloop.index
+            assign a_key = 'adoxa.home.faq.a' | append: forloop.index
+          -%}
           <details
             class="adoxa-faq__item"
             {% if forloop.first and section.settings.open_first %}open{% endif %}
             {{ block.shopify_attributes }}
           >
             <summary class="adoxa-faq__summary">
-              <span>{{ block.settings.question | escape }}</span>
+              <span>
+                {%- if is_es and forloop.index <= 6 -%}{{ q_key | t }}{%- else -%}{{ block.settings.question | escape }}{%- endif -%}
+              </span>
               <span class="adoxa-faq__plus" aria-hidden="true"></span>
             </summary>
             <div class="adoxa-faq__answer">
-              <p>{{ block.settings.answer | escape }}</p>
+              <p>
+                {%- if is_es and forloop.index <= 6 -%}{{ a_key | t }}{%- else -%}{{ block.settings.answer | escape }}{%- endif -%}
+              </p>
             </div>
           </details>
         {%- endfor -%}
@@ -105,7 +128,7 @@
         {
           "type": "faq_item",
           "settings": {
-            "question": "Can I write on the Blank Edition with pens or markers?",
+            "question": "Can I write on the Blank Editions (Normal & Colored) with pens or markers?",
             "answer": "Yes. Every Adoxa poster is printed on thick 170–200 gsm uncoated archival matte paper specifically chosen so fine-liner pens, archival pigment markers, and pencils absorb cleanly with zero smudging and zero glare. The Magnetic Wood Hanger tier keeps the paper surface completely open for weekly marking."
           }
         },
@@ -134,7 +157,7 @@
           "type": "faq_item",
           "settings": {
             "question": "What if my poster or frame arrives bent or damaged?",
-            "answer": "You are covered by our Free Damaged Replacement Guarantee. If your print, magnetic hanger, or wooden frame arrives creased, scratched, or damaged in transit, email us a quick photo within 30 days and we will reprint and reship a brand-new replacement at zero cost."
+            "answer": "You are covered by our Free Damaged Replacement Guarantee. If your print, magnetic hanger, or wooden frame arrives creased, scratched, or damaged in transit, email us a quick photo within 14 days and we will reprint and reship a brand-new replacement at zero cost."
           }
         }
       ]

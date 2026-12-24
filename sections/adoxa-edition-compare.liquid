@@ -19,9 +19,13 @@
       {%- endif -%}
       <h2 class="adoxa-section-title">
         {%- if is_es -%}
-          {{ 'adoxa.home.editions.heading' | t }}
+          {%- if section.settings.show_milestone -%}
+            {{ 'adoxa.home.editions.heading' | t }}
+          {%- else -%}
+            {{ 'adoxa.home.editions.heading_two' | t }}
+          {%- endif -%}
         {%- else -%}
-          {{ section.settings.heading | default: 'Three Editions. One Architectural Grid.' | escape }}
+          {{ section.settings.heading | default: 'Two Editions. One Architectural Grid.' | escape }}
         {%- endif -%}
       </h2>
       {%- if is_es -%}
@@ -31,7 +35,7 @@
       {%- endif -%}
     </div>
 
-    <div class="adoxa-editions__grid">
+    <div class="adoxa-editions__grid{% unless section.settings.show_milestone %} adoxa-editions__grid--two{% endunless %}">
       <article class="adoxa-edition-card adoxa-edition-card--dark">
         <div class="adoxa-edition-card__media">
           {%- if section.settings.personalized_image != blank -%}
@@ -115,6 +119,7 @@
         </div>
       </article>
 
+      {%- if section.settings.show_milestone -%}
       <article class="adoxa-edition-card">
         <div class="adoxa-edition-card__media">
           {%- if section.settings.milestone_image != blank -%}
@@ -197,6 +202,7 @@
           </a>
         </div>
       </article>
+      {%- endif -%}
 
       <article class="adoxa-edition-card">
         <div class="adoxa-edition-card__media">
@@ -255,7 +261,7 @@
             {%- else -%}
               {{
                 section.settings.blank_desc
-                | default: '4,160 crisp hollow week squares printed on thick 200–250 gsm uncoated archival matte paper — ready for a tactile weekly ritual with your favorite fine-liner pen or marker.'
+                | default: '4,160 crisp hollow week squares printed on thick 170–200 gsm uncoated archival matte paper — ready for a tactile weekly ritual with your favorite fine-liner pen or marker.'
                 | escape
               }}
             {%- endif -%}
@@ -291,6 +297,12 @@
   "class": "adoxa-editions-section",
   "settings": [
     {
+      "type": "checkbox",
+      "id": "show_milestone",
+      "label": "Show Milestone Age Edition card (3-column layout)",
+      "default": false
+    },
+    {
       "type": "text",
       "id": "eyebrow",
       "label": "Eyebrow label",
@@ -300,13 +312,13 @@
       "type": "text",
       "id": "heading",
       "label": "Section heading",
-      "default": "Three Editions. One Architectural Grid."
+      "default": "Two Editions. One Architectural Grid."
     },
     {
       "type": "textarea",
       "id": "subtitle",
       "label": "Section subtitle",
-      "default": "Every edition is printed locally on 200–250 gsm uncoated archival matte paper across all three physical tiers."
+      "default": "Every edition is printed locally on 170–200 gsm uncoated archival matte paper across all physical formats."
     },
     {
       "type": "header",
@@ -427,7 +439,7 @@
       "type": "textarea",
       "id": "blank_desc",
       "label": "Card description",
-      "default": "4,160 crisp hollow week squares printed on thick 200–250 gsm uncoated archival matte paper — ready for a tactile weekly ritual with your favorite fine-liner pen or marker."
+      "default": "4,160 crisp hollow week squares printed on thick 170–200 gsm uncoated archival matte paper — ready for a tactile weekly ritual with your favorite fine-liner pen or marker."
     },
     {
       "type": "text",

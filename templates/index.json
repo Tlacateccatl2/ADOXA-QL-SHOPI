@@ -5,14 +5,14 @@
       "settings": {
         "eyebrow": "Adoxa · A Life in Weeks",
         "heading": "Your Entire Life, Framed in Weeks.",
-        "subcopy": "Minimalist architectural life calendars in three editions — pre-filled Milestone Age colorways, crisp hollow Blank prints to mark every Sunday, or custom birth-date prints. Printed locally across the US, Europe, and OECD.",
-        "primary_cta_label": "Shop Milestone & Blank",
-        "primary_cta_link": "/collections/all",
-        "secondary_cta_label": "Create Personalized Poster",
-        "secondary_cta_link": "/collections/personalized",
+        "subcopy": "Minimalist architectural life calendars in crisp hollow Blank prints to mark every Sunday, or Personalized birth-date editions calculated to the week. Printed locally across the US, Europe, and OECD.",
+        "primary_cta_label": "Create Personalized Poster",
+        "primary_cta_link": "/collections/personalized",
+        "secondary_cta_label": "Shop Blank Editions",
+        "secondary_cta_link": "/collections/blank-edition",
         "media_caption_left": "80-Year · 4,160 Weeks",
         "media_caption_right": "18×24″ · 50×70 · 24×36″",
-        "spec_1": "200–250 GSM Archival Matte",
+        "spec_1": "170–200 GSM Archival Matte",
         "spec_2": "Local US & EU Fulfillment",
         "spec_3": "3–7 Day Tracked Delivery"
       }
@@ -64,9 +64,10 @@
     "adoxa_edition_compare": {
       "type": "adoxa-edition-compare",
       "settings": {
+        "show_milestone": false,
         "eyebrow": "Choose Your Edition",
-        "heading": "Three Editions. One Architectural Grid.",
-        "subtitle": "Every edition is printed locally on 200–250 gsm uncoated archival matte paper across all three physical tiers.",
+        "heading": "Two Editions. One Architectural Grid.",
+        "subtitle": "Every edition is printed locally on 170–200 gsm uncoated archival matte paper across all physical formats.",
         "personalized_badge": "Custom Birth Date",
         "personalized_price": "From $39",
         "personalized_title": "Personalized Edition",
@@ -82,7 +83,7 @@
         "blank_badge": "Fillable by Hand",
         "blank_price": "From $29",
         "blank_title": "Generic Blank Edition",
-        "blank_desc": "4,160 crisp hollow week squares printed on thick 200–250 gsm uncoated archival matte paper — ready for a tactile weekly ritual with your favorite fine-liner pen or marker.",
+        "blank_desc": "4,160 crisp hollow week squares printed on thick 170–200 gsm uncoated archival matte paper — ready for a tactile weekly ritual with your favorite fine-liner pen or marker.",
         "blank_cta": "Shop Blank Edition",
         "blank_link": "/collections/blank-edition"
       }
@@ -98,8 +99,8 @@
             "tier_label": "01 · Basic",
             "price_label": "From $29",
             "title": "Poster Paper",
-            "description": "Uncoated museum-grade matte art print — easy to write on directly and fits any standard gallery frame.",
-            "spec_1": "200–250 gsm uncoated archival matte paper",
+            "description": "Uncoated archival matte art print — easy to write on directly and fits any standard gallery frame.",
+            "spec_1": "170 gsm uncoated archival matte paper",
             "spec_2": "Zero glare · pen & marker friendly surface",
             "spec_3": "Ships rolled locally in US & EU (3–7 days)",
             "cta_label": "Shop Poster Paper",
@@ -115,7 +116,7 @@
             "price_label": "From $49",
             "title": "Magnetic Wood Hanger",
             "description": "Solid pine magnetic rails clamp top and bottom cleanly — effortless to hang and easy to mark every Sunday.",
-            "spec_1": "200–250 gsm uncoated matte + magnetic wood rails",
+            "spec_1": "170 gsm uncoated matte + magnetic wood rails",
             "spec_2": "Natural, Black, White & Dark Wood finishes",
             "spec_3": "Open paper surface — mark weeks without unframing",
             "cta_label": "Shop Wood Hanger",
@@ -130,8 +131,8 @@
             "tier_label": "03 · Premium",
             "price_label": "From $79",
             "title": "Wooden Frame",
-            "description": "Ready-to-hang gallery wooden frame with crystal-clear shatterproof plexiglass and hanging hardware included.",
-            "spec_1": "200–250 gsm uncoated matte inside solid wood frame",
+            "description": "Ready-to-hang gallery wooden frame with museum-grade 200 gsm matte print, shatterproof plexiglass, and hanging hardware included.",
+            "spec_1": "200 gsm museum-grade matte inside solid wood frame",
             "spec_2": "Shatterproof gallery plexiglass & wall hardware",
             "spec_3": "Ready to hang out of the box · ideal heirloom gift",
             "cta_label": "Shop Wooden Frame",
@@ -147,7 +148,7 @@
       "settings": {
         "eyebrow": "Materials & Presentation",
         "heading": "Three Gallery Formats, Built to Last.",
-        "subtitle": "Every tier starts with 200–250 gsm uncoated archival matte paper — glare-free, thick enough to hang crisp, and pen-friendly for weekly marking."
+        "subtitle": "Uncoated archival matte paper (170 gsm on paper & hanger tiers, upgraded to 200 gsm museum matte on framed premium) — glare-free and pen-friendly for weekly marking."
       }
     },
     "adoxa_faq": {
@@ -163,8 +164,8 @@
         "faq_2": {
           "type": "faq_item",
           "settings": {
-            "question": "Can I write on the Blank and Milestone Hollow posters with pens?",
-            "answer": "Yes. Every Adoxa poster is printed on thick 200–250 gsm uncoated archival matte paper with zero ink inside the hollow Light squares so fine-liner pens (Sakura Pigma Micron, Staedtler, Sharpie Ultra-Fine) absorb cleanly with zero smudging. On Dark Gallery prints, we recommend an opaque white or metallic gold gel pen (such as Sakura Gelly Roll White 08 or Posca PC-1M)."
+            "question": "Can I write on the Blank Edition posters with pens or markers?",
+            "answer": "Yes. Every Adoxa poster is printed on uncoated archival matte paper (170 gsm on standard & hanger formats, 200 gsm on our premium framed format) with zero ink inside the hollow Light squares so fine-liner pens (Sakura Pigma Micron, Staedtler, Sharpie Ultra-Fine) absorb cleanly with zero smudging. On Dark Gallery prints, we recommend an opaque white or metallic gold gel pen (such as Sakura Gelly Roll White 08 or Posca PC-1M)."
           }
         },
         "faq_3": {
@@ -192,7 +193,7 @@
           "type": "faq_item",
           "settings": {
             "question": "What if my poster or frame arrives bent or damaged?",
-            "answer": "You are covered by our Free Damaged Replacement Guarantee. If your print, magnetic hanger, or wooden frame arrives creased, scratched, or damaged in transit, email us a quick photo within 30 days and we will reprint and reship a brand-new replacement at zero cost."
+            "answer": "You are covered by our Free Damaged Replacement Guarantee. If your print, magnetic hanger, or wooden frame arrives creased, scratched, or damaged in transit, email us a quick photo within 14 days and we will reprint and reship a brand-new replacement at zero cost."
           }
         }
       },

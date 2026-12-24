@@ -112,6 +112,49 @@ TIME_BUDGET_PALETTES = {
     },
 }
 
+SPECTRUM_PALETTES = {
+    "classic": {
+        "label": "01 · Classic Indigo & Terracotta",
+        "light": {"sleep": "#5E68B8", "screens": "#B84C27"},
+        "dark":  {"sleep": "#6977D6", "screens": "#C85A32"},
+    },
+    "nordic-amber": {
+        "label": "02 · Nordic Steel & Warm Ochre",
+        "light": {"sleep": "#4B6B8A", "screens": "#D4953B"},
+        "dark":  {"sleep": "#5B84AA", "screens": "#DF9F42"},
+    },
+    "sage-terracotta": {
+        "label": "03 · Botanical Sage & Clay",
+        "light": {"sleep": "#67997D", "screens": "#C86246"},
+        "dark":  {"sleep": "#4F8E6E", "screens": "#D66C4E"},
+    },
+    "stone-crimson": {
+        "label": "04 · Warm Stone & Signal Crimson",
+        "light": {"sleep": "#ACA69D", "screens": "#C83E2B"},
+        "dark":  {"sleep": "#525C69", "screens": "#DF4B36"},
+    },
+    "midnight-copper": {
+        "label": "05 · Midnight Navy & Copper",
+        "light": {"sleep": "#2D4263", "screens": "#C66E3D"},
+        "dark":  {"sleep": "#486899", "screens": "#D67C49"},
+    },
+    "moss-rust": {
+        "label": "06 · Muted Olive & Deep Rust",
+        "light": {"sleep": "#748560", "screens": "#A9482E"},
+        "dark":  {"sleep": "#6B8053", "screens": "#C45638"},
+    },
+    "cobalt-vermilion": {
+        "label": "07 · Bauhaus Cobalt & Vermilion",
+        "light": {"sleep": "#325AA0", "screens": "#D6452C"},
+        "dark":  {"sleep": "#4A78C8", "screens": "#E6553C"},
+    },
+    "periwinkle-gold": {
+        "label": "08 · Soft Slate & Ochre Gold",
+        "light": {"sleep": "#8694CC", "screens": "#DDA73C"},
+        "dark":  {"sleep": "#6D7EC4", "screens": "#E3B04B"},
+    },
+}
+
 
 def register_fonts():
     here = Path(__file__).resolve().parent / "fonts"
@@ -209,6 +252,8 @@ def generate_poster(
     dob=None,
     age=25,
     remaining_style="hollow",
+    spectrum_palette="classic",
+    spectrum_free_style="hollow",  # "hollow" | "solid"
     tb_palette="signature",
     sleep_hours=8.0,
     screen_hours=4.0,
@@ -229,6 +274,7 @@ def generate_poster(
     font_reg, font_semi = register_fonts()
     spec = SIZES[size_name]
     theme = THEMES[theme_name]
+    spec_pal = SPECTRUM_PALETTES[spectrum_palette][theme_name]
     trim_w, trim_h = spec["trim_w"], spec["trim_h"]
     page_w, page_h = trim_w + 2 * BLEED_MM, trim_h + 2 * BLEED_MM
 
@@ -236,11 +282,14 @@ def generate_poster(
         if mode == "blank":
             tag = f"{years}yrs"
         elif mode == "generic-filled":
-            tag = f"age{age}-{remaining_style}"
+            if remaining_style == "spectrum":
+                tag = f"age{age}-spectrum-{spectrum_palette}-{spectrum_free_style}"
+            else:
+                tag = f"age{age}-{remaining_style}"
         elif mode == "time-budget":
             tag = f"age{age}-{tb_palette}" + ("-work" if include_work else "")
         else:
-            tag = dob
+            tag = f"{dob}-{spectrum_palette}" if spectrum_palette != "classic" else dob
         out_path = f"adoxa-{mode}-{tag}-{theme_name}-{size_name}-4mm-bleed.pdf"
 
     out_file = Path(out_path)
@@ -308,15 +357,16 @@ def generate_poster(
     tb_ranges: List[Tuple[int, int, str]] = []
     tb_free_weeks = 0
     legend_items: List[Tuple[str, str, bool]] = []  # (label, color_hex, is_hollow)
+    free_is_hollow = spectrum_free_style == "hollow"
 
     if mode == "personalized":
         dob_d = datetime.strptime(dob, "%Y-%m-%d").date()
         weeks_lived = max(0, (date.today() - dob_d).days // 7)
         legend_items = [
             ("LIVED", theme["lived"], False),
-            ("FREE", theme["future_mid"], False),
-            ("SLEEP", theme["future_late"], False),
-            ("SCREENS", theme["future_final"], False),
+            ("FREE", theme["blank_hollow_stroke"] if free_is_hollow else theme["future_mid"], free_is_hollow),
+            ("SLEEP", spec_pal["sleep"], False),
+            ("SCREENS", spec_pal["screens"], False),
         ]
     elif mode == "generic-filled":
         weeks_lived = max(0, min(years, age)) * 52
@@ -325,9 +375,9 @@ def generate_poster(
         elif remaining_style == "spectrum":
             legend_items = [
                 ("LIVED", theme["lived"], False),
-                ("FREE", theme["future_mid"], False),
-                ("SLEEP", theme["future_late"], False),
-                ("SCREENS", theme["future_final"], False),
+                ("FREE", theme["blank_hollow_stroke"] if free_is_hollow else theme["future_mid"], free_is_hollow),
+                ("SLEEP", spec_pal["sleep"], False),
+                ("SCREENS", spec_pal["screens"], False),
             ]
         else:
             legend_items = [
@@ -394,8 +444,9 @@ def generate_poster(
             draw_tracked_text(c, lbl, cur_x + swatch_pt + swatch_gap_pt, leg_y_pt, font_reg, leg_size_pt, leg_track_pt, theme["legend_text"], align="left")
             cur_x += item_w + item_gap_pt
 
-    # Draw 52 x rows Grid + Decade Labels
+    # Draw 52 x rows Grid + Decade Labels (0, 10, ..., 70, and final year 80/90)
     cur_y_top = grid_y_top_mm
+    label_x_mm = grid_x0_mm - max(5.2, cell_mm * 1.25)
     for r in range(rows):
         if r > 0 and r % 10 == 0:
             cur_y_top -= decade_gap_mm
@@ -403,13 +454,13 @@ def generate_poster(
             cur_y_top -= gap_mm
         cell_y = cur_y_top - cell_mm
 
-        if r % 10 == 0:
+        if r % 10 == 0 or r == rows - 1:
+            decade_lbl = str(years) if r == rows - 1 else str(r)
             c.saveState()
             c.setFillColor(HexColor(theme["decade"]))
             c.setFont(font_reg, decade_size_pt)
-            label_x_mm = grid_x0_mm - max(5.2, cell_mm * 1.25)
             label_y_mm = cell_y + (cell_mm - cap_h_mm) / 2.0
-            c.drawRightString(label_x_mm * mm, label_y_mm * mm, str(r))
+            c.drawRightString(label_x_mm * mm, label_y_mm * mm, decade_lbl)
             c.restoreState()
 
         for col in range(cols):
@@ -447,13 +498,17 @@ def generate_poster(
                     draw_hollow()
                 elif remaining_style == "spectrum":
                     if week_idx < mid_end_week:
-                        fill_hex = theme["future_mid"]
+                        if free_is_hollow:
+                            draw_hollow()
+                        else:
+                            c.setFillColor(HexColor(theme["future_mid"]))
+                            c.roundRect(cell_x * mm, cell_y * mm, cell_mm * mm, cell_mm * mm, radius_mm * mm, stroke=0, fill=1)
                     elif week_idx < late_end_week:
-                        fill_hex = theme["future_late"]
+                        c.setFillColor(HexColor(spec_pal["sleep"]))
+                        c.roundRect(cell_x * mm, cell_y * mm, cell_mm * mm, cell_mm * mm, radius_mm * mm, stroke=0, fill=1)
                     else:
-                        fill_hex = theme["future_final"]
-                    c.setFillColor(HexColor(fill_hex))
-                    c.roundRect(cell_x * mm, cell_y * mm, cell_mm * mm, cell_mm * mm, radius_mm * mm, stroke=0, fill=1)
+                        c.setFillColor(HexColor(spec_pal["screens"]))
+                        c.roundRect(cell_x * mm, cell_y * mm, cell_mm * mm, cell_mm * mm, radius_mm * mm, stroke=0, fill=1)
                 else:
                     c.setFillColor(HexColor(REMAINING_PALETTES[remaining_style][theme_name]))
                     c.roundRect(cell_x * mm, cell_y * mm, cell_mm * mm, cell_mm * mm, radius_mm * mm, stroke=0, fill=1)
@@ -473,17 +528,23 @@ def generate_poster(
                     c.roundRect(cell_x * mm, cell_y * mm, cell_mm * mm, cell_mm * mm, radius_mm * mm, stroke=0, fill=1)
             else:
                 if week_idx < weeks_lived:
-                    fill_hex = theme["lived"]
+                    c.setFillColor(HexColor(theme["lived"]))
+                    c.roundRect(cell_x * mm, cell_y * mm, cell_mm * mm, cell_mm * mm, radius_mm * mm, stroke=0, fill=1)
                 elif week_idx == weeks_lived:
-                    fill_hex = theme["current"]
+                    c.setFillColor(HexColor(theme["current"]))
+                    c.roundRect(cell_x * mm, cell_y * mm, cell_mm * mm, cell_mm * mm, radius_mm * mm, stroke=0, fill=1)
                 elif week_idx < mid_end_week:
-                    fill_hex = theme["future_mid"]
+                    if free_is_hollow:
+                        draw_hollow()
+                    else:
+                        c.setFillColor(HexColor(theme["future_mid"]))
+                        c.roundRect(cell_x * mm, cell_y * mm, cell_mm * mm, cell_mm * mm, radius_mm * mm, stroke=0, fill=1)
                 elif week_idx < late_end_week:
-                    fill_hex = theme["future_late"]
+                    c.setFillColor(HexColor(spec_pal["sleep"]))
+                    c.roundRect(cell_x * mm, cell_y * mm, cell_mm * mm, cell_mm * mm, radius_mm * mm, stroke=0, fill=1)
                 else:
-                    fill_hex = theme["future_final"]
-                c.setFillColor(HexColor(fill_hex))
-                c.roundRect(cell_x * mm, cell_y * mm, cell_mm * mm, cell_mm * mm, radius_mm * mm, stroke=0, fill=1)
+                    c.setFillColor(HexColor(spec_pal["screens"]))
+                    c.roundRect(cell_x * mm, cell_y * mm, cell_mm * mm, cell_mm * mm, radius_mm * mm, stroke=0, fill=1)
 
         cur_y_top = cell_y
 
@@ -574,11 +635,13 @@ def generate_poster(
 
 
 def main():
-    p = argparse.ArgumentParser(description="Generate print-ready Adoxa Life in Weeks Vector PDF v2.1 (4mm bleed).")
+    p = argparse.ArgumentParser(description="Generate print-ready Adoxa Life in Weeks Vector PDF v2.2 (4mm bleed).")
     p.add_argument("--mode", choices=["blank", "generic-filled", "time-budget", "personalized"], default="personalized")
     p.add_argument("--dob", help="Birth date YYYY-MM-DD (required for personalized)")
     p.add_argument("--age", type=int, default=25, help="Milestone age for generic-filled / time-budget")
     p.add_argument("--remaining-style", choices=["hollow", "sage", "amber", "slate", "terracotta", "stone", "spectrum"], default="hollow")
+    p.add_argument("--spectrum-palette", choices=list(SPECTRUM_PALETTES.keys()), default="classic")
+    p.add_argument("--spectrum-free-style", choices=["hollow", "solid"], default="hollow")
     p.add_argument("--tb-palette", choices=["signature", "red-shock", "soft-gallery"], default="signature")
     p.add_argument("--sleep-hours", type=float, default=8.0)
     p.add_argument("--screen-hours", type=float, default=4.0)
@@ -605,6 +668,8 @@ def main():
         dob=args.dob,
         age=args.age,
         remaining_style=args.remaining_style,
+        spectrum_palette=args.spectrum_palette,
+        spectrum_free_style=args.spectrum_free_style,
         tb_palette=args.tb_palette,
         sleep_hours=args.sleep_hours,
         screen_hours=args.screen_hours,

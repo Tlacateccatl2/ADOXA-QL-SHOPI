@@ -153,6 +153,68 @@ SPECTRUM_PALETTES = {
         "light": {"sleep": "#8694CC", "screens": "#DDA73C"},
         "dark":  {"sleep": "#6D7EC4", "screens": "#E3B04B"},
     },
+    # --- Missing combos using existing Adoxa core colors ---
+    "sage-amber": {
+        "label": "09 · Botanical Sage & Warm Amber",
+        "light": {"sleep": "#67997D", "screens": "#DFB05A"},
+        "dark":  {"sleep": "#4F8E6E", "screens": "#D9A441"},
+    },
+    "slate-sage": {
+        "label": "10 · Slate Indigo & Botanical Sage",
+        "light": {"sleep": "#5E68B8", "screens": "#67997D"},
+        "dark":  {"sleep": "#6977D6", "screens": "#4F8E6E"},
+    },
+    "amber-terracotta": {
+        "label": "11 · Warm Amber & Burnt Terracotta",
+        "light": {"sleep": "#DFB05A", "screens": "#B84C27"},
+        "dark":  {"sleep": "#D9A441", "screens": "#C85A32"},
+    },
+    "stone-sage": {
+        "label": "12 · Warm Stone & Botanical Sage",
+        "light": {"sleep": "#ACA69D", "screens": "#5D8A72"},
+        "dark":  {"sleep": "#525C69", "screens": "#4F8E6E"},
+    },
+    # --- High-converting commercial wall-art bestseller combos ---
+    "charcoal-gold": {
+        "label": "13 · Graphite Charcoal & Warm Gold",
+        "light": {"sleep": "#5F636B", "screens": "#C89B3C"},
+        "dark":  {"sleep": "#525A66", "screens": "#DBA943"},
+    },
+    "eucalyptus-rose": {
+        "label": "14 · Eucalyptus & Dusty Rose",
+        "light": {"sleep": "#5E8B7E", "screens": "#C97A7E"},
+        "dark":  {"sleep": "#4D8576", "screens": "#D48287"},
+    },
+    "teal-coral": {
+        "label": "15 · Deep Teal & Coral Terracotta",
+        "light": {"sleep": "#2A6F7B", "screens": "#D96B52"},
+        "dark":  {"sleep": "#358796", "screens": "#E3755B"},
+    },
+    "plum-sand": {
+        "label": "16 · Dusty Plum & Warm Sand",
+        "light": {"sleep": "#6D4C6E", "screens": "#CFA77A"},
+        "dark":  {"sleep": "#8A628C", "screens": "#D9B284"},
+    },
+    "forest-ochre": {
+        "label": "17 · Forest Pine & Burnt Ochre",
+        "light": {"sleep": "#2D5A47", "screens": "#C77B30"},
+        "dark":  {"sleep": "#3B7A60", "screens": "#D6893B"},
+    },
+    "steel-blush": {
+        "label": "18 · Steel Blue & Blush Clay",
+        "light": {"sleep": "#4E6E8E", "screens": "#D48A7C"},
+        "dark":  {"sleep": "#6186AB", "screens": "#DF9587"},
+    },
+    "mist-cobalt": {
+        "label": "19 · Cool Mist & Swiss Cobalt",
+        "light": {"sleep": "#9DA2AA", "screens": "#2552B8"},
+        "dark":  {"sleep": "#555F6D", "screens": "#3D6EE0"},
+    },
+    "espresso-mustard": {
+        "label": "20 · Espresso & Mid-Century Mustard",
+        "light": {"sleep": "#6E4F3A", "screens": "#D4A035"},
+        "dark":  {"sleep": "#8C654B", "screens": "#E0AC40"},
+    },
 }
 
 

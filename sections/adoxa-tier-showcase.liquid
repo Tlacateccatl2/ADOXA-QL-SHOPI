@@ -1,6 +1,6 @@
 {% comment %}
-  Adoxa — 3-Column Physical Tier Showcase (OS 2.0, EN/ES Bilingual)
-  1. Poster Paper | 2. Magnetic Wood Hanger [Most Popular] | 3. Wooden Frame
+  Adoxa — 4-Column Physical Tier Showcase (OS 2.0, EN/ES Bilingual)
+  1. Poster Only (Entry) | 2. Magnetic Wood Hanger [Most Popular] | 3. Wooden Frame | 4. 250 GSM Museum + Metal Frame
 {% endcomment %}
 
 {%- liquid
@@ -22,7 +22,7 @@
         {%- if is_es -%}
           {{ 'adoxa.home.tiers.heading' | t }}
         {%- else -%}
-          {{ section.settings.heading | default: 'Three Gallery Formats, Built to Last.' | escape }}
+          {{ section.settings.heading | default: 'Four Gallery Formats. One for Every Budget.' | escape }}
         {%- endif -%}
       </h2>
       {%- if is_es -%}
@@ -32,7 +32,7 @@
       {%- endif -%}
     </div>
 
-    <div class="adoxa-tiers__grid">
+    <div class="adoxa-tiers__grid{% if section.blocks.size == 4 %} adoxa-tiers__grid--four{% endif %}">
       {%- for block in section.blocks -%}
         {%- liquid
           assign fallback_asset = 'adoxa-tier-paper.webp'
@@ -40,6 +40,8 @@
             assign fallback_asset = 'adoxa-tier-hanger.webp'
           elsif forloop.index == 3
             assign fallback_asset = 'adoxa-tier-frame.webp'
+          elsif forloop.index == 4
+            assign fallback_asset = 'adoxa-tier-metal.webp'
           endif
           assign pfx = 'adoxa.home.tiers.t' | append: forloop.index | append: '_'
           assign k_label = pfx | append: 'label'
@@ -50,15 +52,24 @@
           assign k_s2 = pfx | append: 's2'
           assign k_s3 = pfx | append: 's3'
           assign k_cta = pfx | append: 'cta'
+          assign k_badge = pfx | append: 'badge'
+          assign show_badge = false
+          if block.settings.is_popular or block.settings.show_badge
+            assign show_badge = true
+          endif
         -%}
         <article
-          class="adoxa-tier-card{% if block.settings.is_popular %} adoxa-tier-card--featured{% endif %}"
+          class="adoxa-tier-card{% if block.settings.is_popular %} adoxa-tier-card--featured{% endif %}{% if forloop.index == 4 %} adoxa-tier-card--flagship{% endif %}"
           {{ block.shopify_attributes }}
         >
-          {%- if block.settings.is_popular -%}
-            <span class="adoxa-tier-card__badge">
-              {%- if is_es -%}
-                {{ 'adoxa.home.tiers.popular' | t }}
+          {%- if show_badge -%}
+            <span class="adoxa-tier-card__badge{% if forloop.index == 4 and block.settings.is_popular == false %} adoxa-tier-card__badge--accent{% endif %}">
+              {%- if is_es and forloop.index <= 4 -%}
+                {%- if block.settings.is_popular -%}
+                  {{ 'adoxa.home.tiers.popular' | t }}
+                {%- else -%}
+                  {{ k_badge | t }}
+                {%- endif -%}
               {%- else -%}
                 {{ block.settings.badge_text | default: 'Most Popular' | escape }}
               {%- endif -%}
@@ -73,7 +84,7 @@
                 | image_tag:
                   class: 'adoxa-tier-card__img',
                   widths: '400, 650, 900',
-                  sizes: '(min-width: 820px) 30vw, 100vw',
+                  sizes: '(min-width: 1080px) 24vw, (min-width: 640px) 46vw, 100vw',
                   loading: 'lazy',
                   alt: block.settings.image.alt | default: block.settings.title
               }}
@@ -93,9 +104,9 @@
           <div class="adoxa-tier-card__body">
             <div class="adoxa-tier-card__meta">
               <span class="adoxa-eyebrow">
-                {%- if is_es and forloop.index <= 3 -%}{{ k_label | t }}{%- else -%}{{ block.settings.tier_label | escape }}{%- endif -%}
+                {%- if is_es and forloop.index <= 4 -%}{{ k_label | t }}{%- else -%}{{ block.settings.tier_label | escape }}{%- endif -%}
               </span>
-              {%- if is_es and forloop.index <= 3 -%}
+              {%- if is_es and forloop.index <= 4 -%}
                 <span class="adoxa-tier-card__price">{{ k_price | t }}</span>
               {%- elsif block.settings.price_label != blank -%}
                 <span class="adoxa-tier-card__price">{{ block.settings.price_label | escape }}</span>
@@ -103,17 +114,17 @@
             </div>
 
             <h3 class="adoxa-tier-card__title">
-              {%- if is_es and forloop.index <= 3 -%}{{ k_title | t }}{%- else -%}{{ block.settings.title | escape }}{%- endif -%}
+              {%- if is_es and forloop.index <= 4 -%}{{ k_title | t }}{%- else -%}{{ block.settings.title | escape }}{%- endif -%}
             </h3>
 
-            {%- if is_es and forloop.index <= 3 -%}
+            {%- if is_es and forloop.index <= 4 -%}
               <p class="adoxa-tier-card__desc">{{ k_desc | t }}</p>
             {%- elsif block.settings.description != blank -%}
               <p class="adoxa-tier-card__desc">{{ block.settings.description | escape }}</p>
             {%- endif -%}
 
             <ul class="adoxa-tier-card__specs">
-              {%- if is_es and forloop.index <= 3 -%}
+              {%- if is_es and forloop.index <= 4 -%}
                 <li>{{ k_s1 | t }}</li>
                 <li>{{ k_s2 | t }}</li>
                 <li>{{ k_s3 | t }}</li>
@@ -128,7 +139,7 @@
               href="{{ block.settings.cta_link | default: routes.all_products_collection_url }}"
               class="adoxa-btn {% if block.settings.is_popular %}adoxa-btn--primary{% else %}adoxa-btn--secondary{% endif %} adoxa-btn--full"
             >
-              {%- if is_es and forloop.index <= 3 -%}
+              {%- if is_es and forloop.index <= 4 -%}
                 {{ k_cta | t }}
               {%- else -%}
                 {{ block.settings.cta_label | default: 'Explore Format' | escape }}
@@ -146,25 +157,25 @@
   "name": "Adoxa Tier Showcase",
   "tag": "div",
   "class": "adoxa-tiers-section",
-  "max_blocks": 3,
+  "max_blocks": 4,
   "settings": [
     {
       "type": "text",
       "id": "eyebrow",
       "label": "Eyebrow label",
-      "default": "Materials & Presentation"
+      "default": "Materials & Pricing Tiers"
     },
     {
       "type": "text",
       "id": "heading",
       "label": "Section heading",
-      "default": "Three Gallery Formats, Built to Last."
+      "default": "Four Gallery Formats. One for Every Budget."
     },
     {
       "type": "textarea",
       "id": "subtitle",
       "label": "Section subtitle",
-      "default": "Every tier starts with 170–200 gsm uncoated archival matte paper — glare-free, thick enough to hang crisp, and pen-friendly for weekly marking."
+      "default": "Start with our student-friendly archival print or upgrade to magnetic pine rails, solid wood, or 250 gsm museum matte inside an anodized aluminum frame."
     }
   ],
   "blocks": [
@@ -184,6 +195,12 @@
           "default": false
         },
         {
+          "type": "checkbox",
+          "id": "show_badge",
+          "label": "Show corner badge (e.g. Free Shipping)",
+          "default": false
+        },
+        {
           "type": "text",
           "id": "badge_text",
           "label": "Highlight badge text",
@@ -193,25 +210,25 @@
           "type": "text",
           "id": "tier_label",
           "label": "Tier label",
-          "default": "Tier 01"
+          "default": "01 · Entry"
         },
         {
           "type": "text",
           "id": "price_label",
           "label": "Price label",
-          "default": "From $29"
+          "default": "From $22"
         },
         {
           "type": "text",
           "id": "title",
           "label": "Title",
-          "default": "Poster Paper"
+          "default": "Poster Paper Only"
         },
         {
           "type": "textarea",
           "id": "description",
           "label": "Description",
-          "default": "Museum-grade uncoated matte art print ready for your own frame or minimalist tape mounting."
+          "default": "Archival uncoated matte art print — student-friendly entry price, pen-friendly, and fits any standard frame."
         },
         {
           "type": "text",
@@ -229,7 +246,7 @@
           "type": "text",
           "id": "spec_3",
           "label": "Spec bullet 3",
-          "default": "18×24″ (45×60 cm) & 20×28″ (50×70 cm)"
+          "default": "12×16″ (A3), 18×24″ (50×70 cm) & 24×36″"
         },
         {
           "type": "text",
@@ -253,28 +270,30 @@
           "type": "tier",
           "settings": {
             "is_popular": false,
-            "tier_label": "01 · Basic",
-            "price_label": "From $29",
-            "title": "Poster Paper",
-            "description": "Uncoated museum-grade matte art print — easy to write on directly and fits any standard gallery frame.",
+            "show_badge": false,
+            "tier_label": "01 · Entry",
+            "price_label": "From $22",
+            "title": "Poster Paper Only",
+            "description": "Uncoated archival matte art print — effortless student budget entry that writes cleanly and fits any standard frame.",
             "spec_1": "170–200 gsm uncoated archival matte paper",
             "spec_2": "Zero glare · pen & marker friendly surface",
-            "spec_3": "Ships rolled locally in US & EU (3–7 days)",
-            "cta_label": "Shop Poster Paper"
+            "spec_3": "12×16″ (A3), 18×24″ & 24×36″ · ships rolled",
+            "cta_label": "Shop Poster Only"
           }
         },
         {
           "type": "tier",
           "settings": {
             "is_popular": true,
+            "show_badge": true,
             "badge_text": "Most Popular",
-            "tier_label": "02 · Mid Tier",
+            "tier_label": "02 · Budget Hang",
             "price_label": "From $49",
             "title": "Magnetic Wood Hanger",
-            "description": "Solid pine magnetic rails clamp top and bottom cleanly — effortless to hang and easy to mark every Sunday.",
+            "description": "Solid pine magnetic rails clamp top and bottom cleanly — hang in 10 seconds and mark every Sunday without unframing.",
             "spec_1": "170–200 gsm uncoated matte + magnetic wood rails",
             "spec_2": "Natural, Black, White & Dark Wood finishes",
-            "spec_3": "Open paper surface — mark weeks without unframing",
+            "spec_3": "Open paper surface — mark weeks effortlessly",
             "cta_label": "Shop Wood Hanger"
           }
         },
@@ -282,14 +301,31 @@
           "type": "tier",
           "settings": {
             "is_popular": false,
-            "tier_label": "03 · Premium",
+            "show_badge": false,
+            "tier_label": "03 · Mid Gallery",
             "price_label": "From $79",
             "title": "Wooden Frame",
-            "description": "Ready-to-hang gallery wooden frame with crystal-clear shatterproof plexiglass and hanging hardware included.",
-            "spec_1": "170–200 gsm uncoated matte inside solid wood frame",
+            "description": "Ready-to-hang gallery wooden frame with crisp 200 gsm matte print, shatterproof plexiglass, and wall hardware included.",
+            "spec_1": "200 gsm matte print inside solid wood frame",
             "spec_2": "Shatterproof gallery plexiglass & wall hardware",
-            "spec_3": "Ready to hang out of the box · ideal heirloom gift",
+            "spec_3": "Ready to hang out of the box · ideal gift",
             "cta_label": "Shop Wooden Frame"
+          }
+        },
+        {
+          "type": "tier",
+          "settings": {
+            "is_popular": false,
+            "show_badge": true,
+            "badge_text": "Free Shipping",
+            "tier_label": "04 · Flagship",
+            "price_label": "From $109",
+            "title": "Museum Paper + Metal Frame",
+            "description": "Heavyweight 250 gsm acid-free museum matte paper inside an ultra-sleek anodized aluminum frame built to last decades.",
+            "spec_1": "250 gsm acid-free museum-grade archival matte",
+            "spec_2": "Sleek anodized aluminum frame (Black / Silver / White)",
+            "spec_3": "Shatterproof plexiglass · Free tracked shipping",
+            "cta_label": "Shop Metal Frame"
           }
         }
       ]

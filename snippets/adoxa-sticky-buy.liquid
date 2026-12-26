@@ -1,0 +1,41 @@
+{% comment %}
+  Adoxa — Mobile Sticky Quick-Buy Bar
+  Visible ONLY on mobile (< 750px) once the native Buy Buttons scroll out of view.
+  Delegates cleanly to the native Shopify <product-form> submit button so variant IDs,
+  Gelato SKU mapping, and Personalized Line Item Properties validation always run intact.
+{% endcomment %}
+
+{%- if product != blank -%}
+  {%- assign current_variant = product.selected_or_first_available_variant -%}
+  <div
+    class="adoxa-sticky-buy"
+    data-adoxa-sticky-buy
+    data-section-id="{{ section.id }}"
+    data-form-id="{{ product_form_id }}"
+    aria-hidden="true"
+  >
+    <div class="adoxa-sticky-buy__inner">
+      <div class="adoxa-sticky-buy__info">
+        <span class="adoxa-sticky-buy__price" data-adoxa-sticky-price>
+          {{- current_variant.price | money -}}
+        </span>
+        <span class="adoxa-sticky-buy__meta">
+          {{- 'adoxa.sticky_buy.subcopy' | t -}}
+        </span>
+      </div>
+      <button
+        type="button"
+        class="adoxa-btn adoxa-btn--primary adoxa-sticky-buy__cta"
+        data-adoxa-sticky-cta
+        {% unless current_variant.available %}disabled{% endunless %}
+      >
+        {%- if current_variant.available -%}
+          {{- 'adoxa.sticky_buy.cta' | t -}}
+        {%- else -%}
+          {{- 'products.product.sold_out' | t -}}
+        {%- endif -%}
+      </button>
+    </div>
+  </div>
+  <script src="{{ 'adoxa-sticky-buy.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}

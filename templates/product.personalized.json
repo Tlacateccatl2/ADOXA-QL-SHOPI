@@ -16,6 +16,20 @@
         "price": {
           "type": "price"
         },
+        "adoxa_tier_switcher": {
+          "type": "adoxa_tier_switcher",
+          "settings": {
+            "heading": "Format & Budget · 4 Tiers",
+            "paper_price": "From $22",
+            "paper_link": "/collections/poster-paper",
+            "hanger_price": "From $49",
+            "hanger_link": "/collections/wood-hanger",
+            "frame_price": "From $79",
+            "frame_link": "/collections/wooden-frame",
+            "metal_price": "From $109",
+            "metal_link": "/collections/metal-frame"
+          }
+        },
         "variant_picker": {
           "type": "variant_picker",
           "settings": {
@@ -27,7 +41,7 @@
           "type": "adoxa_personalization",
           "settings": {
             "eyebrow": "Personalize Your Poster",
-            "subcopy": "We calculate your exact week grid from your birth date and verify every margin at 300 DPI before local printing."
+            "subcopy": "Enter your birth date to preview your exact lived & remaining weeks — verified at 300 DPI before local printing."
           }
         },
         "quantity_selector": {
@@ -43,12 +57,12 @@
         "adoxa_product_trust": {
           "type": "adoxa_product_trust",
           "settings": {
-            "shipping_heading": "Local US & EU Printing · 3–7 Business Days",
-            "shipping_subcopy": "Printed near you across 32 countries (USA, Europe, UK, Canada & Australia) with tracked delivery and no surprise customs fees.",
+            "shipping_heading": "Ships to US, Europe, Mexico & Worldwide",
+            "shipping_subcopy": "Printed locally across 32 countries with tracked delivery. Free shipping on orders $95+.",
             "guarantee_heading": "Free Damaged Replacement Guarantee",
             "guarantee_subcopy": "Arrives bent or damaged? Send a quick photo and we reprint and reship it free.",
-            "payment_heading": "Secure Express Checkout",
-            "payment_subcopy": "Apple Pay, Google Pay & major cards via encrypted Shopify Checkout."
+            "payment_heading": "15-Second Express Checkout",
+            "payment_subcopy": "Apple Pay, Google Pay, Shop Pay & major cards via encrypted Shopify Checkout."
           }
         },
         "description": {
@@ -65,6 +79,7 @@
         "vendor",
         "title",
         "price",
+        "adoxa_tier_switcher",
         "variant_picker",
         "adoxa_personalization",
         "quantity_selector",

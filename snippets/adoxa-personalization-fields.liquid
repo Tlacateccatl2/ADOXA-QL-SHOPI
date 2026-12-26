@@ -152,42 +152,50 @@
     </div>
   </div>
 
-  <div class="adoxa-field-group">
-    <label class="adoxa-label" for="adoxa-country-{{ section.id }}">
-      {{ 'adoxa.personalize.subtitle_label' | t }}
-      <span class="adoxa-optional">{{ 'adoxa.personalize.subtitle_optional' | t }}</span>
-    </label>
-    <input
-      id="adoxa-country-{{ section.id }}"
-      class="adoxa-input"
-      type="text"
-      name="properties[Country / Subtitle]"
-      form="{{ product_form_id }}"
-      maxlength="32"
-      placeholder="{{ 'adoxa.personalize.subtitle_placeholder' | t }}"
-      autocomplete="country-name"
-      data-adoxa-subtitle
-    >
-    <span class="adoxa-helper">{{ 'adoxa.personalize.subtitle_helper' | t }}</span>
-  </div>
+  <details class="adoxa-optional-accordion">
+    <summary class="adoxa-optional-accordion__summary">
+      <span>{{ 'adoxa.personalize.optional_toggle' | t }}</span>
+      <span class="adoxa-optional-accordion__icon" aria-hidden="true"></span>
+    </summary>
+    <div class="adoxa-optional-accordion__body">
+      <div class="adoxa-field-group">
+        <label class="adoxa-label" for="adoxa-country-{{ section.id }}">
+          {{ 'adoxa.personalize.subtitle_label' | t }}
+          <span class="adoxa-optional">{{ 'adoxa.personalize.subtitle_optional' | t }}</span>
+        </label>
+        <input
+          id="adoxa-country-{{ section.id }}"
+          class="adoxa-input"
+          type="text"
+          name="properties[Country / Subtitle]"
+          form="{{ product_form_id }}"
+          maxlength="32"
+          placeholder="{{ 'adoxa.personalize.subtitle_placeholder' | t }}"
+          autocomplete="country-name"
+          data-adoxa-subtitle
+        >
+        <span class="adoxa-helper">{{ 'adoxa.personalize.subtitle_helper' | t }}</span>
+      </div>
 
-  <div class="adoxa-field-group">
-    <label class="adoxa-label" for="adoxa-title-{{ section.id }}">
-      {{ 'adoxa.personalize.title_label' | t }}
-      <span class="adoxa-optional">{{ 'adoxa.personalize.title_optional' | t }}</span>
-    </label>
-    <input
-      id="adoxa-title-{{ section.id }}"
-      class="adoxa-input"
-      type="text"
-      name="properties[Custom Title]"
-      form="{{ product_form_id }}"
-      maxlength="32"
-      value="A LIFE IN WEEKS"
-      placeholder="A LIFE IN WEEKS"
-      data-adoxa-title
-    >
-  </div>
+      <div class="adoxa-field-group">
+        <label class="adoxa-label" for="adoxa-title-{{ section.id }}">
+          {{ 'adoxa.personalize.title_label' | t }}
+          <span class="adoxa-optional">{{ 'adoxa.personalize.title_optional' | t }}</span>
+        </label>
+        <input
+          id="adoxa-title-{{ section.id }}"
+          class="adoxa-input"
+          type="text"
+          name="properties[Custom Title]"
+          form="{{ product_form_id }}"
+          maxlength="32"
+          value="A LIFE IN WEEKS"
+          placeholder="A LIFE IN WEEKS"
+          data-adoxa-title
+        >
+      </div>
+    </div>
+  </details>
 
   <div class="adoxa-live-poster" aria-live="polite">
     <div class="adoxa-live-poster__frame">

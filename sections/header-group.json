@@ -17,10 +17,8 @@
         "announcement-bar-0": {
           "type": "announcement",
           "settings": {
-            "text": "Printed locally in US & Europe (32 countries) · 3–7 day tracked delivery",
-            "text_alignment": "center",
-            "color_scheme": "scheme-3",
-            "link": ""
+            "text": "From $22 · Ships to USA, Europe, Mexico & Worldwide · Free shipping $95+",
+            "link": "/#adoxa-tiers"
           }
         }
       },

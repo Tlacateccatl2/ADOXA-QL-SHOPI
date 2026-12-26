@@ -57,15 +57,45 @@
           </a>
         </div>
 
+        {%- if section.settings.show_price_ladder -%}
+          <div class="adoxa-hero__tiers" aria-label="{{ 'adoxa.home.hero.tiers_aria' | t }}">
+            <span class="adoxa-hero__tiers-label">
+              {%- if is_es -%}
+                {{ 'adoxa.home.hero.tiers_label' | t }}
+              {%- else -%}
+                {{ section.settings.price_ladder_label | default: '4 Formats · For Every Budget' | escape }}
+              {%- endif -%}
+            </span>
+            <div class="adoxa-hero__tiers-grid">
+              <a href="{{ section.settings.tier_1_link | default: '#adoxa-tiers' }}" class="adoxa-hero-tier">
+                <span class="adoxa-hero-tier__name">{{ 'adoxa.home.hero.tier_1_name' | t }}</span>
+                <strong class="adoxa-hero-tier__price">{{ 'adoxa.home.hero.tier_1_price' | t }}</strong>
+              </a>
+              <a href="{{ section.settings.tier_2_link | default: '#adoxa-tiers' }}" class="adoxa-hero-tier adoxa-hero-tier--popular">
+                <span class="adoxa-hero-tier__name">{{ 'adoxa.home.hero.tier_2_name' | t }}</span>
+                <strong class="adoxa-hero-tier__price">{{ 'adoxa.home.hero.tier_2_price' | t }}</strong>
+              </a>
+              <a href="{{ section.settings.tier_3_link | default: '#adoxa-tiers' }}" class="adoxa-hero-tier">
+                <span class="adoxa-hero-tier__name">{{ 'adoxa.home.hero.tier_3_name' | t }}</span>
+                <strong class="adoxa-hero-tier__price">{{ 'adoxa.home.hero.tier_3_price' | t }}</strong>
+              </a>
+              <a href="{{ section.settings.tier_4_link | default: '#adoxa-tiers' }}" class="adoxa-hero-tier">
+                <span class="adoxa-hero-tier__name">{{ 'adoxa.home.hero.tier_4_name' | t }}</span>
+                <strong class="adoxa-hero-tier__price">{{ 'adoxa.home.hero.tier_4_price' | t }}</strong>
+              </a>
+            </div>
+          </div>
+        {%- endif -%}
+
         <ul class="adoxa-hero__specs" aria-label="Poster specifications">
           <li>
-            {%- if is_es -%}{{ 'adoxa.home.hero.spec_1' | t }}{%- else -%}{{ section.settings.spec_1 | default: '170–200 GSM Archival Matte' | escape }}{%- endif -%}
+            {%- if is_es -%}{{ 'adoxa.home.hero.spec_1' | t }}{%- else -%}{{ section.settings.spec_1 | default: '170–250 GSM Archival Matte' | escape }}{%- endif -%}
           </li>
           <li>
-            {%- if is_es -%}{{ 'adoxa.home.hero.spec_2' | t }}{%- else -%}{{ section.settings.spec_2 | default: 'Local US & EU Fulfillment' | escape }}{%- endif -%}
+            {%- if is_es -%}{{ 'adoxa.home.hero.spec_2' | t }}{%- else -%}{{ section.settings.spec_2 | default: 'US, EU, Mexico & Worldwide' | escape }}{%- endif -%}
           </li>
           <li>
-            {%- if is_es -%}{{ 'adoxa.home.hero.spec_3' | t }}{%- else -%}{{ section.settings.spec_3 | default: '3–7 Day Tracked Delivery' | escape }}{%- endif -%}
+            {%- if is_es -%}{{ 'adoxa.home.hero.spec_3' | t }}{%- else -%}{{ section.settings.spec_3 | default: '15-Sec Express Checkout' | escape }}{%- endif -%}
           </li>
         </ul>
       </div>
@@ -177,19 +207,55 @@
       "type": "text",
       "id": "spec_1",
       "label": "Spec pill 1",
-      "default": "170–200 GSM Archival Matte"
+      "default": "170–250 GSM Archival Matte"
     },
     {
       "type": "text",
       "id": "spec_2",
       "label": "Spec pill 2",
-      "default": "Local US & EU Fulfillment"
+      "default": "US, EU, Mexico & Worldwide"
     },
     {
       "type": "text",
       "id": "spec_3",
       "label": "Spec pill 3",
-      "default": "3–7 Day Tracked Delivery"
+      "default": "15-Sec Express Checkout"
+    },
+    {
+      "type": "header",
+      "content": "4-Tier Quick Price Strip"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_price_ladder",
+      "label": "Show 4-tier quick price strip",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "price_ladder_label",
+      "label": "Price strip label",
+      "default": "4 Formats · For Every Budget"
+    },
+    {
+      "type": "url",
+      "id": "tier_1_link",
+      "label": "Tier 1 link (Poster Only)"
+    },
+    {
+      "type": "url",
+      "id": "tier_2_link",
+      "label": "Tier 2 link (Wood Hanger)"
+    },
+    {
+      "type": "url",
+      "id": "tier_3_link",
+      "label": "Tier 3 link (Wooden Frame)"
+    },
+    {
+      "type": "url",
+      "id": "tier_4_link",
+      "label": "Tier 4 link (Museum Metal Frame)"
     }
   ],
   "presets": [

@@ -685,6 +685,8 @@
                   </product-recommendations>
                 {%- when 'icon-with-text' -%}
                   {% render 'icon-with-text', block: block %}
+                {%- when 'adoxa_tier_switcher' -%}
+                  {% render 'adoxa-tier-switcher', block: block, product: product %}
                 {%- when 'adoxa_personalization' -%}
                   {% render 'adoxa-personalization-fields',
                     product_form_id: product_form_id,
@@ -754,6 +756,8 @@
       <script type="application/ld+json">
         {{ product | structured_data }}
       </script>
+
+      {% render 'adoxa-sticky-buy', product: product, product_form_id: product_form_id, section: section %}
     </div>
   </product-component>
 </product-info>
@@ -2158,6 +2162,63 @@
       ]
     },
     {
+      "type": "adoxa_tier_switcher",
+      "name": "Adoxa 4-Tier Budget Switcher",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Format & Budget · 4 Tiers"
+        },
+        {
+          "type": "text",
+          "id": "paper_price",
+          "label": "Tier 1 price label (Poster Only)",
+          "default": "From $22"
+        },
+        {
+          "type": "url",
+          "id": "paper_link",
+          "label": "Tier 1 link (Poster Only)"
+        },
+        {
+          "type": "text",
+          "id": "hanger_price",
+          "label": "Tier 2 price label (Wood Hanger)",
+          "default": "From $49"
+        },
+        {
+          "type": "url",
+          "id": "hanger_link",
+          "label": "Tier 2 link (Wood Hanger)"
+        },
+        {
+          "type": "text",
+          "id": "frame_price",
+          "label": "Tier 3 price label (Wooden Frame)",
+          "default": "From $79"
+        },
+        {
+          "type": "url",
+          "id": "frame_link",
+          "label": "Tier 3 link (Wooden Frame)"
+        },
+        {
+          "type": "text",
+          "id": "metal_price",
+          "label": "Tier 4 price label (250g + Metal Frame)",
+          "default": "From $109"
+        },
+        {
+          "type": "url",
+          "id": "metal_link",
+          "label": "Tier 4 link (250g + Metal Frame)"
+        }
+      ]
+    },
+    {
       "type": "adoxa_personalization",
       "name": "Adoxa Personalization",
       "limit": 1,
@@ -2172,7 +2233,7 @@
           "type": "textarea",
           "id": "subcopy",
           "label": "Helper description",
-          "default": "We calculate your exact week grid from your birth date and verify every margin at 300 DPI before local printing."
+          "default": "Enter your birth date to preview your exact lived & remaining weeks — verified at 300 DPI before local printing."
         }
       ]
     },
@@ -2185,13 +2246,13 @@
           "type": "text",
           "id": "shipping_heading",
           "label": "Shipping heading",
-          "default": "Local US & EU Printing · 3–7 Business Days"
+          "default": "Ships to US, Europe, Mexico & Worldwide"
         },
         {
           "type": "textarea",
           "id": "shipping_subcopy",
           "label": "Shipping description",
-          "default": "Printed near you across 32 countries (USA, Europe, UK, Canada & Australia) with tracked delivery and no surprise customs fees."
+          "default": "Printed locally across 32 countries with tracked 3–7 day delivery. Free shipping on orders $95+."
         },
         {
           "type": "text",
@@ -2209,13 +2270,13 @@
           "type": "text",
           "id": "payment_heading",
           "label": "Payment heading",
-          "default": "Secure Express Checkout"
+          "default": "15-Second Express Checkout"
         },
         {
           "type": "textarea",
           "id": "payment_subcopy",
           "label": "Payment description",
-          "default": "Apple Pay, Google Pay & major cards via encrypted Shopify Checkout."
+          "default": "Apple Pay, Google Pay, Shop Pay & major cards via encrypted Shopify Checkout."
         }
       ]
     }

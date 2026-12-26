@@ -4,17 +4,23 @@
       "type": "adoxa-hero",
       "settings": {
         "eyebrow": "Adoxa · A Life in Weeks",
-        "heading": "Your Entire Life, Framed in Weeks.",
-        "subcopy": "Minimalist architectural life calendars in crisp hollow Blank prints to mark every Sunday, or Personalized birth-date editions calculated to the week. Printed locally across the US, Europe, and OECD.",
-        "primary_cta_label": "Create Personalized Poster",
-        "primary_cta_link": "/collections/personalized",
-        "secondary_cta_label": "Shop Blank Editions",
-        "secondary_cta_link": "/collections/blank-edition",
+        "heading": "4,160 Weeks. Framed on Your Wall.",
+        "subcopy": "See your entire 80-year life at a glance — from student-friendly matte prints to 250 gsm museum metal frames. Printed locally across 32 countries with tracked shipping to the US, Europe, Mexico & worldwide.",
+        "primary_cta_label": "Shop All Formats (From $22)",
+        "primary_cta_link": "#adoxa-tiers",
+        "secondary_cta_label": "Personalize By Birth Date",
+        "secondary_cta_link": "/collections/personalized",
         "media_caption_left": "80-Year · 4,160 Weeks",
-        "media_caption_right": "18×24″ · 50×70 · 24×36″",
-        "spec_1": "170–200 GSM Archival Matte",
-        "spec_2": "Local US & EU Fulfillment",
-        "spec_3": "3–7 Day Tracked Delivery"
+        "media_caption_right": "12×16″ · 18×24″ · 50×70 · 24×36″",
+        "spec_1": "170–250 GSM Archival Matte",
+        "spec_2": "US, EU, Mexico & Worldwide",
+        "spec_3": "15-Sec Express Checkout",
+        "show_price_ladder": true,
+        "price_ladder_label": "4 Formats · For Every Budget",
+        "tier_1_link": "/collections/poster-paper",
+        "tier_2_link": "/collections/wood-hanger",
+        "tier_3_link": "/collections/wooden-frame",
+        "tier_4_link": "/collections/metal-frame"
       }
     },
     "adoxa_shipping_bar": {
@@ -24,24 +30,24 @@
           "type": "trust_item",
           "settings": {
             "icon": "globe",
-            "title": "Local US & EU Print in 32 Countries",
-            "text": "Produced closest to your address across USA, Europe, UK, CA & AU."
+            "title": "Ships to US, EU, Mexico & 200+ Countries",
+            "text": "Printed locally across 32 countries with fast tracked delivery to your door."
           }
         },
         "trust_speed": {
           "type": "trust_item",
           "settings": {
             "icon": "clock",
-            "title": "3–7 Day Tracked Delivery",
-            "text": "Fast domestic courier dispatch with end-to-end tracking."
+            "title": "15-Second Express Checkout",
+            "text": "Apple Pay, Google Pay, Shop Pay & major cards — zero clunky forms."
           }
         },
         "trust_customs": {
           "type": "trust_item",
           "settings": {
             "icon": "check",
-            "title": "No Surprise Customs Fees",
-            "text": "Printed inside your region so parcels clear smoothly."
+            "title": "4 Tiers · From $22 to Museum Metal",
+            "text": "Built for every budget — from dorm walls to executive offices."
           }
         },
         "trust_guarantee": {
@@ -49,7 +55,7 @@
           "settings": {
             "icon": "shield",
             "title": "Free Damaged Replacement",
-            "text": "Arrives bent or creased? Send a photo and we reprint free."
+            "text": "Arrives bent or creased? Send a quick photo and we reprint free."
           }
         }
       },
@@ -61,33 +67,6 @@
       ],
       "settings": {}
     },
-    "adoxa_edition_compare": {
-      "type": "adoxa-edition-compare",
-      "settings": {
-        "show_milestone": false,
-        "eyebrow": "Choose Your Edition",
-        "heading": "Two Editions. One Architectural Grid.",
-        "subtitle": "Every edition is printed locally on 170–200 gsm uncoated archival matte paper across all physical formats.",
-        "personalized_badge": "Custom Birth Date",
-        "personalized_price": "From $39",
-        "personalized_title": "Personalized Edition",
-        "personalized_desc": "Enter your exact birth date, choose Dark Gallery or Light Archival, pick an 80- or 90-year grid, and add an optional country or personal subtitle. Every lived week arrives pre-filled at 300 DPI.",
-        "personalized_cta": "Personalize Your Poster",
-        "personalized_link": "/collections/personalized",
-        "milestone_badge": "Most Popular · Ready to Ship",
-        "milestone_price": "From $32",
-        "milestone_title": "Milestone Age Edition",
-        "milestone_desc": "Pre-filled to Age 20, 25, 30, 35, or 40 so you skip coloring 1,000+ past weeks on Day 1. Pick Hollow Fillable or a signature gallery tone (Terracotta, Slate Blue, Sage, Amber, or Spectrum).",
-        "milestone_cta": "Shop Milestone Editions",
-        "milestone_link": "/collections/all",
-        "blank_badge": "Fillable by Hand",
-        "blank_price": "From $29",
-        "blank_title": "Generic Blank Edition",
-        "blank_desc": "4,160 crisp hollow week squares printed on thick 170–200 gsm uncoated archival matte paper — ready for a tactile weekly ritual with your favorite fine-liner pen or marker.",
-        "blank_cta": "Shop Blank Edition",
-        "blank_link": "/collections/blank-edition"
-      }
-    },
     "adoxa_tier_showcase": {
       "type": "adoxa-tier-showcase",
       "blocks": {
@@ -95,15 +74,16 @@
           "type": "tier",
           "settings": {
             "is_popular": false,
-            "badge_text": "Most Popular",
-            "tier_label": "01 · Basic",
-            "price_label": "From $29",
-            "title": "Poster Paper",
-            "description": "Uncoated archival matte art print — easy to write on directly and fits any standard gallery frame.",
-            "spec_1": "170 gsm uncoated archival matte paper",
-            "spec_2": "Zero glare · pen & marker friendly surface",
-            "spec_3": "Ships rolled locally in US & EU (3–7 days)",
-            "cta_label": "Shop Poster Paper",
+            "show_badge": false,
+            "badge_text": "Best Value",
+            "tier_label": "01 · Entry",
+            "price_label": "From $22",
+            "title": "Poster Paper Only",
+            "description": "Uncoated archival matte art print — effortless student budget entry that writes cleanly and fits any standard frame.",
+            "spec_1": "170–200 gsm uncoated archival matte paper",
+            "spec_2": "Zero glare · fine-liner pen & marker friendly",
+            "spec_3": "12×16″ (A3), 18×24″ & 24×36″ · ships rolled",
+            "cta_label": "Shop Poster Only",
             "cta_link": "/collections/poster-paper"
           }
         },
@@ -111,14 +91,15 @@
           "type": "tier",
           "settings": {
             "is_popular": true,
+            "show_badge": true,
             "badge_text": "Most Popular",
-            "tier_label": "02 · Mid Tier",
+            "tier_label": "02 · Budget Hang",
             "price_label": "From $49",
             "title": "Magnetic Wood Hanger",
-            "description": "Solid pine magnetic rails clamp top and bottom cleanly — effortless to hang and easy to mark every Sunday.",
-            "spec_1": "170 gsm uncoated matte + magnetic wood rails",
+            "description": "Solid pine magnetic rails clamp top and bottom cleanly — hang in 10 seconds and mark every Sunday without unframing.",
+            "spec_1": "170–200 gsm uncoated matte + magnetic pine rails",
             "spec_2": "Natural, Black, White & Dark Wood finishes",
-            "spec_3": "Open paper surface — mark weeks without unframing",
+            "spec_3": "Open paper surface — mark weeks effortlessly",
             "cta_label": "Shop Wood Hanger",
             "cta_link": "/collections/wood-hanger"
           }
@@ -127,28 +108,74 @@
           "type": "tier",
           "settings": {
             "is_popular": false,
-            "badge_text": "Most Popular",
-            "tier_label": "03 · Premium",
+            "show_badge": false,
+            "badge_text": "Gallery Classic",
+            "tier_label": "03 · Mid Gallery",
             "price_label": "From $79",
             "title": "Wooden Frame",
-            "description": "Ready-to-hang gallery wooden frame with museum-grade 200 gsm matte print, shatterproof plexiglass, and hanging hardware included.",
-            "spec_1": "200 gsm museum-grade matte inside solid wood frame",
+            "description": "Ready-to-hang gallery wooden frame with crisp 200 gsm matte print, shatterproof plexiglass, and hanging hardware included.",
+            "spec_1": "200 gsm archival matte inside solid wood frame",
             "spec_2": "Shatterproof gallery plexiglass & wall hardware",
-            "spec_3": "Ready to hang out of the box · ideal heirloom gift",
+            "spec_3": "Ready to hang out of the box · ideal gift",
             "cta_label": "Shop Wooden Frame",
             "cta_link": "/collections/wooden-frame"
+          }
+        },
+        "tier_metal": {
+          "type": "tier",
+          "settings": {
+            "is_popular": false,
+            "show_badge": true,
+            "badge_text": "Free Shipping",
+            "tier_label": "04 · Flagship",
+            "price_label": "From $109",
+            "title": "Museum Paper + Metal Frame",
+            "description": "Heavyweight 250 gsm acid-free museum matte paper inside an ultra-sleek anodized aluminum metal frame built to last decades.",
+            "spec_1": "250 gsm acid-free museum-grade archival matte",
+            "spec_2": "Sleek anodized aluminum frame (Black / Silver / White)",
+            "spec_3": "Shatterproof plexiglass · Free tracked shipping",
+            "cta_label": "Shop Metal Frame",
+            "cta_link": "/collections/metal-frame"
           }
         }
       },
       "block_order": [
         "tier_paper",
         "tier_hanger",
-        "tier_frame"
+        "tier_frame",
+        "tier_metal"
       ],
       "settings": {
-        "eyebrow": "Materials & Presentation",
-        "heading": "Three Gallery Formats, Built to Last.",
-        "subtitle": "Uncoated archival matte paper (170 gsm on paper & hanger tiers, upgraded to 200 gsm museum matte on framed premium) — glare-free and pen-friendly for weekly marking."
+        "eyebrow": "4 Pricing Tiers · Something for Everyone",
+        "heading": "Four Gallery Formats. One for Every Budget.",
+        "subtitle": "Start with our student-friendly archival print or upgrade to magnetic pine rails, solid wood, or 250 gsm museum matte inside an anodized aluminum frame."
+      }
+    },
+    "adoxa_edition_compare": {
+      "type": "adoxa-edition-compare",
+      "settings": {
+        "show_milestone": true,
+        "eyebrow": "Choose Your Edition",
+        "heading": "Three Editions. One Architectural Grid.",
+        "subtitle": "Every edition is available across all 4 physical formats — pick a zero-typing Ready-to-Ship edition or personalize to your exact birth week.",
+        "personalized_badge": "Custom Birth Date",
+        "personalized_price": "From $32",
+        "personalized_title": "Personalized Edition",
+        "personalized_desc": "Enter your exact birth date, pick Dark Gallery or Light Archival, choose an 80- or 90-year grid, and add an optional country or subtitle. Every lived week arrives pre-filled at 300 DPI.",
+        "personalized_cta": "Personalize Your Poster",
+        "personalized_link": "/collections/personalized",
+        "milestone_badge": "Fastest Checkout · Ready to Ship",
+        "milestone_price": "From $24",
+        "milestone_title": "Milestone Age & Time-Budget",
+        "milestone_desc": "Pre-filled to Age 20, 25, 30, 35, or 40 — or our viral Time-Budget grid showing truly free awake weeks vs. sleep & screens. Zero typing, 2-tap checkout, instant local dispatch.",
+        "milestone_cta": "Shop Ready-to-Ship",
+        "milestone_link": "/collections/all",
+        "blank_badge": "Fillable by Hand",
+        "blank_price": "From $22",
+        "blank_title": "Generic Blank Edition",
+        "blank_desc": "4,160 crisp hollow week squares printed on thick uncoated archival matte paper — ready for a quiet Sunday ritual with your favorite fine-liner pen or marker.",
+        "blank_cta": "Shop Blank Edition",
+        "blank_link": "/collections/blank-edition"
       }
     },
     "adoxa_faq": {
@@ -158,42 +185,42 @@
           "type": "faq_item",
           "settings": {
             "question": "How does the Personalized Edition work?",
-            "answer": "Enter your birth date, choose Dark Gallery or Light Archival, select an 80-year or 90-year grid, and add an optional country/subtitle or custom top title right on the product page. We calculate every week you have lived, highlight your current week, and generate a crisp vector print file before sending it to your nearest local print studio."
+            "answer": "Enter your birth date, choose Dark Gallery or Light Archival, select an 80-year or 90-year grid, and optionally add a country/subtitle or custom top title right on the product page. We calculate every week you have lived, highlight your current week, and generate a crisp 300 DPI vector file before sending it to your nearest print studio."
           }
         },
         "faq_2": {
           "type": "faq_item",
           "settings": {
-            "question": "Can I write on the Blank Edition posters with pens or markers?",
-            "answer": "Yes. Every Adoxa poster is printed on uncoated archival matte paper (170 gsm on standard & hanger formats, 200 gsm on our premium framed format) with zero ink inside the hollow Light squares so fine-liner pens (Sakura Pigma Micron, Staedtler, Sharpie Ultra-Fine) absorb cleanly with zero smudging. On Dark Gallery prints, we recommend an opaque white or metallic gold gel pen (such as Sakura Gelly Roll White 08 or Posca PC-1M)."
+            "question": "What is the difference between your 4 pricing tiers?",
+            "answer": "Tier 1 (Poster Only, from $22) is our rolled 170–200 gsm uncoated matte art print for any budget. Tier 2 (Magnetic Wood Hanger, from $49) adds solid pine magnetic rails with an open surface so you can mark each Sunday without unframing. Tier 3 (Wooden Frame, from $79) adds a solid gallery wood frame + plexiglass. Tier 4 (Flagship Metal Frame, from $109) upgrades to heavyweight 250 gsm acid-free museum matte paper inside a sleek anodized aluminum frame — with free tracked shipping included."
           }
         },
         "faq_3": {
           "type": "faq_item",
           "settings": {
-            "question": "Where are posters printed and shipped from?",
-            "answer": "We fulfill orders locally across 32 countries — including the USA, European Union, UK, Canada, and Australia — via Gelato's local print network. Your poster is produced at the studio closest to your delivery address, cutting transit time and avoiding surprise import customs fees."
+            "question": "Do you ship to Mexico, the USA, Europe, and worldwide?",
+            "answer": "Yes! We print locally across 32 countries — including the USA, European Union, UK, Canada, Australia, and Brazil — and deliver with tracked shipping to Mexico, LATAM, and 200+ destinations worldwide via Gelato's fulfillment network."
           }
         },
         "faq_4": {
           "type": "faq_item",
           "settings": {
-            "question": "What sizes, hanger finishes, and frame options are available?",
-            "answer": "Posters are offered in four standard gallery sizes — 18×24″ and 24×36″ (US/CA) plus 50×70 cm and 60×90 cm (EU/Global) — with safe margins built to clear our Magnetic Wood Hanger rails (natural, black, white, or dark wood) and Wooden Frames cleanly."
+            "question": "Can I write on the posters with pens or markers?",
+            "answer": "Yes. Every Adoxa poster uses uncoated archival matte paper (170–200 gsm on standard/hanger/wood tiers, 250 gsm museum matte on metal-framed flagship) with zero ink inside hollow Light squares so fine-liner pens (Sakura Pigma Micron, Staedtler, Sharpie Ultra-Fine) absorb cleanly with zero smudging. On Dark Gallery prints, use an opaque white or metallic gold gel pen."
           }
         },
         "faq_5": {
           "type": "faq_item",
           "settings": {
-            "question": "How long does production and delivery take?",
-            "answer": "Blank Edition prints typically dispatch within 1–3 business days and arrive in 3–7 business days with tracking. Personalized Edition prints include a brief human layout verification before entering local production, arriving in roughly 4–8 business days."
+            "question": "How fast is checkout and delivery?",
+            "answer": "Checkout takes under 15 seconds with Apple Pay, Google Pay, Shop Pay, or card. Blank and Milestone prints dispatch automatically in 1–3 business days and arrive in 3–7 business days with tracking. Personalized prints include a brief layout check and arrive in roughly 4–8 business days."
           }
         },
         "faq_6": {
           "type": "faq_item",
           "settings": {
             "question": "What if my poster or frame arrives bent or damaged?",
-            "answer": "You are covered by our Free Damaged Replacement Guarantee. If your print, magnetic hanger, or wooden frame arrives creased, scratched, or damaged in transit, email us a quick photo within 14 days and we will reprint and reship a brand-new replacement at zero cost."
+            "answer": "You are covered by our Free Damaged Replacement Guarantee. If your print, magnetic hanger, wooden frame, or metal frame arrives creased, scratched, or damaged in transit, email us a quick photo within 14 days and we will reprint and reship a brand-new replacement at zero cost."
           }
         }
       },
@@ -208,7 +235,7 @@
       "settings": {
         "eyebrow": "Questions & Details",
         "heading": "Frequently Asked Questions",
-        "subtitle": "Everything you need to know about personalization, uncoated matte paper, local US & EU fulfillment, and our replacement guarantee.",
+        "subtitle": "Everything you need to know about our 4 budget tiers, personalization, uncoated archival matte paper, US/EU/Mexico shipping, and our replacement guarantee.",
         "open_first": true
       }
     }
@@ -216,8 +243,8 @@
   "order": [
     "adoxa_hero",
     "adoxa_shipping_bar",
-    "adoxa_edition_compare",
     "adoxa_tier_showcase",
+    "adoxa_edition_compare",
     "adoxa_faq"
   ]
 }

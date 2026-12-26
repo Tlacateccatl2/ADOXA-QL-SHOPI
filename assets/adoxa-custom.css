@@ -1605,3 +1605,731 @@ dialog.adoxa-modal::backdrop {
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   Funnel UX & 4-Tier Budget System (Hero Strip, 4-Col Grid, PDP Switcher,
+   Optional Accordion, Cart Shipping Bar, Mobile Sticky Quick-Buy)
+   ========================================================================== */
+
+/* 1. Hero 4-Tier Quick-Jump Price Strip */
+.adoxa-hero__tiers {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--adoxa-border);
+}
+
+.adoxa-hero__tiers-label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: var(--adoxa-track-eyebrow);
+  text-transform: uppercase;
+  color: var(--adoxa-muted);
+}
+
+.adoxa-hero__tiers-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media screen and (min-width: 600px) {
+  .adoxa-hero__tiers-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.adoxa-hero-tier {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3px;
+  padding: 10px 11px;
+  background-color: var(--adoxa-surface);
+  border: 1px solid var(--adoxa-border);
+  border-radius: var(--adoxa-radius-sm);
+  text-decoration: none;
+  color: var(--adoxa-ink);
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+  min-width: 0;
+}
+
+.adoxa-hero-tier:hover {
+  border-color: var(--adoxa-ink);
+  transform: translateY(-1px);
+}
+
+.adoxa-hero-tier--popular {
+  border-color: var(--adoxa-ink);
+  background-color: var(--adoxa-surface-warm);
+}
+
+.adoxa-hero-tier__name {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--adoxa-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.adoxa-hero-tier__price {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--adoxa-ink);
+}
+
+/* 2. 4-Column Physical Tier Showcase Responsive Grid */
+@media screen and (min-width: 640px) {
+  .adoxa-tiers__grid--four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media screen and (min-width: 1080px) {
+  .adoxa-tiers__grid--four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .adoxa-tiers__grid--four .adoxa-tier-card__body {
+    padding: 20px 18px 22px;
+  }
+
+  .adoxa-tiers__grid--four .adoxa-tier-card__title {
+    font-size: 18px;
+  }
+
+  .adoxa-tiers__grid--four .adoxa-tier-card__desc {
+    font-size: 13.5px;
+  }
+}
+
+.adoxa-tier-card--flagship {
+  border-color: var(--adoxa-border-strong);
+}
+
+.adoxa-tier-card--flagship::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--adoxa-prism-line);
+  z-index: 3;
+}
+
+.adoxa-tier-card__badge--accent {
+  background-color: var(--adoxa-accent);
+  color: #FFFFFF;
+}
+
+/* 3. Product-Page 4-Tier Budget & Format Switcher */
+.adoxa-tier-switcher {
+  margin: 14px 0 18px;
+  padding: 14px;
+  background-color: var(--adoxa-surface);
+  border: 1px solid var(--adoxa-border);
+  border-radius: var(--adoxa-radius-md);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+}
+
+.adoxa-tier-switcher__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-bottom: 10px;
+}
+
+.adoxa-tier-switcher__label {
+  margin-bottom: 0;
+}
+
+.adoxa-tier-switcher__hint {
+  font-size: 11.5px;
+  color: var(--adoxa-muted);
+}
+
+.adoxa-tier-switcher__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.adoxa-tier-pill {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 10px 11px;
+  background-color: var(--adoxa-canvas);
+  border: 1px solid var(--adoxa-border-strong);
+  border-radius: var(--adoxa-radius-sm);
+  text-decoration: none;
+  color: var(--adoxa-ink);
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+  min-width: 0;
+}
+
+.adoxa-tier-pill:hover {
+  border-color: var(--adoxa-ink);
+  background-color: var(--adoxa-surface);
+}
+
+.adoxa-tier-pill.is-active {
+  background-color: var(--adoxa-dark);
+  border-color: var(--adoxa-dark);
+  color: var(--adoxa-canvas);
+}
+
+.adoxa-tier-pill__name {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.adoxa-tier-pill__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  min-width: 0;
+}
+
+.adoxa-tier-pill__tag {
+  flex-shrink: 0;
+  padding: 2px 5px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  background-color: var(--adoxa-surface-warm);
+  color: var(--adoxa-muted);
+}
+
+.adoxa-tier-pill__tag--popular {
+  background-color: var(--adoxa-ink);
+  color: var(--adoxa-canvas);
+}
+
+.adoxa-tier-pill__tag--accent {
+  background-color: var(--adoxa-accent);
+  color: #FFFFFF;
+}
+
+.adoxa-tier-pill.is-active .adoxa-tier-pill__tag {
+  background-color: rgba(246, 244, 239, 0.16);
+  color: var(--adoxa-canvas);
+}
+
+.adoxa-tier-pill__price {
+  font-size: 12px;
+  font-weight: 500;
+  color: inherit;
+  opacity: 0.88;
+}
+
+/* 4. Optional Personalization Accordion (Faster Mobile Checkout) */
+.adoxa-optional-accordion {
+  margin-bottom: 16px;
+  border: 1px solid var(--adoxa-border);
+  border-radius: var(--adoxa-radius-sm);
+  background-color: var(--adoxa-canvas);
+}
+
+.adoxa-optional-accordion__summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 13px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--adoxa-ink);
+  cursor: pointer;
+}
+
+.adoxa-optional-accordion__summary::-webkit-details-marker {
+  display: none;
+}
+
+.adoxa-optional-accordion__icon {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.adoxa-optional-accordion__icon::before,
+.adoxa-optional-accordion__icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--adoxa-ink);
+  transform: translateY(-50%);
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.adoxa-optional-accordion__icon::after {
+  transform: translateY(-50%) rotate(90deg);
+}
+
+.adoxa-optional-accordion[open] .adoxa-optional-accordion__icon::after {
+  transform: translateY(-50%) rotate(0deg);
+  opacity: 0;
+}
+
+.adoxa-optional-accordion__body {
+  padding: 12px 13px 4px;
+  border-top: 1px solid var(--adoxa-border);
+  background-color: var(--adoxa-surface);
+}
+
+/* 5. Size Guide 4-Format Update */
+.adoxa-size-tag--muted {
+  background-color: var(--adoxa-surface-warm);
+  color: var(--adoxa-ink);
+  border: 1px solid var(--adoxa-border-strong);
+}
+
+@media screen and (min-width: 560px) {
+  .adoxa-format-grid--four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.adoxa-format-item--flagship {
+  border-color: var(--adoxa-accent);
+}
+
+/* 6. Cart Drawer Free Shipping Progress Bar & Express Reassurance */
+.adoxa-cart-shipbar {
+  margin: 0 0 14px;
+  padding: 11px 13px;
+  background-color: var(--adoxa-surface-warm);
+  border: 1px solid var(--adoxa-border);
+  border-radius: var(--adoxa-radius-sm);
+}
+
+.adoxa-cart-shipbar.is-unlocked {
+  background-color: var(--adoxa-dark);
+  border-color: var(--adoxa-dark);
+  color: var(--adoxa-canvas);
+}
+
+.adoxa-cart-shipbar__text {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--adoxa-ink);
+}
+
+.adoxa-cart-shipbar.is-unlocked .adoxa-cart-shipbar__text {
+  color: var(--adoxa-canvas);
+}
+
+.adoxa-cart-shipbar__track {
+  width: 100%;
+  height: 4px;
+  background-color: rgba(27, 23, 20, 0.14);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.adoxa-cart-shipbar.is-unlocked .adoxa-cart-shipbar__track {
+  background-color: rgba(246, 244, 239, 0.22);
+}
+
+.adoxa-cart-shipbar__fill {
+  display: block;
+  height: 100%;
+  background-color: var(--adoxa-accent);
+  transition: width 0.25s ease;
+}
+
+.adoxa-cart-shipbar.is-unlocked .adoxa-cart-shipbar__fill {
+  background: var(--adoxa-prism-line);
+}
+
+.adoxa-cart-express-note {
+  margin: 9px 0 0;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--adoxa-muted);
+}
+
+/* 7. Mobile Sticky Quick-Buy Bar (< 750px ONLY) */
+.adoxa-sticky-buy {
+  display: none;
+}
+
+@media screen and (max-width: 749px) {
+  .adoxa-sticky-buy {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    background-color: rgba(246, 244, 239, 0.96);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-top: 1px solid var(--adoxa-border-strong);
+    box-shadow: 0 -8px 24px rgba(27, 23, 20, 0.09);
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    transform: translateY(110%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.22s ease, opacity 0.22s ease;
+  }
+
+  .adoxa-sticky-buy.is-visible {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .adoxa-sticky-buy__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 100%;
+  }
+
+  .adoxa-sticky-buy__info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .adoxa-sticky-buy__price {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--adoxa-ink);
+  }
+
+  .adoxa-sticky-buy__meta {
+    font-size: 11px;
+    line-height: 1.3;
+    color: var(--adoxa-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .adoxa-sticky-buy__cta {
+    width: auto !important;
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 10px 18px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+}
+
+/* ==========================================================================
+   Free Lockscreen Wallpaper Lead Magnet & Store-to-App Funnel
+   ========================================================================== */
+.adoxa-wallpaper {
+  padding: 44px 0 72px;
+}
+
+@media screen and (min-width: 990px) {
+  .adoxa-wallpaper {
+    padding: 64px 0 92px;
+  }
+}
+
+.adoxa-wallpaper__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  align-items: start;
+  min-width: 0;
+}
+
+.adoxa-wallpaper__grid > * {
+  min-width: 0;
+}
+
+@media screen and (min-width: 920px) {
+  .adoxa-wallpaper__grid {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 56px;
+    align-items: center;
+  }
+}
+
+.adoxa-wallpaper__title {
+  margin: 12px 0 14px;
+  font-size: clamp(28px, 4.2vw, 44px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--adoxa-ink);
+}
+
+.adoxa-wallpaper__subcopy {
+  margin: 0 0 24px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--adoxa-muted);
+  max-width: 54ch;
+}
+
+.adoxa-wallpaper__card {
+  padding: 20px;
+  background-color: var(--adoxa-surface);
+  border: 1px solid var(--adoxa-border);
+  border-radius: var(--adoxa-radius-md);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+}
+
+.adoxa-wp-style-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+@media screen and (min-width: 460px) {
+  .adoxa-wp-style-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.adoxa-wallpaper__form {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--adoxa-border);
+}
+
+.adoxa-wallpaper__privacy {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--adoxa-muted);
+  text-align: center;
+}
+
+.adoxa-wp-unlocked {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  background-color: var(--adoxa-surface-warm);
+  border: 1px solid var(--adoxa-ink);
+  border-radius: var(--adoxa-radius-sm);
+}
+
+.adoxa-wp-unlocked__msg {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--adoxa-ink);
+}
+
+.adoxa-wp-status {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  background-color: var(--adoxa-dark);
+  color: var(--adoxa-canvas);
+  font-size: 12.5px;
+  border-radius: var(--adoxa-radius-sm);
+}
+
+.adoxa-wp-status[hidden] {
+  display: none;
+}
+
+.adoxa-wallpaper__preview-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.adoxa-phone-mockup {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  padding: 10px;
+  background-color: #161412;
+  border-radius: 38px;
+  border: 2px solid #2E2924;
+  box-shadow: 0 24px 56px rgba(27, 23, 20, 0.22);
+  box-sizing: border-box;
+}
+
+.adoxa-phone-mockup__notch {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 78px;
+  height: 20px;
+  background-color: #090A0C;
+  border-radius: 12px;
+  z-index: 3;
+}
+
+.adoxa-phone-mockup__clock {
+  position: absolute;
+  top: 48px;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  z-index: 2;
+  color: rgba(242, 241, 238, 0.92);
+  pointer-events: none;
+}
+
+.adoxa-phone-mockup__clock.is-light {
+  color: rgba(20, 20, 20, 0.88);
+}
+
+.adoxa-phone-mockup__date {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+.adoxa-phone-mockup__time {
+  font-size: 46px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.adoxa-phone-mockup__canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1179 / 2556;
+  border-radius: 28px;
+}
+
+.adoxa-wp-stat-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  padding: 12px 16px;
+  background-color: var(--adoxa-surface);
+  border: 1px solid var(--adoxa-border);
+  border-radius: var(--adoxa-radius-sm);
+  width: 100%;
+  max-width: 340px;
+  box-sizing: border-box;
+}
+
+.adoxa-wp-stat-bar__num {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--adoxa-ink);
+}
+
+.adoxa-wp-stat-bar__sub {
+  font-size: 11.5px;
+  color: var(--adoxa-muted);
+}
+
+.adoxa-wallpaper__bridges {
+  margin-top: 52px;
+  padding-top: 44px;
+  border-top: 1px solid var(--adoxa-border);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media screen and (min-width: 820px) {
+  .adoxa-wallpaper__bridges {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+.adoxa-bridge-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px 24px;
+  background-color: var(--adoxa-surface);
+  border: 1px solid var(--adoxa-border);
+  border-radius: var(--adoxa-radius-md);
+  color: var(--adoxa-ink);
+  min-width: 0;
+}
+
+.adoxa-bridge-card--dark {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--adoxa-dark);
+  border-color: var(--adoxa-dark);
+  color: var(--adoxa-canvas);
+}
+
+.adoxa-bridge-card--dark::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--adoxa-prism-line);
+}
+
+.adoxa-bridge-card__title {
+  margin: 12px 0 10px;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: inherit;
+}
+
+.adoxa-bridge-card__desc {
+  margin: 0 0 22px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--adoxa-muted);
+  flex: 1;
+}
+
+.adoxa-bridge-card--dark .adoxa-bridge-card__desc {
+  color: var(--adoxa-dark-muted);
+}
+
+.adoxa-bridge-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

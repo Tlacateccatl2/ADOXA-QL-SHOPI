@@ -1,0 +1,24 @@
+{
+  "sections": {
+    "adoxa_free_wallpaper": {
+      "type": "adoxa-free-wallpaper",
+      "settings": {
+        "eyebrow": "Free Lockscreen · Instant Download",
+        "heading": "Your Exact Weeks Left, On Your Lockscreen.",
+        "subcopy": "Enter your birth date to generate a custom high-resolution phone wallpaper — including our Time-Budget mode showing your truly free awake weeks after sleep and screens.",
+        "wall_heading": "Put All 4,160 Weeks on Your Actual Wall.",
+        "wall_desc": "4 physical formats for every budget — from $22 student matte posters to $109 250 gsm museum metal frames. Tracked delivery to the US, Europe, Mexico & worldwide.",
+        "wall_cta_link": "/#adoxa-tiers",
+        "show_app_bridge": true,
+        "app_eyebrow": "Full-Circle · Adoxa App",
+        "app_heading": "Want a Free High-Res Poster PNG & Live Weekly Tracking?",
+        "app_desc": "Download the Adoxa App to track every passing Sunday automatically, calculate your Sleep & Screen Time budget, and export a free high-resolution poster PNG anytime.",
+        "app_cta_label": "Get Free Poster PNG in Adoxa App",
+        "app_cta_url": ""
+      }
+    }
+  },
+  "order": [
+    "adoxa_free_wallpaper"
+  ]
+}

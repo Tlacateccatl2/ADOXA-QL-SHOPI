@@ -1,0 +1,383 @@
+{% comment %}
+  Adoxa — Free Life-in-Weeks Lockscreen Wallpaper Lead Magnet + Store-to-App Funnel
+  Zero paid apps: captures emails natively via Shopify {% form 'customer' %} tagged
+  "newsletter,wallpaper-lead", renders a live phone-safe 1179x2556 PNG lockscreen
+  preview (Dark Gallery, Light Archival, or Time-Budget Sleep & Screens), and bridges
+  directly into both Physical Posters (From $22) and the Adoxa App free PNG poster download.
+{% endcomment %}
+
+{%- liquid
+  assign is_es = false
+  if request.locale.iso_code == 'es'
+    assign is_es = true
+  endif
+-%}
+
+<section class="adoxa-section adoxa-wallpaper" id="adoxa-wallpaper-{{ section.id }}">
+  <div class="adoxa-container">
+    <div
+      class="adoxa-wallpaper__grid"
+      data-adoxa-wallpaper
+      data-i18n-error-dob="{{ 'adoxa.wallpaper.error_dob' | t }}"
+      data-i18n-error-email="{{ 'adoxa.wallpaper.error_email' | t }}"
+      data-i18n-weeks-lived="{{ 'adoxa.wallpaper.weeks_lived' | t }}"
+      data-i18n-weeks-left="{{ 'adoxa.wallpaper.weeks_left' | t }}"
+      data-i18n-free-awake="{{ 'adoxa.wallpaper.free_awake' | t }}"
+      data-i18n-downloaded="{{ 'adoxa.wallpaper.downloaded_msg' | t }}"
+    >
+      <div class="adoxa-wallpaper__controls">
+        <span class="adoxa-eyebrow">
+          {%- if is_es -%}
+            {{ 'adoxa.wallpaper.eyebrow' | t }}
+          {%- else -%}
+            {{ section.settings.eyebrow | default: 'Free Lockscreen · Instant Download' | escape }}
+          {%- endif -%}
+        </span>
+
+        <h1 class="adoxa-wallpaper__title">
+          {%- if is_es -%}
+            {{ 'adoxa.wallpaper.heading' | t }}
+          {%- else -%}
+            {{ section.settings.heading | default: 'Your Exact Weeks Left, On Your Lockscreen.' | escape }}
+          {%- endif -%}
+        </h1>
+
+        <p class="adoxa-wallpaper__subcopy">
+          {%- if is_es -%}
+            {{ 'adoxa.wallpaper.subcopy' | t }}
+          {%- else -%}
+            {{
+              section.settings.subcopy
+              | default: 'Enter your birth date to generate a custom high-resolution phone wallpaper — including our Time-Budget mode showing your truly free awake weeks after sleep and screens.'
+              | escape
+            }}
+          {%- endif -%}
+        </p>
+
+        <div class="adoxa-wallpaper__card">
+          <div class="adoxa-field-group">
+            <label class="adoxa-label" for="adoxa-wp-dob-{{ section.id }}">
+              {{ 'adoxa.personalize.birth_date_label' | t }} <span class="adoxa-required" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="adoxa-wp-dob-{{ section.id }}"
+              class="adoxa-input"
+              type="date"
+              min="1920-01-01"
+              max="{{ 'now' | date: '%Y-%m-%d' }}"
+              value="2000-01-15"
+              data-wp-dob
+            >
+            <span class="adoxa-error" role="alert" data-wp-dob-error hidden>
+              {{ 'adoxa.wallpaper.error_dob' | t }}
+            </span>
+          </div>
+
+          <div class="adoxa-field-group">
+            <span class="adoxa-label">{{ 'adoxa.wallpaper.style_label' | t }}</span>
+            <div class="adoxa-wp-style-grid" role="radiogroup" aria-label="{{ 'adoxa.wallpaper.style_label' | t }}">
+              <label class="adoxa-pill">
+                <input type="radio" name="adoxa_wp_style_{{ section.id }}" value="dark" checked data-wp-style>
+                <span>
+                  {{- 'adoxa.wallpaper.style_dark' | t -}}
+                  <small>{{ 'adoxa.wallpaper.style_dark_sub' | t }}</small>
+                </span>
+              </label>
+              <label class="adoxa-pill">
+                <input type="radio" name="adoxa_wp_style_{{ section.id }}" value="timebudget" data-wp-style>
+                <span>
+                  {{- 'adoxa.wallpaper.style_tb' | t -}}
+                  <small>{{ 'adoxa.wallpaper.style_tb_sub' | t }}</small>
+                </span>
+              </label>
+              <label class="adoxa-pill">
+                <input type="radio" name="adoxa_wp_style_{{ section.id }}" value="light" data-wp-style>
+                <span>
+                  {{- 'adoxa.wallpaper.style_light' | t -}}
+                  <small>{{ 'adoxa.wallpaper.style_light_sub' | t }}</small>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="adoxa-field-row">
+            <div class="adoxa-field-group">
+              <span class="adoxa-label">{{ 'adoxa.personalize.life_span_label' | t }}</span>
+              <div class="adoxa-pill-group" role="radiogroup" aria-label="{{ 'adoxa.personalize.life_span_label' | t }}">
+                <label class="adoxa-pill">
+                  <input type="radio" name="adoxa_wp_span_{{ section.id }}" value="80" checked data-wp-span>
+                  <span>{{ 'adoxa.personalize.span_80' | t }}</span>
+                </label>
+                <label class="adoxa-pill">
+                  <input type="radio" name="adoxa_wp_span_{{ section.id }}" value="90" data-wp-span>
+                  <span>{{ 'adoxa.personalize.span_90' | t }}</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="adoxa-field-group">
+              <label class="adoxa-label" for="adoxa-wp-sub-{{ section.id }}">
+                {{ 'adoxa.wallpaper.caption_label' | t }}
+                <span class="adoxa-optional">{{ 'adoxa.wallpaper.optional_short' | t }}</span>
+              </label>
+              <input
+                id="adoxa-wp-sub-{{ section.id }}"
+                class="adoxa-input"
+                type="text"
+                maxlength="24"
+                placeholder="{{ 'adoxa.wallpaper.caption_placeholder' | t }}"
+                data-wp-subtitle
+              >
+            </div>
+          </div>
+
+          {%- form 'customer', id: 'AdoxaWallpaperForm', class: 'adoxa-wallpaper__form' -%}
+            <input type="hidden" name="contact[tags]" value="newsletter,wallpaper-lead">
+
+            {%- if form.posted_successfully? -%}
+              <div class="adoxa-wp-unlocked" data-wp-posted="true" role="status">
+                <p class="adoxa-wp-unlocked__msg">{{ 'adoxa.wallpaper.unlocked_heading' | t }}</p>
+                <button type="button" class="adoxa-btn adoxa-btn--primary adoxa-btn--full" data-wp-download-btn>
+                  {{ 'adoxa.wallpaper.download_now_cta' | t }}
+                </button>
+              </div>
+            {%- else -%}
+              <div class="adoxa-field-group adoxa-wallpaper__email-group">
+                <label class="adoxa-label" for="adoxa-wp-email-{{ section.id }}">
+                  {{ 'adoxa.wallpaper.email_label' | t }} <span class="adoxa-required" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="adoxa-wp-email-{{ section.id }}"
+                  class="adoxa-input"
+                  type="email"
+                  name="contact[email]"
+                  autocomplete="email"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  placeholder="{{ 'adoxa.wallpaper.email_placeholder' | t }}"
+                  required
+                  data-wp-email
+                >
+                {%- if form.errors -%}
+                  <span class="adoxa-error" role="alert">
+                    {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
+                  </span>
+                {%- endif -%}
+                <span class="adoxa-error" role="alert" data-wp-email-error hidden>
+                  {{ 'adoxa.wallpaper.error_email' | t }}
+                </span>
+              </div>
+
+              <button type="submit" class="adoxa-btn adoxa-btn--primary adoxa-btn--full" data-wp-submit-btn>
+                {{ 'adoxa.wallpaper.unlock_cta' | t }}
+              </button>
+              <p class="adoxa-wallpaper__privacy">{{ 'adoxa.wallpaper.privacy_note' | t }}</p>
+            {%- endif -%}
+          {%- endform -%}
+
+          <p class="adoxa-wp-status" data-wp-status aria-live="polite" hidden></p>
+        </div>
+      </div>
+
+      <div class="adoxa-wallpaper__preview-col">
+        <div class="adoxa-phone-mockup">
+          <div class="adoxa-phone-mockup__notch" aria-hidden="true"></div>
+          <div class="adoxa-phone-mockup__clock" aria-hidden="true">
+            <span class="adoxa-phone-mockup__date">SUNDAY · WEEK 1</span>
+            <strong class="adoxa-phone-mockup__time">9:41</strong>
+          </div>
+          <canvas
+            class="adoxa-phone-mockup__canvas"
+            width="1179"
+            height="2556"
+            role="img"
+            aria-label="{{ 'adoxa.wallpaper.preview_aria' | t }}"
+            data-wp-canvas
+          ></canvas>
+        </div>
+
+        <div class="adoxa-wp-stat-bar" aria-live="polite">
+          <strong class="adoxa-wp-stat-bar__num" data-wp-stat-main>1,352 weeks lived · 2,808 ahead</strong>
+          <span class="adoxa-wp-stat-bar__sub" data-wp-stat-sub>{{ 'adoxa.wallpaper.stat_sub' | t }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="adoxa-wallpaper__bridges">
+      <article class="adoxa-bridge-card">
+        <span class="adoxa-eyebrow">{{ 'adoxa.wallpaper.wall_eyebrow' | t }}</span>
+        <h2 class="adoxa-bridge-card__title">
+          {%- if is_es -%}
+            {{ 'adoxa.wallpaper.wall_heading' | t }}
+          {%- else -%}
+            {{ section.settings.wall_heading | default: 'Put All 4,160 Weeks on Your Actual Wall.' | escape }}
+          {%- endif -%}
+        </h2>
+        <p class="adoxa-bridge-card__desc">
+          {%- if is_es -%}
+            {{ 'adoxa.wallpaper.wall_desc' | t }}
+          {%- else -%}
+            {{
+              section.settings.wall_desc
+              | default: '4 physical formats for every budget — from $22 student matte posters to $109 250 gsm museum metal frames. Tracked delivery to the US, Europe, Mexico & worldwide.'
+              | escape
+            }}
+          {%- endif -%}
+        </p>
+        <div class="adoxa-bridge-card__actions">
+          <a href="{{ section.settings.wall_cta_link | default: '/#adoxa-tiers' }}" class="adoxa-btn adoxa-btn--primary">
+            {{ 'adoxa.wallpaper.wall_cta' | t }}
+          </a>
+          <a href="/collections/personalized" class="adoxa-btn adoxa-btn--secondary">
+            {{ 'adoxa.wallpaper.wall_secondary_cta' | t }}
+          </a>
+        </div>
+      </article>
+
+      {%- if section.settings.show_app_bridge -%}
+        <article class="adoxa-bridge-card adoxa-bridge-card--dark">
+          <span class="adoxa-eyebrow adoxa-eyebrow--light">
+            {%- if is_es -%}
+              {{ 'adoxa.wallpaper.app_eyebrow' | t }}
+            {%- else -%}
+              {{ section.settings.app_eyebrow | default: 'Full-Circle · Adoxa App' | escape }}
+            {%- endif -%}
+          </span>
+          <h2 class="adoxa-bridge-card__title">
+            {%- if is_es -%}
+              {{ 'adoxa.wallpaper.app_heading' | t }}
+            {%- else -%}
+              {{ section.settings.app_heading | default: 'Want a Free High-Res Poster PNG & Live Weekly Tracking?' | escape }}
+            {%- endif -%}
+          </h2>
+          <p class="adoxa-bridge-card__desc">
+            {%- if is_es -%}
+              {{ 'adoxa.wallpaper.app_desc' | t }}
+            {%- else -%}
+              {{
+                section.settings.app_desc
+                | default: 'Download the Adoxa App to track every passing Sunday automatically, calculate your Sleep & Screen Time budget, and export a free high-resolution poster PNG anytime.'
+                | escape
+              }}
+            {%- endif -%}
+          </p>
+          <div class="adoxa-bridge-card__actions">
+            {%- if section.settings.app_cta_url != blank -%}
+              <a
+                href="{{ section.settings.app_cta_url }}"
+                class="adoxa-btn adoxa-btn--light"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {%- if is_es -%}
+                  {{ 'adoxa.wallpaper.app_cta_live' | t }}
+                {%- else -%}
+                  {{ section.settings.app_cta_label | default: 'Open Adoxa App — Free Poster PNG' | escape }}
+                {%- endif -%}
+              </a>
+            {%- else -%}
+              <a href="#AdoxaWallpaperForm" class="adoxa-btn adoxa-btn--light">
+                {{ 'adoxa.wallpaper.app_cta_waitlist' | t }}
+              </a>
+            {%- endif -%}
+          </div>
+        </article>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<script src="{{ 'adoxa-wallpaper.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "Adoxa Free Wallpaper",
+  "tag": "div",
+  "class": "adoxa-wallpaper-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Free Lockscreen · Instant Download"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your Exact Weeks Left, On Your Lockscreen."
+    },
+    {
+      "type": "textarea",
+      "id": "subcopy",
+      "label": "Subcopy",
+      "default": "Enter your birth date to generate a custom high-resolution phone wallpaper — including our Time-Budget mode showing your truly free awake weeks after sleep and screens."
+    },
+    {
+      "type": "header",
+      "content": "Physical Poster Upgrade Card"
+    },
+    {
+      "type": "text",
+      "id": "wall_heading",
+      "label": "Poster card heading",
+      "default": "Put All 4,160 Weeks on Your Actual Wall."
+    },
+    {
+      "type": "textarea",
+      "id": "wall_desc",
+      "label": "Poster card description",
+      "default": "4 physical formats for every budget — from $22 student matte posters to $109 250 gsm museum metal frames. Tracked delivery to the US, Europe, Mexico & worldwide."
+    },
+    {
+      "type": "url",
+      "id": "wall_cta_link",
+      "label": "Poster card CTA link"
+    },
+    {
+      "type": "header",
+      "content": "Store-to-App Funnel Card (Free Poster PNG)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_app_bridge",
+      "label": "Show Adoxa App free poster PNG card",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "app_eyebrow",
+      "label": "App card eyebrow",
+      "default": "Full-Circle · Adoxa App"
+    },
+    {
+      "type": "text",
+      "id": "app_heading",
+      "label": "App card heading",
+      "default": "Want a Free High-Res Poster PNG & Live Weekly Tracking?"
+    },
+    {
+      "type": "textarea",
+      "id": "app_desc",
+      "label": "App card description",
+      "default": "Download the Adoxa App to track every passing Sunday automatically, calculate your Sleep & Screen Time budget, and export a free high-resolution poster PNG anytime."
+    },
+    {
+      "type": "text",
+      "id": "app_cta_label",
+      "label": "App CTA button label (when URL is set)",
+      "default": "Get Free Poster PNG in Adoxa App"
+    },
+    {
+      "type": "url",
+      "id": "app_cta_url",
+      "label": "Adoxa App download URL (leave blank for waitlist mode)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Adoxa Free Wallpaper"
+    }
+  ]
+}
+{% endschema %}

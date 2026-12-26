@@ -91,6 +91,47 @@
         >
           <div id="CartDrawer-CartItems" class="drawer__contents js-contents">
             {%- if cart != empty -%}
+              {%- liquid
+                assign adoxa_ship_threshold = 0
+                case cart.currency.iso_code
+                  when 'USD', 'EUR'
+                    assign adoxa_ship_threshold = 9500
+                  when 'GBP'
+                    assign adoxa_ship_threshold = 8500
+                  when 'MXN'
+                    assign adoxa_ship_threshold = 180000
+                  when 'CAD'
+                    assign adoxa_ship_threshold = 13000
+                  when 'AUD'
+                    assign adoxa_ship_threshold = 14500
+                endcase
+              -%}
+              {%- if adoxa_ship_threshold > 0 -%}
+                {%- liquid
+                  assign adoxa_ship_remaining = adoxa_ship_threshold | minus: cart.total_price
+                  if adoxa_ship_remaining <= 0
+                    assign adoxa_ship_pct = 100
+                  else
+                    assign adoxa_ship_pct = cart.total_price | times: 100 | divided_by: adoxa_ship_threshold
+                    if adoxa_ship_pct > 100
+                      assign adoxa_ship_pct = 100
+                    endif
+                  endif
+                -%}
+                <div class="adoxa-cart-shipbar{% if adoxa_ship_remaining <= 0 %} is-unlocked{% endif %}" role="status">
+                  <p class="adoxa-cart-shipbar__text">
+                    {%- if adoxa_ship_remaining <= 0 -%}
+                      {{ 'adoxa.cart.free_ship_unlocked' | t }}
+                    {%- else -%}
+                      {%- assign adoxa_rem_money = adoxa_ship_remaining | money -%}
+                      {{ 'adoxa.cart.free_ship_remaining_html' | t: amount: adoxa_rem_money }}
+                    {%- endif -%}
+                  </p>
+                  <div class="adoxa-cart-shipbar__track" aria-hidden="true">
+                    <span class="adoxa-cart-shipbar__fill" style="width: {{ adoxa_ship_pct }}%;"></span>
+                  </div>
+                </div>
+              {%- endif -%}
               <div class="drawer__cart-items-wrapper">
                 <table class="cart-items" role="table">
                   <thead role="rowgroup">
@@ -588,6 +629,9 @@
             {{ 'sections.cart.checkout' | t }}
           </button>
         </div>
+        {%- if cart != empty -%}
+          <p class="adoxa-cart-express-note">{{ 'adoxa.cart.express_note' | t }}</p>
+        {%- endif -%}
       </div>
     </div>
   </div>

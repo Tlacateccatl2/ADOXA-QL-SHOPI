@@ -46,21 +46,23 @@ except ImportError:
 BLEED_MM = 4.0
 
 SIZES = {
+    "12x18in": {"trim_w": 304.8, "trim_h": 457.2},
     "18x24in": {"trim_w": 457.2, "trim_h": 609.6},
     "50x70cm": {"trim_w": 500.0, "trim_h": 700.0},
     "24x36in": {"trim_w": 609.6, "trim_h": 914.4},
     "60x90cm": {"trim_w": 600.0, "trim_h": 900.0},
+    "36x48in": {"trim_w": 914.4, "trim_h": 1219.2},
 }
 
 THEMES = {
     "light": {
         "bg": "#FFFFFF",            # Pure raw paper white (0% background ink coverage under pens)
         "title": "#141414",
-        "decade": "#6B6760",
-        "footer": "#3E3B36",
-        "footer_muted": "#7A756D",
+        "decade": "#4E4A44",
+        "footer": "#33302C",
+        "footer_muted": "#6E6962",
         "brand_icon": "#141414",
-        "legend_text": "#5F5B55",
+        "legend_text": "#3A3733",
         "blank_hollow_stroke": "#726C64",
         "blank_hollow_pt": 0.95,
         "blank_solid": "#CBC5BC",
@@ -366,24 +368,31 @@ def generate_poster(
     c.rect(0, 0, page_w * mm, page_h * mm, stroke=0, fill=1)
 
     scale = trim_w / 457.2
-    title_size_pt = round(23.0 * scale, 2)
-    title_track_pt = round(4.6 * scale, 2)
-    footer_size_pt = round(11.5 * scale, 2)
-    footer_track_pt = round(2.1 * scale, 2)
-    decade_size_pt = round(9.8 * scale, 2)
+    title_size_pt = round(28.0 * scale, 2)
+    title_track_pt = round(5.0 * scale, 2)
+    footer_size_pt = round(13.0 * scale, 2)
+    footer_track_pt = round(2.2 * scale, 2)
+    decade_size_pt = round(11.0 * scale, 2)
 
-    top_title_from_trim = max(50.0 if legend == "top" else 52.0, trim_h * (0.078 if legend == "top" else 0.080))
-    bottom_footer_from_trim = max(47.0, trim_h * 0.072)
+    is_small = trim_h < 500.0
+    top_title_from_trim = max(
+        (38.0 if is_small else (50.0 if legend == "top" else 52.0)),
+        trim_h * (0.080 if legend == "top" else 0.082),
+    )
+    bottom_footer_from_trim = max(36.0 if is_small else 47.0, trim_h * 0.072)
 
     title_y_mm = page_h - BLEED_MM - top_title_from_trim
     footer_y_mm = BLEED_MM + bottom_footer_from_trim
 
-    gap_below_title = max(24.0 if legend == "top" else 18.0, trim_h * (0.040 if legend == "top" else 0.029))
-    gap_above_footer = max(18.0, trim_h * 0.030)
+    gap_below_title = max(
+        (19.0 if is_small else 26.5) if legend == "top" else (14.0 if is_small else 18.0),
+        trim_h * (0.044 if legend == "top" else 0.029),
+    )
+    gap_above_footer = max(14.0 if is_small else 18.0, trim_h * 0.030)
     grid_top_mm = title_y_mm - gap_below_title
     grid_bot_mm = footer_y_mm + gap_above_footer
     avail_h_mm = grid_top_mm - grid_bot_mm
-    avail_w_mm = trim_w - 2 * max(44.0, trim_w * 0.115)
+    avail_w_mm = trim_w - 2 * max(30.0 if trim_w < 360.0 else 44.0, trim_w * 0.115)
 
     cols, rows = 52, years
     total_weeks = cols * rows
@@ -470,31 +479,31 @@ def generate_poster(
 
     mid_end_week = int(years * 0.65 * 52)
     late_end_week = int(years * 0.86 * 52)
-    hollow_stroke_pt = max(0.78, round(theme["blank_hollow_pt"] * scale, 2))
+    hollow_stroke_pt = max(0.72, round(theme["blank_hollow_pt"] * scale, 2))
     cap_h_mm = (decade_size_pt * 0.716) / mm
 
-    # Optional Top Micro-Legend
+    # Optional Top Micro-Legend (wall-legible Semibold)
     if legend == "top" and legend_items:
-        leg_size_pt = round(8.6 * scale, 2)
-        leg_track_pt = round(1.5 * scale, 2)
-        swatch_pt = leg_size_pt * 0.92
-        swatch_gap_pt = leg_size_pt * 0.55
-        item_gap_pt = leg_size_pt * 2.15
+        leg_size_pt = round(11.5 * scale, 2)
+        leg_track_pt = round(1.7 * scale, 2)
+        swatch_pt = leg_size_pt * 0.90
+        swatch_gap_pt = leg_size_pt * 0.52
+        item_gap_pt = leg_size_pt * 1.95
         cap_pt = leg_size_pt * 0.716
 
         widths = []
         for lbl, _, _ in legend_items:
-            tw = sum(pdfmetrics.stringWidth(ch, font_reg, leg_size_pt) for ch in lbl) + leg_track_pt * max(0, len(lbl) - 1)
+            tw = sum(pdfmetrics.stringWidth(ch, font_semi, leg_size_pt) for ch in lbl) + leg_track_pt * max(0, len(lbl) - 1)
             widths.append(swatch_pt + swatch_gap_pt + tw)
         total_leg_w = sum(widths) + item_gap_pt * (len(legend_items) - 1)
-        leg_y_pt = ((title_y_mm + grid_y_top_mm) / 2.0 - 1.2) * mm
+        leg_y_pt = ((title_y_mm + grid_y_top_mm) / 2.0) * mm - cap_pt / 2.0
         cur_x = (page_w / 2.0) * mm - total_leg_w / 2.0
 
         for (lbl, col_hex, is_hollow), item_w in zip(legend_items, widths):
             sw_y = leg_y_pt + (cap_pt - swatch_pt) / 2.0
             c.saveState()
             if is_hollow:
-                sw_stroke = max(0.7, 0.88 * scale)
+                sw_stroke = max(0.85, 1.05 * scale)
                 c.setStrokeColor(HexColor(col_hex))
                 c.setLineWidth(sw_stroke)
                 ins = sw_stroke / 2.0
@@ -503,7 +512,7 @@ def generate_poster(
                 c.setFillColor(HexColor(col_hex))
                 c.roundRect(cur_x, sw_y, swatch_pt, swatch_pt, swatch_pt * 0.18, stroke=0, fill=1)
             c.restoreState()
-            draw_tracked_text(c, lbl, cur_x + swatch_pt + swatch_gap_pt, leg_y_pt, font_reg, leg_size_pt, leg_track_pt, theme["legend_text"], align="left")
+            draw_tracked_text(c, lbl, cur_x + swatch_pt + swatch_gap_pt, leg_y_pt, font_semi, leg_size_pt, leg_track_pt, theme["legend_text"], align="left")
             cur_x += item_w + item_gap_pt
 
     # Draw 52 x rows Grid + Decade Labels (0, 10, ..., 70, and final year 80/90)

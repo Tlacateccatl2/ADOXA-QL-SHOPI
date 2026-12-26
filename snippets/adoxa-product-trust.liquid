@@ -27,7 +27,7 @@
           {%- if is_es -%}
             {{ 'adoxa.trust.shipping_heading' | t }}
           {%- else -%}
-            {{- block.settings.shipping_heading | default: 'Ships to US, Europe, Mexico & Worldwide' | escape -}}
+            {{- block.settings.shipping_heading | default: 'Free Tracked Local Shipping Worldwide' | escape -}}
           {%- endif -%}
         </span>
         <span class="adoxa-trust-desc">
@@ -36,7 +36,7 @@
           {%- else -%}
             {{-
               block.settings.shipping_subcopy
-              | default: 'Printed locally across 32 countries with tracked 3–7 day delivery. Free shipping on orders $95+.'
+              | default: 'Printed locally across 32 countries (US, Europe, Mexico & worldwide) — shipping is always included in the price.'
               | escape
             -}}
           {%- endif -%}

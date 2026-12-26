@@ -19,12 +19,12 @@
         "adoxa_tier_switcher": {
           "type": "adoxa_tier_switcher",
           "settings": {
-            "heading": "Format & Budget · 4 Tiers",
-            "paper_price": "From $22",
+            "heading": "Format & Budget · Free Shipping Included",
+            "paper_price": "From $35",
             "paper_link": "/collections/poster-paper",
-            "hanger_price": "From $49",
+            "hanger_price": "From $55",
             "hanger_link": "/collections/wood-hanger",
-            "frame_price": "From $79",
+            "frame_price": "From $99",
             "frame_link": "/collections/wooden-frame",
             "metal_price": "From $109",
             "metal_link": "/collections/metal-frame"
@@ -57,10 +57,10 @@
         "adoxa_product_trust": {
           "type": "adoxa_product_trust",
           "settings": {
-            "shipping_heading": "Ships to US, Europe, Mexico & Worldwide",
-            "shipping_subcopy": "Printed locally across 32 countries with tracked delivery. Free shipping on orders $95+.",
+            "shipping_heading": "Free Tracked Local Shipping Worldwide",
+            "shipping_subcopy": "Printed locally across 32 countries (US, Europe, Mexico & worldwide) — shipping is always included in the price.",
             "guarantee_heading": "Free Damaged Replacement Guarantee",
-            "guarantee_subcopy": "Arrives bent or damaged? Send a quick photo and we reprint and reship it free.",
+            "guarantee_subcopy": "Arrives bent or damaged? Send a quick photo within 14 days and we reprint and reship it free.",
             "payment_heading": "15-Second Express Checkout",
             "payment_subcopy": "Apple Pay, Google Pay, Shop Pay & major cards via encrypted Shopify Checkout."
           }

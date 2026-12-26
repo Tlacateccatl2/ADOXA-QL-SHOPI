@@ -89,7 +89,7 @@
 
         <ul class="adoxa-hero__specs" aria-label="Poster specifications">
           <li>
-            {%- if is_es -%}{{ 'adoxa.home.hero.spec_1' | t }}{%- else -%}{{ section.settings.spec_1 | default: '170–250 GSM Archival Matte' | escape }}{%- endif -%}
+            {%- if is_es -%}{{ 'adoxa.home.hero.spec_1' | t }}{%- else -%}{{ section.settings.spec_1 | default: '170–200 GSM Archival Paper' | escape }}{%- endif -%}
           </li>
           <li>
             {%- if is_es -%}{{ 'adoxa.home.hero.spec_2' | t }}{%- else -%}{{ section.settings.spec_2 | default: 'US, EU, Mexico & Worldwide' | escape }}{%- endif -%}
@@ -207,7 +207,7 @@
       "type": "text",
       "id": "spec_1",
       "label": "Spec pill 1",
-      "default": "170–250 GSM Archival Matte"
+      "default": "170–200 GSM Archival Paper"
     },
     {
       "type": "text",

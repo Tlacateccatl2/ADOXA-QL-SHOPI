@@ -1,7 +1,7 @@
 {% comment %}
   Adoxa — Product-Page 4-Tier Budget & Format Switcher
   Renders directly below Price on BOTH product.json and product.personalized.json
-  so ad-landing visitors immediately see all 4 price ranges ($22 -> $49 -> $79 -> $109)
+  so ad-landing visitors immediately see all 4 price ranges ($29 -> $49 -> $89 -> $99)
   and can step up or down in 1 tap without breaking Gelato variant mapping.
 {% endcomment %}
 
@@ -56,7 +56,7 @@
       <span class="adoxa-tier-pill__name">{{ 'adoxa.tier_switcher.t1_name' | t }}</span>
       <span class="adoxa-tier-pill__bottom">
         <strong class="adoxa-tier-pill__price">
-          {%- if is_es -%}{{ 'adoxa.tier_switcher.t1_price' | t }}{%- else -%}{{ block.settings.paper_price | default: 'From $22' | escape }}{%- endif -%}
+          {%- if is_es -%}{{ 'adoxa.tier_switcher.t1_price' | t }}{%- else -%}{{ block.settings.paper_price | default: 'From $29' | escape }}{%- endif -%}
         </strong>
         <span class="adoxa-tier-pill__tag">{{ 'adoxa.tier_switcher.t1_tag' | t }}</span>
       </span>
@@ -84,7 +84,7 @@
       <span class="adoxa-tier-pill__name">{{ 'adoxa.tier_switcher.t3_name' | t }}</span>
       <span class="adoxa-tier-pill__bottom">
         <strong class="adoxa-tier-pill__price">
-          {%- if is_es -%}{{ 'adoxa.tier_switcher.t3_price' | t }}{%- else -%}{{ block.settings.frame_price | default: 'From $79' | escape }}{%- endif -%}
+          {%- if is_es -%}{{ 'adoxa.tier_switcher.t3_price' | t }}{%- else -%}{{ block.settings.frame_price | default: 'From $89' | escape }}{%- endif -%}
         </strong>
         <span class="adoxa-tier-pill__tag">{{ 'adoxa.tier_switcher.t3_tag' | t }}</span>
       </span>
@@ -98,7 +98,7 @@
       <span class="adoxa-tier-pill__name">{{ 'adoxa.tier_switcher.t4_name' | t }}</span>
       <span class="adoxa-tier-pill__bottom">
         <strong class="adoxa-tier-pill__price">
-          {%- if is_es -%}{{ 'adoxa.tier_switcher.t4_price' | t }}{%- else -%}{{ block.settings.metal_price | default: 'From $109' | escape }}{%- endif -%}
+          {%- if is_es -%}{{ 'adoxa.tier_switcher.t4_price' | t }}{%- else -%}{{ block.settings.metal_price | default: 'From $99' | escape }}{%- endif -%}
         </strong>
         <span class="adoxa-tier-pill__tag adoxa-tier-pill__tag--accent">{{ 'adoxa.tier_switcher.t4_tag' | t }}</span>
       </span>

@@ -98,17 +98,35 @@ REMAINING_PALETTES = {
 }
 
 TIME_BUDGET_PALETTES = {
+    # 01 — Signature Adoxa (Slate Blue Sleep + Terracotta Phone)
     "signature": {
         "light": {"work": "#DFB05A", "sleep": "#5E68B8", "screens": "#C95238"},
         "dark":  {"work": "#C88A24", "sleep": "#6977D6", "screens": "#D65A38"},
     },
-    "red-shock": {
-        "light": {"work": "#DFB05A", "sleep": "#CBC5BC", "screens": "#C8472E"},
-        "dark":  {"work": "#C88A24", "sleep": "#3A4452", "screens": "#D94D34"},
+    # 02b — Ochre Yellow + Terracotta (replaces grey red-shock with warm Bauhaus yellow + terracotta)
+    "ochre-terracotta": {
+        "light": {"work": "#6BA888", "sleep": "#DFB05A", "screens": "#C8472E"},
+        "dark":  {"work": "#1D6843", "sleep": "#D49B2A", "screens": "#D94D34"},
     },
-    "soft-gallery": {
-        "light": {"work": "#DFB05A", "sleep": "#8A95CF", "screens": "#D4886E"},
-        "dark":  {"work": "#C88A24", "sleep": "#5A6AC8", "screens": "#BD5A36"},
+    # 03 — Botanical Sage Sleep + Terracotta Phone
+    "sage-terracotta": {
+        "light": {"work": "#DFB05A", "sleep": "#6BA888", "screens": "#C95238"},
+        "dark":  {"work": "#C88A24", "sleep": "#23784D", "screens": "#D65A38"},
+    },
+    # 04 — Botanical Sage Sleep + Warm Amber Gold Phone
+    "sage-amber": {
+        "light": {"work": "#5E68B8", "sleep": "#6BA888", "screens": "#D99B26"},
+        "dark":  {"work": "#5A6AC8", "sleep": "#23784D", "screens": "#D49B2A"},
+    },
+    # 05 — Architectural Slate Blue Sleep + Warm Amber Gold Phone
+    "slate-amber": {
+        "light": {"work": "#6BA888", "sleep": "#5E68B8", "screens": "#DFB05A"},
+        "dark":  {"work": "#23784D", "sleep": "#6977D6", "screens": "#D49B2A"},
+    },
+    # 06 — Deep Midnight Indigo Sleep + Soft Terracotta Clay Phone
+    "midnight-terracotta": {
+        "light": {"work": "#DFB05A", "sleep": "#3B4C73", "screens": "#D4886E"},
+        "dark":  {"work": "#C88A24", "sleep": "#3E5488", "screens": "#CC6845"},
     },
 }
 
@@ -342,7 +360,7 @@ def generate_poster(
         elif remaining_style == "spectrum":
             legend_items = [
                 ("LIVED", theme["lived"], False),
-                ("FREE", theme["future_mid"], False),
+                ("FREE", theme["blank_hollow_stroke"], True),
                 ("SLEEP", theme["future_late"], False),
                 ("PHONE", theme["future_final"], False),
             ]
@@ -461,13 +479,13 @@ def generate_poster(
                     draw_hollow()
                 elif remaining_style == "spectrum":
                     if week_idx < mid_end_week:
-                        fill_hex = theme["future_mid"]
+                        draw_hollow()
                     elif week_idx < late_end_week:
-                        fill_hex = theme["future_late"]
+                        c.setFillColor(HexColor(theme["future_late"]))
+                        c.roundRect(cell_x * mm, cell_y * mm, cell_mm * mm, cell_mm * mm, radius_mm * mm, stroke=0, fill=1)
                     else:
-                        fill_hex = theme["future_final"]
-                    c.setFillColor(HexColor(fill_hex))
-                    c.roundRect(cell_x * mm, cell_y * mm, cell_mm * mm, cell_mm * mm, radius_mm * mm, stroke=0, fill=1)
+                        c.setFillColor(HexColor(theme["future_final"]))
+                        c.roundRect(cell_x * mm, cell_y * mm, cell_mm * mm, cell_mm * mm, radius_mm * mm, stroke=0, fill=1)
                 else:
                     c.setFillColor(HexColor(REMAINING_PALETTES[remaining_style][theme_name]))
                     c.roundRect(cell_x * mm, cell_y * mm, cell_mm * mm, cell_mm * mm, radius_mm * mm, stroke=0, fill=1)
@@ -593,12 +611,12 @@ def generate_poster(
 
 
 def main():
-    p = argparse.ArgumentParser(description="Generate print-ready Adoxa Life in Weeks Vector PDF v2.2 (4mm bleed, Option 1 Global Averages).")
+    p = argparse.ArgumentParser(description="Generate print-ready Adoxa Life in Weeks Vector PDF v2.3 (4mm bleed, Option 1 Global Averages, 6 Grey-Free Combos).")
     p.add_argument("--mode", choices=["blank", "generic-filled", "time-budget", "personalized"], default="personalized")
     p.add_argument("--dob", help="Birth date YYYY-MM-DD (required for personalized)")
     p.add_argument("--age", type=int, default=25, help="Milestone age for generic-filled / time-budget")
     p.add_argument("--remaining-style", choices=["hollow", "sage", "amber", "slate", "terracotta", "stone", "spectrum"], default="hollow")
-    p.add_argument("--tb-palette", choices=["signature", "red-shock", "soft-gallery"], default="signature")
+    p.add_argument("--tb-palette", choices=list(TIME_BUDGET_PALETTES.keys()), default="signature")
     p.add_argument("--sleep-hours", type=float, default=7.25, help="Daily sleep hours (default 7.25 = 7h 15m global avg, PNAS 2025)")
     p.add_argument("--screen-hours", "--phone-hours", dest="screen_hours", type=float, default=3.75, help="Daily phone hours (default 3.75 = 3h 45m global avg, DataReportal 2025)")
     p.add_argument("--include-work", action="store_true")

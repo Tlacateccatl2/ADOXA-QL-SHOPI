@@ -11,10 +11,12 @@
           }
         },
         "title": {
-          "type": "title"
+          "type": "title",
+          "settings": {}
         },
         "price": {
-          "type": "price"
+          "type": "price",
+          "settings": {}
         },
         "adoxa_tier_switcher": {
           "type": "adoxa_tier_switcher",

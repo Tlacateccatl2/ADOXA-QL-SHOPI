@@ -99,6 +99,24 @@
           {%- if show_dynamic_checkout -%}
             {{ form | payment_button }}
           {%- endif -%}
+          {%- if shop.enabled_payment_types.size > 0 -%}
+            <div class="adoxa-buy-payments" aria-label="{{ 'adoxa.trust.payments_aria' | t }}">
+              <span class="adoxa-buy-payments__label">
+                {%- if request.locale.iso_code == 'es' -%}
+                  Pago rápido y seguro con
+                {%- else -%}
+                  Express &amp; card checkout
+                {%- endif -%}
+              </span>
+              <ul class="adoxa-buy-payments__list" role="list">
+                {%- for type in shop.enabled_payment_types -%}
+                  <li class="adoxa-buy-payments__item">
+                    {{ type | payment_type_svg_tag: class: 'adoxa-payment-icon' }}
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
         </div>
       {%- endform -%}
     </product-form>

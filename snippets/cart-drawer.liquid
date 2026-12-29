@@ -596,6 +596,11 @@
             {{ 'sections.cart.checkout' | t }}
           </button>
         </div>
+        {%- if cart != empty and additional_checkout_buttons -%}
+          <div class="cart__dynamic-checkout-buttons additional-checkout-buttons adoxa-cart-additional-checkout">
+            {{ content_for_additional_checkout_buttons }}
+          </div>
+        {%- endif -%}
         {%- if cart != empty -%}
           <p class="adoxa-cart-express-note">{{ 'adoxa.cart.express_note' | t }}</p>
         {%- endif -%}

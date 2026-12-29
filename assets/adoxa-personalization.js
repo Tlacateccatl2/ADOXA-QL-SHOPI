@@ -128,8 +128,13 @@
     const startX = (W - gridW) / 2;
     const startY = gridTop + (availH - gridH) / 2;
 
-    const midEndWeek = Math.floor(years * 0.65 * cols);
-    const lateEndWeek = Math.floor(years * 0.86 * cols);
+    // Option 1 global adult averages (7.25h sleep PNAS 2025, 3.75h phone DataReportal)
+    const remainingWeeks = Math.max(0, totalWeeks - weeksLived);
+    const sleepWeeks = Math.round(remainingWeeks * (7.25 / 24));
+    const phoneWeeks = Math.round(remainingWeeks * (3.75 / 24));
+    const freeWeeks = Math.max(0, remainingWeeks - sleepWeeks - phoneWeeks);
+    const midEndWeek = weeksLived + freeWeeks;
+    const lateEndWeek = midEndWeek + sleepWeeks;
 
     ctx.font = '500 8.5px Inter, -apple-system, BlinkMacSystemFont, sans-serif';
     ctx.textBaseline = 'middle';
@@ -172,14 +177,13 @@
       curY += cell;
     }
 
-    // Footer caption left & brand right
+    // Swiss grid-aligned footer caption left & ADOXA.APP brand right
     const footerY = Math.round(H * 0.942);
-    const footerMargin = Math.max(36, startX - 4);
     ctx.fillStyle = palette.footer;
-    ctx.font = '600 10.5px Inter, -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.font = '600 10px Inter, -apple-system, BlinkMacSystemFont, sans-serif';
     ctx.textBaseline = 'middle';
-    drawTrackedText(ctx, config.captionLeft, footerMargin, footerY, 1.8, 'left');
-    drawTrackedText(ctx, 'ADOXA', W - footerMargin, footerY, 2.2, 'right');
+    drawTrackedText(ctx, config.captionLeft, startX, footerY, 1.6, 'left');
+    drawTrackedText(ctx, 'ADOXA.APP', startX + gridW, footerY, 1.8, 'right');
   }
 
   function initPersonalizeBox(container) {

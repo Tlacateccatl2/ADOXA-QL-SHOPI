@@ -46,23 +46,21 @@ except ImportError:
 BLEED_MM = 4.0
 
 SIZES = {
-    "12x18in": {"trim_w": 304.8, "trim_h": 457.2},
     "18x24in": {"trim_w": 457.2, "trim_h": 609.6},
     "50x70cm": {"trim_w": 500.0, "trim_h": 700.0},
     "24x36in": {"trim_w": 609.6, "trim_h": 914.4},
     "60x90cm": {"trim_w": 600.0, "trim_h": 900.0},
-    "36x48in": {"trim_w": 914.4, "trim_h": 1219.2},
 }
 
 THEMES = {
     "light": {
         "bg": "#FFFFFF",            # Pure raw paper white (0% background ink coverage under pens)
         "title": "#141414",
-        "decade": "#4E4A44",
-        "footer": "#33302C",
-        "footer_muted": "#6E6962",
+        "decade": "#6B6760",
+        "footer": "#3E3B36",
+        "footer_muted": "#7A756D",
         "brand_icon": "#141414",
-        "legend_text": "#3A3733",
+        "legend_text": "#5F5B55",
         "blank_hollow_stroke": "#726C64",
         "blank_hollow_pt": 0.95,
         "blank_solid": "#CBC5BC",
@@ -100,122 +98,35 @@ REMAINING_PALETTES = {
 }
 
 TIME_BUDGET_PALETTES = {
+    # 01 — Signature Adoxa (Slate Blue Sleep + Terracotta Phone)
     "signature": {
         "light": {"work": "#DFB05A", "sleep": "#5E68B8", "screens": "#C95238"},
         "dark":  {"work": "#C88A24", "sleep": "#6977D6", "screens": "#D65A38"},
     },
-    "red-shock": {
-        "light": {"work": "#DFB05A", "sleep": "#CBC5BC", "screens": "#C8472E"},
-        "dark":  {"work": "#C88A24", "sleep": "#3A4452", "screens": "#D94D34"},
+    # 02b — Ochre Yellow + Terracotta (replaces grey red-shock with warm Bauhaus yellow + terracotta)
+    "ochre-terracotta": {
+        "light": {"work": "#6BA888", "sleep": "#DFB05A", "screens": "#C8472E"},
+        "dark":  {"work": "#1D6843", "sleep": "#D49B2A", "screens": "#D94D34"},
     },
-    "soft-gallery": {
-        "light": {"work": "#DFB05A", "sleep": "#8A95CF", "screens": "#D4886E"},
-        "dark":  {"work": "#C88A24", "sleep": "#5A6AC8", "screens": "#BD5A36"},
-    },
-}
-
-SPECTRUM_PALETTES = {
-    "classic": {
-        "label": "01 · Classic Indigo & Terracotta",
-        "light": {"sleep": "#5E68B8", "screens": "#B84C27"},
-        "dark":  {"sleep": "#6977D6", "screens": "#C85A32"},
-    },
-    "nordic-amber": {
-        "label": "02 · Nordic Steel & Warm Ochre",
-        "light": {"sleep": "#4B6B8A", "screens": "#D4953B"},
-        "dark":  {"sleep": "#5B84AA", "screens": "#DF9F42"},
-    },
+    # 03 — Botanical Sage Sleep + Terracotta Phone
     "sage-terracotta": {
-        "label": "03 · Botanical Sage & Clay",
-        "light": {"sleep": "#67997D", "screens": "#C86246"},
-        "dark":  {"sleep": "#4F8E6E", "screens": "#D66C4E"},
+        "light": {"work": "#DFB05A", "sleep": "#6BA888", "screens": "#C95238"},
+        "dark":  {"work": "#C88A24", "sleep": "#23784D", "screens": "#D65A38"},
     },
-    "stone-crimson": {
-        "label": "04 · Warm Stone & Signal Crimson",
-        "light": {"sleep": "#ACA69D", "screens": "#C83E2B"},
-        "dark":  {"sleep": "#525C69", "screens": "#DF4B36"},
-    },
-    "midnight-copper": {
-        "label": "05 · Midnight Navy & Copper",
-        "light": {"sleep": "#2D4263", "screens": "#C66E3D"},
-        "dark":  {"sleep": "#486899", "screens": "#D67C49"},
-    },
-    "moss-rust": {
-        "label": "06 · Muted Olive & Deep Rust",
-        "light": {"sleep": "#748560", "screens": "#A9482E"},
-        "dark":  {"sleep": "#6B8053", "screens": "#C45638"},
-    },
-    "cobalt-vermilion": {
-        "label": "07 · Bauhaus Cobalt & Vermilion",
-        "light": {"sleep": "#325AA0", "screens": "#D6452C"},
-        "dark":  {"sleep": "#4A78C8", "screens": "#E6553C"},
-    },
-    "periwinkle-gold": {
-        "label": "08 · Soft Slate & Ochre Gold",
-        "light": {"sleep": "#8694CC", "screens": "#DDA73C"},
-        "dark":  {"sleep": "#6D7EC4", "screens": "#E3B04B"},
-    },
-    # --- Missing combos using existing Adoxa core colors ---
+    # 04 — Botanical Sage Sleep + Warm Amber Gold Phone
     "sage-amber": {
-        "label": "09 · Botanical Sage & Warm Amber",
-        "light": {"sleep": "#67997D", "screens": "#DFB05A"},
-        "dark":  {"sleep": "#4F8E6E", "screens": "#D9A441"},
+        "light": {"work": "#5E68B8", "sleep": "#6BA888", "screens": "#D99B26"},
+        "dark":  {"work": "#5A6AC8", "sleep": "#23784D", "screens": "#D49B2A"},
     },
-    "slate-sage": {
-        "label": "10 · Slate Indigo & Botanical Sage",
-        "light": {"sleep": "#5E68B8", "screens": "#67997D"},
-        "dark":  {"sleep": "#6977D6", "screens": "#4F8E6E"},
+    # 05 — Architectural Slate Blue Sleep + Warm Amber Gold Phone
+    "slate-amber": {
+        "light": {"work": "#6BA888", "sleep": "#5E68B8", "screens": "#DFB05A"},
+        "dark":  {"work": "#23784D", "sleep": "#6977D6", "screens": "#D49B2A"},
     },
-    "amber-terracotta": {
-        "label": "11 · Warm Amber & Burnt Terracotta",
-        "light": {"sleep": "#DFB05A", "screens": "#B84C27"},
-        "dark":  {"sleep": "#D9A441", "screens": "#C85A32"},
-    },
-    "stone-sage": {
-        "label": "12 · Warm Stone & Botanical Sage",
-        "light": {"sleep": "#ACA69D", "screens": "#5D8A72"},
-        "dark":  {"sleep": "#525C69", "screens": "#4F8E6E"},
-    },
-    # --- High-converting commercial wall-art bestseller combos ---
-    "charcoal-gold": {
-        "label": "13 · Graphite Charcoal & Warm Gold",
-        "light": {"sleep": "#5F636B", "screens": "#C89B3C"},
-        "dark":  {"sleep": "#525A66", "screens": "#DBA943"},
-    },
-    "eucalyptus-rose": {
-        "label": "14 · Eucalyptus & Dusty Rose",
-        "light": {"sleep": "#5E8B7E", "screens": "#C97A7E"},
-        "dark":  {"sleep": "#4D8576", "screens": "#D48287"},
-    },
-    "teal-coral": {
-        "label": "15 · Deep Teal & Coral Terracotta",
-        "light": {"sleep": "#2A6F7B", "screens": "#D96B52"},
-        "dark":  {"sleep": "#358796", "screens": "#E3755B"},
-    },
-    "plum-sand": {
-        "label": "16 · Dusty Plum & Warm Sand",
-        "light": {"sleep": "#6D4C6E", "screens": "#CFA77A"},
-        "dark":  {"sleep": "#8A628C", "screens": "#D9B284"},
-    },
-    "forest-ochre": {
-        "label": "17 · Forest Pine & Burnt Ochre",
-        "light": {"sleep": "#2D5A47", "screens": "#C77B30"},
-        "dark":  {"sleep": "#3B7A60", "screens": "#D6893B"},
-    },
-    "steel-blush": {
-        "label": "18 · Steel Blue & Blush Clay",
-        "light": {"sleep": "#4E6E8E", "screens": "#D48A7C"},
-        "dark":  {"sleep": "#6186AB", "screens": "#DF9587"},
-    },
-    "mist-cobalt": {
-        "label": "19 · Cool Mist & Swiss Cobalt",
-        "light": {"sleep": "#9DA2AA", "screens": "#2552B8"},
-        "dark":  {"sleep": "#555F6D", "screens": "#3D6EE0"},
-    },
-    "espresso-mustard": {
-        "label": "20 · Espresso & Mid-Century Mustard",
-        "light": {"sleep": "#6E4F3A", "screens": "#D4A035"},
-        "dark":  {"sleep": "#8C654B", "screens": "#E0AC40"},
+    # 06 — Deep Midnight Indigo Sleep + Soft Terracotta Clay Phone
+    "midnight-terracotta": {
+        "light": {"work": "#DFB05A", "sleep": "#3B4C73", "screens": "#D4886E"},
+        "dark":  {"work": "#C88A24", "sleep": "#3E5488", "screens": "#CC6845"},
     },
 }
 
@@ -316,11 +227,9 @@ def generate_poster(
     dob=None,
     age=25,
     remaining_style="hollow",
-    spectrum_palette="classic",
-    spectrum_free_style="hollow",  # "hollow" | "solid"
     tb_palette="signature",
-    sleep_hours=8.0,
-    screen_hours=4.0,
+    sleep_hours=7.25,       # Global adult avg: 7h 15m/day (Ou et al., PNAS 2025)
+    screen_hours=3.75,      # Global adult avg mobile phone time: 3h 45m/day (DataReportal 2025)
     include_work=False,
     legend="none",          # "none" | "side" | "top"
     qr_url="",
@@ -338,7 +247,6 @@ def generate_poster(
     font_reg, font_semi = register_fonts()
     spec = SIZES[size_name]
     theme = THEMES[theme_name]
-    spec_pal = SPECTRUM_PALETTES[spectrum_palette][theme_name]
     trim_w, trim_h = spec["trim_w"], spec["trim_h"]
     page_w, page_h = trim_w + 2 * BLEED_MM, trim_h + 2 * BLEED_MM
 
@@ -346,14 +254,11 @@ def generate_poster(
         if mode == "blank":
             tag = f"{years}yrs"
         elif mode == "generic-filled":
-            if remaining_style == "spectrum":
-                tag = f"age{age}-spectrum-{spectrum_palette}-{spectrum_free_style}"
-            else:
-                tag = f"age{age}-{remaining_style}"
+            tag = f"age{age}-{remaining_style}"
         elif mode == "time-budget":
             tag = f"age{age}-{tb_palette}" + ("-work" if include_work else "")
         else:
-            tag = f"{dob}-{spectrum_palette}" if spectrum_palette != "classic" else dob
+            tag = dob
         out_path = f"adoxa-{mode}-{tag}-{theme_name}-{size_name}-4mm-bleed.pdf"
 
     out_file = Path(out_path)
@@ -368,31 +273,24 @@ def generate_poster(
     c.rect(0, 0, page_w * mm, page_h * mm, stroke=0, fill=1)
 
     scale = trim_w / 457.2
-    title_size_pt = round(28.0 * scale, 2)
-    title_track_pt = round(5.0 * scale, 2)
-    footer_size_pt = round(13.0 * scale, 2)
-    footer_track_pt = round(2.2 * scale, 2)
-    decade_size_pt = round(11.0 * scale, 2)
+    title_size_pt = round(23.0 * scale, 2)
+    title_track_pt = round(4.6 * scale, 2)
+    footer_size_pt = round(11.5 * scale, 2)
+    footer_track_pt = round(2.1 * scale, 2)
+    decade_size_pt = round(9.8 * scale, 2)
 
-    is_small = trim_h < 500.0
-    top_title_from_trim = max(
-        (38.0 if is_small else (50.0 if legend == "top" else 52.0)),
-        trim_h * (0.080 if legend == "top" else 0.082),
-    )
-    bottom_footer_from_trim = max(36.0 if is_small else 47.0, trim_h * 0.072)
+    top_title_from_trim = max(50.0 if legend == "top" else 52.0, trim_h * (0.078 if legend == "top" else 0.080))
+    bottom_footer_from_trim = max(47.0, trim_h * 0.072)
 
     title_y_mm = page_h - BLEED_MM - top_title_from_trim
     footer_y_mm = BLEED_MM + bottom_footer_from_trim
 
-    gap_below_title = max(
-        (19.0 if is_small else 26.5) if legend == "top" else (14.0 if is_small else 18.0),
-        trim_h * (0.044 if legend == "top" else 0.029),
-    )
-    gap_above_footer = max(14.0 if is_small else 18.0, trim_h * 0.030)
+    gap_below_title = max(24.0 if legend == "top" else 18.0, trim_h * (0.040 if legend == "top" else 0.029))
+    gap_above_footer = max(18.0, trim_h * 0.030)
     grid_top_mm = title_y_mm - gap_below_title
     grid_bot_mm = footer_y_mm + gap_above_footer
     avail_h_mm = grid_top_mm - grid_bot_mm
-    avail_w_mm = trim_w - 2 * max(30.0 if trim_w < 360.0 else 44.0, trim_w * 0.115)
+    avail_w_mm = trim_w - 2 * max(44.0, trim_w * 0.115)
 
     cols, rows = 52, years
     total_weeks = cols * rows
@@ -423,32 +321,48 @@ def generate_poster(
         align="center",
     )
 
+    # Helper: age-proportional remaining-life global average breakdown (Option 1: 7.25h Sleep, 3.75h Phone)
+    def compute_remaining_split(lived_wks: int, add_work: bool = False):
+        rem = max(0, total_weeks - lived_wks)
+        sleep_w = int(round(rem * (sleep_hours / 24.0)))
+        phone_w = int(round(rem * (screen_hours / 24.0)))
+        cur_age = lived_wks / 52.0
+        work_w = int(round(max(0.0, min(65.0, float(years)) - cur_age) * 52.0 * (40.0 / 168.0))) if add_work else 0
+        free_w = max(0, rem - sleep_w - phone_w - work_w)
+        return free_w, work_w, sleep_w, phone_w
+
     # Calculate week segments and legend items
     weeks_lived = 0
     tb_ranges: List[Tuple[int, int, str]] = []
     tb_free_weeks = 0
     legend_items: List[Tuple[str, str, bool]] = []  # (label, color_hex, is_hollow)
-    free_is_hollow = spectrum_free_style == "hollow"
 
     if mode == "personalized":
         dob_d = datetime.strptime(dob, "%Y-%m-%d").date()
-        weeks_lived = max(0, (date.today() - dob_d).days // 7)
+        weeks_lived = max(0, min(total_weeks, (date.today() - dob_d).days // 7))
+        free_w, _, sleep_w, _ = compute_remaining_split(weeks_lived)
+        mid_end_week = weeks_lived + free_w
+        late_end_week = mid_end_week + sleep_w
         legend_items = [
             ("LIVED", theme["lived"], False),
-            ("FREE", theme["blank_hollow_stroke"] if free_is_hollow else theme["future_mid"], free_is_hollow),
-            ("SLEEP", spec_pal["sleep"], False),
-            ("SCREENS", spec_pal["screens"], False),
+            ("FREE", theme["future_mid"], False),
+            ("SLEEP", theme["future_late"], False),
+            ("PHONE", theme["future_final"], False),
         ]
     elif mode == "generic-filled":
         weeks_lived = max(0, min(years, age)) * 52
+        free_w, _, sleep_w, _ = compute_remaining_split(weeks_lived)
+        mid_end_week = weeks_lived + free_w
+        late_end_week = mid_end_week + sleep_w
+        tb_free_weeks = free_w
         if remaining_style == "hollow":
             legend_items = [("LIVED", theme["lived"], False), ("AHEAD", theme["blank_hollow_stroke"], True)]
         elif remaining_style == "spectrum":
             legend_items = [
                 ("LIVED", theme["lived"], False),
-                ("FREE", theme["blank_hollow_stroke"] if free_is_hollow else theme["future_mid"], free_is_hollow),
-                ("SLEEP", spec_pal["sleep"], False),
-                ("SCREENS", spec_pal["screens"], False),
+                ("FREE", theme["blank_hollow_stroke"], True),
+                ("SLEEP", theme["future_late"], False),
+                ("PHONE", theme["future_final"], False),
             ]
         else:
             legend_items = [
@@ -457,14 +371,8 @@ def generate_poster(
             ]
     elif mode == "time-budget":
         weeks_lived = max(0, min(years, age)) * 52
-        rem_total = max(0, total_weeks - weeks_lived)
+        tb_free_weeks, work_wks, sleep_wks, _ = compute_remaining_split(weeks_lived, add_work=include_work)
         pal = TIME_BUDGET_PALETTES[tb_palette][theme_name]
-        sleep_wks = int(round(rem_total * (sleep_hours / 24.0)))
-        screen_wks = int(round(rem_total * (screen_hours / 24.0)))
-        work_wks = int(round(max(0, min(65, years) - age) * 52 * (40.0 / 168.0))) if include_work else 0
-        blocked = sleep_wks + screen_wks + work_wks
-        tb_free_weeks = max(0, rem_total - blocked)
-
         cursor = weeks_lived + tb_free_weeks
         legend_items = [("LIVED", theme["lived"], False), ("FREE", theme["blank_hollow_stroke"], True)]
         if include_work and work_wks > 0:
@@ -475,35 +383,38 @@ def generate_poster(
         cursor += sleep_wks
         legend_items.append(("SLEEP", pal["sleep"], False))
         tb_ranges.append((cursor, total_weeks, pal["screens"]))
-        legend_items.append(("SCREENS", pal["screens"], False))
+        legend_items.append(("PHONE", pal["screens"], False))
+        mid_end_week = weeks_lived + tb_free_weeks
+        late_end_week = mid_end_week + sleep_wks
+    else:
+        mid_end_week = total_weeks
+        late_end_week = total_weeks
 
-    mid_end_week = int(years * 0.65 * 52)
-    late_end_week = int(years * 0.86 * 52)
-    hollow_stroke_pt = max(0.72, round(theme["blank_hollow_pt"] * scale, 2))
+    hollow_stroke_pt = max(0.78, round(theme["blank_hollow_pt"] * scale, 2))
     cap_h_mm = (decade_size_pt * 0.716) / mm
 
-    # Optional Top Micro-Legend (wall-legible Semibold)
+    # Optional Top Micro-Legend
     if legend == "top" and legend_items:
-        leg_size_pt = round(11.5 * scale, 2)
-        leg_track_pt = round(1.7 * scale, 2)
-        swatch_pt = leg_size_pt * 0.90
-        swatch_gap_pt = leg_size_pt * 0.52
-        item_gap_pt = leg_size_pt * 1.95
+        leg_size_pt = round(8.6 * scale, 2)
+        leg_track_pt = round(1.5 * scale, 2)
+        swatch_pt = leg_size_pt * 0.92
+        swatch_gap_pt = leg_size_pt * 0.55
+        item_gap_pt = leg_size_pt * 2.15
         cap_pt = leg_size_pt * 0.716
 
         widths = []
         for lbl, _, _ in legend_items:
-            tw = sum(pdfmetrics.stringWidth(ch, font_semi, leg_size_pt) for ch in lbl) + leg_track_pt * max(0, len(lbl) - 1)
+            tw = sum(pdfmetrics.stringWidth(ch, font_reg, leg_size_pt) for ch in lbl) + leg_track_pt * max(0, len(lbl) - 1)
             widths.append(swatch_pt + swatch_gap_pt + tw)
         total_leg_w = sum(widths) + item_gap_pt * (len(legend_items) - 1)
-        leg_y_pt = ((title_y_mm + grid_y_top_mm) / 2.0) * mm - cap_pt / 2.0
+        leg_y_pt = ((title_y_mm + grid_y_top_mm) / 2.0 - 1.2) * mm
         cur_x = (page_w / 2.0) * mm - total_leg_w / 2.0
 
         for (lbl, col_hex, is_hollow), item_w in zip(legend_items, widths):
             sw_y = leg_y_pt + (cap_pt - swatch_pt) / 2.0
             c.saveState()
             if is_hollow:
-                sw_stroke = max(0.85, 1.05 * scale)
+                sw_stroke = max(0.7, 0.88 * scale)
                 c.setStrokeColor(HexColor(col_hex))
                 c.setLineWidth(sw_stroke)
                 ins = sw_stroke / 2.0
@@ -512,12 +423,11 @@ def generate_poster(
                 c.setFillColor(HexColor(col_hex))
                 c.roundRect(cur_x, sw_y, swatch_pt, swatch_pt, swatch_pt * 0.18, stroke=0, fill=1)
             c.restoreState()
-            draw_tracked_text(c, lbl, cur_x + swatch_pt + swatch_gap_pt, leg_y_pt, font_semi, leg_size_pt, leg_track_pt, theme["legend_text"], align="left")
+            draw_tracked_text(c, lbl, cur_x + swatch_pt + swatch_gap_pt, leg_y_pt, font_reg, leg_size_pt, leg_track_pt, theme["legend_text"], align="left")
             cur_x += item_w + item_gap_pt
 
-    # Draw 52 x rows Grid + Decade Labels (0, 10, ..., 70, and final year 80/90)
+    # Draw 52 x rows Grid + Decade Labels
     cur_y_top = grid_y_top_mm
-    label_x_mm = grid_x0_mm - max(5.2, cell_mm * 1.25)
     for r in range(rows):
         if r > 0 and r % 10 == 0:
             cur_y_top -= decade_gap_mm
@@ -525,13 +435,13 @@ def generate_poster(
             cur_y_top -= gap_mm
         cell_y = cur_y_top - cell_mm
 
-        if r % 10 == 0 or r == rows - 1:
-            decade_lbl = str(years) if r == rows - 1 else str(r)
+        if r % 10 == 0:
             c.saveState()
             c.setFillColor(HexColor(theme["decade"]))
             c.setFont(font_reg, decade_size_pt)
+            label_x_mm = grid_x0_mm - max(5.2, cell_mm * 1.25)
             label_y_mm = cell_y + (cell_mm - cap_h_mm) / 2.0
-            c.drawRightString(label_x_mm * mm, label_y_mm * mm, decade_lbl)
+            c.drawRightString(label_x_mm * mm, label_y_mm * mm, str(r))
             c.restoreState()
 
         for col in range(cols):
@@ -569,16 +479,12 @@ def generate_poster(
                     draw_hollow()
                 elif remaining_style == "spectrum":
                     if week_idx < mid_end_week:
-                        if free_is_hollow:
-                            draw_hollow()
-                        else:
-                            c.setFillColor(HexColor(theme["future_mid"]))
-                            c.roundRect(cell_x * mm, cell_y * mm, cell_mm * mm, cell_mm * mm, radius_mm * mm, stroke=0, fill=1)
+                        draw_hollow()
                     elif week_idx < late_end_week:
-                        c.setFillColor(HexColor(spec_pal["sleep"]))
+                        c.setFillColor(HexColor(theme["future_late"]))
                         c.roundRect(cell_x * mm, cell_y * mm, cell_mm * mm, cell_mm * mm, radius_mm * mm, stroke=0, fill=1)
                     else:
-                        c.setFillColor(HexColor(spec_pal["screens"]))
+                        c.setFillColor(HexColor(theme["future_final"]))
                         c.roundRect(cell_x * mm, cell_y * mm, cell_mm * mm, cell_mm * mm, radius_mm * mm, stroke=0, fill=1)
                 else:
                     c.setFillColor(HexColor(REMAINING_PALETTES[remaining_style][theme_name]))
@@ -599,23 +505,17 @@ def generate_poster(
                     c.roundRect(cell_x * mm, cell_y * mm, cell_mm * mm, cell_mm * mm, radius_mm * mm, stroke=0, fill=1)
             else:
                 if week_idx < weeks_lived:
-                    c.setFillColor(HexColor(theme["lived"]))
-                    c.roundRect(cell_x * mm, cell_y * mm, cell_mm * mm, cell_mm * mm, radius_mm * mm, stroke=0, fill=1)
+                    fill_hex = theme["lived"]
                 elif week_idx == weeks_lived:
-                    c.setFillColor(HexColor(theme["current"]))
-                    c.roundRect(cell_x * mm, cell_y * mm, cell_mm * mm, cell_mm * mm, radius_mm * mm, stroke=0, fill=1)
+                    fill_hex = theme["current"]
                 elif week_idx < mid_end_week:
-                    if free_is_hollow:
-                        draw_hollow()
-                    else:
-                        c.setFillColor(HexColor(theme["future_mid"]))
-                        c.roundRect(cell_x * mm, cell_y * mm, cell_mm * mm, cell_mm * mm, radius_mm * mm, stroke=0, fill=1)
+                    fill_hex = theme["future_mid"]
                 elif week_idx < late_end_week:
-                    c.setFillColor(HexColor(spec_pal["sleep"]))
-                    c.roundRect(cell_x * mm, cell_y * mm, cell_mm * mm, cell_mm * mm, radius_mm * mm, stroke=0, fill=1)
+                    fill_hex = theme["future_late"]
                 else:
-                    c.setFillColor(HexColor(spec_pal["screens"]))
-                    c.roundRect(cell_x * mm, cell_y * mm, cell_mm * mm, cell_mm * mm, radius_mm * mm, stroke=0, fill=1)
+                    fill_hex = theme["future_final"]
+                c.setFillColor(HexColor(fill_hex))
+                c.roundRect(cell_x * mm, cell_y * mm, cell_mm * mm, cell_mm * mm, radius_mm * mm, stroke=0, fill=1)
 
         cur_y_top = cell_y
 
@@ -655,8 +555,13 @@ def generate_poster(
     if mode == "blank":
         left_footer = f"{years} YEARS · {years * 52:,} WEEKS"
     elif mode == "generic-filled":
-        rem_weeks = max(0, (years - age) * 52)
-        left_footer = subtitle.strip().upper() if subtitle.strip() else f"AGE {age} · {rem_weeks:,} WEEKS AHEAD"
+        if subtitle.strip():
+            left_footer = subtitle.strip().upper()
+        elif remaining_style == "spectrum":
+            left_footer = f"AGE {age} · {tb_free_weeks:,} FREE WEEKS"
+        else:
+            rem_weeks = max(0, (years - age) * 52)
+            left_footer = f"AGE {age} · {rem_weeks:,} WEEKS AHEAD"
     elif mode == "time-budget":
         left_footer = subtitle.strip().upper() if subtitle.strip() else f"AGE {age} · {tb_free_weeks:,} FREE WEEKS"
     else:
@@ -706,16 +611,14 @@ def generate_poster(
 
 
 def main():
-    p = argparse.ArgumentParser(description="Generate print-ready Adoxa Life in Weeks Vector PDF v2.2 (4mm bleed).")
+    p = argparse.ArgumentParser(description="Generate print-ready Adoxa Life in Weeks Vector PDF v2.3 (4mm bleed, Option 1 Global Averages, 6 Grey-Free Combos).")
     p.add_argument("--mode", choices=["blank", "generic-filled", "time-budget", "personalized"], default="personalized")
     p.add_argument("--dob", help="Birth date YYYY-MM-DD (required for personalized)")
     p.add_argument("--age", type=int, default=25, help="Milestone age for generic-filled / time-budget")
     p.add_argument("--remaining-style", choices=["hollow", "sage", "amber", "slate", "terracotta", "stone", "spectrum"], default="hollow")
-    p.add_argument("--spectrum-palette", choices=list(SPECTRUM_PALETTES.keys()), default="classic")
-    p.add_argument("--spectrum-free-style", choices=["hollow", "solid"], default="hollow")
-    p.add_argument("--tb-palette", choices=["signature", "red-shock", "soft-gallery"], default="signature")
-    p.add_argument("--sleep-hours", type=float, default=8.0)
-    p.add_argument("--screen-hours", type=float, default=4.0)
+    p.add_argument("--tb-palette", choices=list(TIME_BUDGET_PALETTES.keys()), default="signature")
+    p.add_argument("--sleep-hours", type=float, default=7.25, help="Daily sleep hours (default 7.25 = 7h 15m global avg, PNAS 2025)")
+    p.add_argument("--screen-hours", "--phone-hours", dest="screen_hours", type=float, default=3.75, help="Daily phone hours (default 3.75 = 3h 45m global avg, DataReportal 2025)")
     p.add_argument("--include-work", action="store_true")
     p.add_argument("--legend", choices=["none", "side", "top"], default="none")
     p.add_argument("--qr-url", default="", help="Optional short redirect URL (e.g. https://adoxa.app/p)")
@@ -739,8 +642,6 @@ def main():
         dob=args.dob,
         age=args.age,
         remaining_style=args.remaining_style,
-        spectrum_palette=args.spectrum_palette,
-        spectrum_free_style=args.spectrum_free_style,
         tb_palette=args.tb_palette,
         sleep_hours=args.sleep_hours,
         screen_hours=args.screen_hours,

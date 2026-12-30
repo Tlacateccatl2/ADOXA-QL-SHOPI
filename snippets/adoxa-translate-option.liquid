@@ -1,0 +1,75 @@
+{%- comment -%}
+  Adoxa — Display-only translation safety net for Gelato Spanish option names & values.
+  Used strictly for visible <legend>, <label>, and <option> text so underlying
+  Shopify variant IDs, <input value="...">, and Gelato fulfillment mappings are never altered.
+  @param {string} text - Raw option name or option value string.
+{%- endcomment -%}
+{%- liquid
+  assign raw_text = text | default: '' | strip
+  assign out_text = raw_text
+
+  if request.locale.iso_code != 'es' and raw_text != blank
+    assign key = raw_text | downcase
+    case key
+      when 'tamaño', 'tamano'
+        assign out_text = 'Size'
+      when 'marco'
+        assign out_text = 'Frame'
+      when 'color del marco'
+        assign out_text = 'Frame Color'
+      when 'color del colgador', 'colgador'
+        assign out_text = 'Hanger Color'
+      when 'montaje'
+        assign out_text = 'Assembly'
+      when 'orientación', 'orientacion'
+        assign out_text = 'Orientation'
+      when 'acabado', 'tipo de papel', 'papel'
+        assign out_text = 'Paper Finish'
+      when 'marco negro'
+        assign out_text = 'Black Frame'
+      when 'marco blanco'
+        assign out_text = 'White Frame'
+      when 'marco de madera', 'marco de madera natural'
+        assign out_text = 'Natural Wood Frame'
+      when 'marco de madera oscura'
+        assign out_text = 'Dark Wood Frame'
+      when 'marco de roble'
+        assign out_text = 'Oak Frame'
+      when 'marco metálico negro', 'marco metalico negro'
+        assign out_text = 'Black Metal Frame'
+      when 'marco metálico blanco', 'marco metalico blanco'
+        assign out_text = 'White Metal Frame'
+      when 'marco metálico dorado', 'marco metalico dorado'
+        assign out_text = 'Gold Metal Frame'
+      when 'marco metálico plateado', 'marco metalico plateado'
+        assign out_text = 'Silver Metal Frame'
+      when 'listo para colgar'
+        assign out_text = 'Ready to Hang'
+      when 'sin ensamblar'
+        assign out_text = 'Unassembled'
+      when 'madera', 'madera natural'
+        assign out_text = 'Natural Wood'
+      when 'madera oscura'
+        assign out_text = 'Dark Wood'
+      when 'madera negra'
+        assign out_text = 'Black Wood'
+      when 'madera blanca'
+        assign out_text = 'White Wood'
+      when 'negro'
+        assign out_text = 'Black'
+      when 'blanco'
+        assign out_text = 'White'
+      when 'dorado'
+        assign out_text = 'Gold'
+      when 'plateado'
+        assign out_text = 'Silver'
+      when 'mate'
+        assign out_text = 'Matte'
+      when 'semibrillante'
+        assign out_text = 'Semi-Gloss'
+      when 'brillante'
+        assign out_text = 'Gloss'
+    endcase
+  endif
+-%}
+{{- out_text | escape -}}

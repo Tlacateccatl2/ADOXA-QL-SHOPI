@@ -135,8 +135,21 @@
               {%- endif -%}
             </ul>
 
+            {%- liquid
+              assign tier_slug = 'paper'
+              if forloop.index == 2
+                assign tier_slug = 'hanger'
+              elsif forloop.index == 3
+                assign tier_slug = 'frame'
+              elsif forloop.index == 4
+                assign tier_slug = 'metal'
+              endif
+            -%}
+            {%- capture card_cta_href -%}
+              {%- render 'adoxa-resolve-tier-url', tier: tier_slug, configured_url: block.settings.cta_link, fallback_url: routes.all_products_collection_url -%}
+            {%- endcapture -%}
             <a
-              href="{{ block.settings.cta_link | default: routes.all_products_collection_url }}"
+              href="{{ card_cta_href | strip }}"
               class="adoxa-btn {% if block.settings.is_popular %}adoxa-btn--primary{% else %}adoxa-btn--secondary{% endif %} adoxa-btn--full"
             >
               {%- if is_es and forloop.index <= 4 -%}

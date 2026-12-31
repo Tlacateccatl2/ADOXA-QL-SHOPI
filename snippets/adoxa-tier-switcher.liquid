@@ -14,19 +14,65 @@
   assign tags_str = product.tags | join: ' '
   assign probe = product.title | append: ' ' | append: product.handle | append: ' ' | append: product.type | append: ' ' | append: tags_str | downcase
 
+  assign is_personalized_product = false
+  if template.suffix == 'personalized' or probe contains 'personaliz'
+    assign is_personalized_product = true
+  endif
+
   assign active_tier = 'paper'
-  if probe contains 'metal' or probe contains 'aluminum' or probe contains 'aluminium' or probe contains 'aluminio'
+  if probe contains 'metal' or probe contains 'metálic' or probe contains 'metalic' or probe contains 'aluminum' or probe contains 'aluminium' or probe contains 'aluminio'
     assign active_tier = 'metal'
-  elsif probe contains 'hanger' or probe contains 'colgador' or probe contains 'magnetic' or probe contains 'magnético'
+  elsif probe contains 'hanger' or probe contains 'colgador' or probe contains 'magnetic' or probe contains 'magnético' or probe contains 'magnetico'
     assign active_tier = 'hanger'
   elsif probe contains 'frame' or probe contains 'marco' or probe contains 'wood' or probe contains 'madera'
     assign active_tier = 'frame'
   endif
 
-  assign url_paper = block.settings.paper_link | default: '/collections/poster-paper'
-  assign url_hanger = block.settings.hanger_link | default: '/collections/wood-hanger'
-  assign url_frame = block.settings.frame_link | default: '/collections/wooden-frame'
-  assign url_metal = block.settings.metal_link | default: '/collections/metal-frame'
+  assign cfg_paper = block.settings.paper_link | default: '/collections/poster-paper'
+  assign cfg_hanger = block.settings.hanger_link | default: '/collections/wood-hanger'
+  assign cfg_frame = block.settings.frame_link | default: '/collections/wooden-frame'
+  assign cfg_metal = block.settings.metal_link | default: '/collections/metal-frame'
+-%}
+
+{%- capture url_paper -%}
+  {%- if active_tier == 'paper' -%}
+    {{- product.url -}}
+  {%- else -%}
+    {%- render 'adoxa-resolve-tier-url', tier: 'paper', configured_url: cfg_paper, prefer_personalized: is_personalized_product -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- capture url_hanger -%}
+  {%- if active_tier == 'hanger' -%}
+    {{- product.url -}}
+  {%- else -%}
+    {%- render 'adoxa-resolve-tier-url', tier: 'hanger', configured_url: cfg_hanger, prefer_personalized: is_personalized_product -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- capture url_frame -%}
+  {%- if active_tier == 'frame' -%}
+    {{- product.url -}}
+  {%- else -%}
+    {%- render 'adoxa-resolve-tier-url', tier: 'frame', configured_url: cfg_frame, prefer_personalized: is_personalized_product -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- capture url_metal -%}
+  {%- if active_tier == 'metal' -%}
+    {{- product.url -}}
+  {%- else -%}
+    {%- render 'adoxa-resolve-tier-url', tier: 'metal', configured_url: cfg_metal, prefer_personalized: is_personalized_product -%}
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- liquid
+  assign url_paper = url_paper | strip
+  assign url_hanger = url_hanger | strip
+  assign url_frame = url_frame | strip
+  assign url_metal = url_metal | strip
+  if is_es
+    assign coming_soon_label = 'Próximamente'
+  else
+    assign coming_soon_label = 'Coming Soon'
+  endif
 -%}
 
 <nav
@@ -48,60 +94,108 @@
   </div>
 
   <div class="adoxa-tier-switcher__grid">
-    <a
-      href="{{ url_paper }}"
-      class="adoxa-tier-pill{% if active_tier == 'paper' %} is-active{% endif %}"
-      {% if active_tier == 'paper' %}aria-current="page"{% endif %}
-    >
-      <span class="adoxa-tier-pill__name">{{ 'adoxa.tier_switcher.t1_name' | t }}</span>
-      <span class="adoxa-tier-pill__bottom">
-        <strong class="adoxa-tier-pill__price">
-          {%- if is_es -%}{{ 'adoxa.tier_switcher.t1_price' | t }}{%- else -%}{{ block.settings.paper_price | default: 'From $29' | escape }}{%- endif -%}
-        </strong>
-        <span class="adoxa-tier-pill__tag">{{ 'adoxa.tier_switcher.t1_tag' | t }}</span>
+    {%- if url_paper != blank -%}
+      <a
+        href="{{ url_paper }}"
+        class="adoxa-tier-pill{% if active_tier == 'paper' %} is-active{% endif %}"
+        {% if active_tier == 'paper' %}aria-current="page"{% endif %}
+      >
+        <span class="adoxa-tier-pill__name">{{ 'adoxa.tier_switcher.t1_name' | t }}</span>
+        <span class="adoxa-tier-pill__bottom">
+          <strong class="adoxa-tier-pill__price">
+            {%- if is_es -%}{{ 'adoxa.tier_switcher.t1_price' | t }}{%- else -%}{{ block.settings.paper_price | default: 'From $29' | escape }}{%- endif -%}
+          </strong>
+          <span class="adoxa-tier-pill__tag">{{ 'adoxa.tier_switcher.t1_tag' | t }}</span>
+        </span>
+      </a>
+    {%- else -%}
+      <span class="adoxa-tier-pill is-coming-soon" aria-disabled="true">
+        <span class="adoxa-tier-pill__name">{{ 'adoxa.tier_switcher.t1_name' | t }}</span>
+        <span class="adoxa-tier-pill__bottom">
+          <strong class="adoxa-tier-pill__price">
+            {%- if is_es -%}{{ 'adoxa.tier_switcher.t1_price' | t }}{%- else -%}{{ block.settings.paper_price | default: 'From $29' | escape }}{%- endif -%}
+          </strong>
+          <span class="adoxa-tier-pill__tag">{{ coming_soon_label }}</span>
+        </span>
       </span>
-    </a>
+    {%- endif -%}
 
-    <a
-      href="{{ url_hanger }}"
-      class="adoxa-tier-pill{% if active_tier == 'hanger' %} is-active{% endif %}"
-      {% if active_tier == 'hanger' %}aria-current="page"{% endif %}
-    >
-      <span class="adoxa-tier-pill__name">{{ 'adoxa.tier_switcher.t2_name' | t }}</span>
-      <span class="adoxa-tier-pill__bottom">
-        <strong class="adoxa-tier-pill__price">
-          {%- if is_es -%}{{ 'adoxa.tier_switcher.t2_price' | t }}{%- else -%}{{ block.settings.hanger_price | default: 'From $49' | escape }}{%- endif -%}
-        </strong>
-        <span class="adoxa-tier-pill__tag adoxa-tier-pill__tag--popular">{{ 'adoxa.tier_switcher.t2_tag' | t }}</span>
+    {%- if url_hanger != blank -%}
+      <a
+        href="{{ url_hanger }}"
+        class="adoxa-tier-pill{% if active_tier == 'hanger' %} is-active{% endif %}"
+        {% if active_tier == 'hanger' %}aria-current="page"{% endif %}
+      >
+        <span class="adoxa-tier-pill__name">{{ 'adoxa.tier_switcher.t2_name' | t }}</span>
+        <span class="adoxa-tier-pill__bottom">
+          <strong class="adoxa-tier-pill__price">
+            {%- if is_es -%}{{ 'adoxa.tier_switcher.t2_price' | t }}{%- else -%}{{ block.settings.hanger_price | default: 'From $49' | escape }}{%- endif -%}
+          </strong>
+          <span class="adoxa-tier-pill__tag adoxa-tier-pill__tag--popular">{{ 'adoxa.tier_switcher.t2_tag' | t }}</span>
+        </span>
+      </a>
+    {%- else -%}
+      <span class="adoxa-tier-pill is-coming-soon" aria-disabled="true">
+        <span class="adoxa-tier-pill__name">{{ 'adoxa.tier_switcher.t2_name' | t }}</span>
+        <span class="adoxa-tier-pill__bottom">
+          <strong class="adoxa-tier-pill__price">
+            {%- if is_es -%}{{ 'adoxa.tier_switcher.t2_price' | t }}{%- else -%}{{ block.settings.hanger_price | default: 'From $49' | escape }}{%- endif -%}
+          </strong>
+          <span class="adoxa-tier-pill__tag">{{ coming_soon_label }}</span>
+        </span>
       </span>
-    </a>
+    {%- endif -%}
 
-    <a
-      href="{{ url_frame }}"
-      class="adoxa-tier-pill{% if active_tier == 'frame' %} is-active{% endif %}"
-      {% if active_tier == 'frame' %}aria-current="page"{% endif %}
-    >
-      <span class="adoxa-tier-pill__name">{{ 'adoxa.tier_switcher.t3_name' | t }}</span>
-      <span class="adoxa-tier-pill__bottom">
-        <strong class="adoxa-tier-pill__price">
-          {%- if is_es -%}{{ 'adoxa.tier_switcher.t3_price' | t }}{%- else -%}{{ block.settings.frame_price | default: 'From $89' | escape }}{%- endif -%}
-        </strong>
-        <span class="adoxa-tier-pill__tag">{{ 'adoxa.tier_switcher.t3_tag' | t }}</span>
+    {%- if url_frame != blank -%}
+      <a
+        href="{{ url_frame }}"
+        class="adoxa-tier-pill{% if active_tier == 'frame' %} is-active{% endif %}"
+        {% if active_tier == 'frame' %}aria-current="page"{% endif %}
+      >
+        <span class="adoxa-tier-pill__name">{{ 'adoxa.tier_switcher.t3_name' | t }}</span>
+        <span class="adoxa-tier-pill__bottom">
+          <strong class="adoxa-tier-pill__price">
+            {%- if is_es -%}{{ 'adoxa.tier_switcher.t3_price' | t }}{%- else -%}{{ block.settings.frame_price | default: 'From $89' | escape }}{%- endif -%}
+          </strong>
+          <span class="adoxa-tier-pill__tag">{{ 'adoxa.tier_switcher.t3_tag' | t }}</span>
+        </span>
+      </a>
+    {%- else -%}
+      <span class="adoxa-tier-pill is-coming-soon" aria-disabled="true">
+        <span class="adoxa-tier-pill__name">{{ 'adoxa.tier_switcher.t3_name' | t }}</span>
+        <span class="adoxa-tier-pill__bottom">
+          <strong class="adoxa-tier-pill__price">
+            {%- if is_es -%}{{ 'adoxa.tier_switcher.t3_price' | t }}{%- else -%}{{ block.settings.frame_price | default: 'From $89' | escape }}{%- endif -%}
+          </strong>
+          <span class="adoxa-tier-pill__tag">{{ coming_soon_label }}</span>
+        </span>
       </span>
-    </a>
+    {%- endif -%}
 
-    <a
-      href="{{ url_metal }}"
-      class="adoxa-tier-pill{% if active_tier == 'metal' %} is-active{% endif %}"
-      {% if active_tier == 'metal' %}aria-current="page"{% endif %}
-    >
-      <span class="adoxa-tier-pill__name">{{ 'adoxa.tier_switcher.t4_name' | t }}</span>
-      <span class="adoxa-tier-pill__bottom">
-        <strong class="adoxa-tier-pill__price">
-          {%- if is_es -%}{{ 'adoxa.tier_switcher.t4_price' | t }}{%- else -%}{{ block.settings.metal_price | default: 'From $99' | escape }}{%- endif -%}
-        </strong>
-        <span class="adoxa-tier-pill__tag adoxa-tier-pill__tag--accent">{{ 'adoxa.tier_switcher.t4_tag' | t }}</span>
+    {%- if url_metal != blank -%}
+      <a
+        href="{{ url_metal }}"
+        class="adoxa-tier-pill{% if active_tier == 'metal' %} is-active{% endif %}"
+        {% if active_tier == 'metal' %}aria-current="page"{% endif %}
+      >
+        <span class="adoxa-tier-pill__name">{{ 'adoxa.tier_switcher.t4_name' | t }}</span>
+        <span class="adoxa-tier-pill__bottom">
+          <strong class="adoxa-tier-pill__price">
+            {%- if is_es -%}{{ 'adoxa.tier_switcher.t4_price' | t }}{%- else -%}{{ block.settings.metal_price | default: 'From $99' | escape }}{%- endif -%}
+          </strong>
+          <span class="adoxa-tier-pill__tag adoxa-tier-pill__tag--accent">{{ 'adoxa.tier_switcher.t4_tag' | t }}</span>
+        </span>
+      </a>
+    {%- else -%}
+      <span class="adoxa-tier-pill is-coming-soon" aria-disabled="true">
+        <span class="adoxa-tier-pill__name">{{ 'adoxa.tier_switcher.t4_name' | t }}</span>
+        <span class="adoxa-tier-pill__bottom">
+          <strong class="adoxa-tier-pill__price">
+            {%- if is_es -%}{{ 'adoxa.tier_switcher.t4_price' | t }}{%- else -%}{{ block.settings.metal_price | default: 'From $99' | escape }}{%- endif -%}
+          </strong>
+          <span class="adoxa-tier-pill__tag">{{ coming_soon_label }}</span>
+        </span>
       </span>
-    </a>
+    {%- endif -%}
   </div>
 </nav>

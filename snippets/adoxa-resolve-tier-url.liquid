@@ -1,0 +1,100 @@
+{%- comment -%}
+  Adoxa — Safe & Auto-Discovering Tier / Collection URL Resolver
+  1. Validates explicit /products/<handle> or /collections/<handle> settings against live store objects.
+  2. If the configured link does not exist yet, scans collections.all.products to auto-discover
+     a live published matching product for that tier/edition (e.g. Metal Frame as soon as it's published).
+  3. Returns empty string (or fallback_url) instead of a 404 link when nothing is published yet.
+
+  @param {string} tier - 'paper' | 'hanger' | 'frame' | 'metal' | 'edition'
+  @param {string} configured_url - Configured URL from section/block settings
+  @param {boolean} [prefer_personalized] - Match personalized products instead of blank products
+  @param {string} [fallback_url] - Optional fallback URL (e.g. routes.all_products_collection_url)
+{%- endcomment -%}
+{%- liquid
+  assign resolved_url = ''
+  assign raw_url = configured_url | default: '' | strip
+
+  if raw_url != blank
+    if raw_url contains '/products/'
+      assign prod_handle = raw_url | split: '/products/' | last | split: '?' | first | split: '#' | first | split: '/' | first
+      assign matched_prod = all_products[prod_handle]
+      if matched_prod != blank and matched_prod.id != blank
+        assign resolved_url = matched_prod.url
+      endif
+    elsif raw_url contains '/collections/'
+      assign col_handle = raw_url | split: '/collections/' | last | split: '?' | first | split: '#' | first | split: '/' | first
+      if col_handle == 'all'
+        assign resolved_url = routes.all_products_collection_url
+      else
+        assign matched_col = collections[col_handle]
+        if matched_col != blank and matched_col.id != blank and matched_col.products_count > 0
+          assign resolved_url = matched_col.url
+        endif
+      endif
+    else
+      assign resolved_url = raw_url
+    endif
+  endif
+
+  if resolved_url == blank and tier != blank
+    assign want_pers = false
+    if prefer_personalized == true
+      assign want_pers = true
+    endif
+
+    assign best_match = ''
+    assign any_match = ''
+
+    for p in collections.all.products
+      assign p_tags = p.tags | join: ' '
+      assign p_probe = p.title | append: ' ' | append: p.handle | append: ' ' | append: p.type | append: ' ' | append: p_tags | downcase
+
+      assign p_is_pers = false
+      if p.template_suffix == 'personalized' or p_probe contains 'personaliz'
+        assign p_is_pers = true
+      endif
+
+      if p_is_pers != want_pers
+        continue
+      endif
+
+      if tier == 'edition'
+        if any_match == blank
+          assign any_match = p.url
+        endif
+        continue
+      endif
+
+      assign p_tier = 'paper'
+      if p_probe contains 'metal' or p_probe contains 'metálic' or p_probe contains 'metalic' or p_probe contains 'aluminum' or p_probe contains 'aluminium' or p_probe contains 'aluminio'
+        assign p_tier = 'metal'
+      elsif p_probe contains 'hanger' or p_probe contains 'colgador' or p_probe contains 'magnetic' or p_probe contains 'magnético' or p_probe contains 'magnetico'
+        assign p_tier = 'hanger'
+      elsif p_probe contains 'frame' or p_probe contains 'marco' or p_probe contains 'wood' or p_probe contains 'madera'
+        assign p_tier = 'frame'
+      endif
+
+      if p_tier == tier
+        if any_match == blank
+          assign any_match = p.url
+        endif
+        if p_probe contains 'matte' or p_probe contains 'mate'
+          if best_match == blank
+            assign best_match = p.url
+          endif
+        endif
+      endif
+    endfor
+
+    if best_match != blank
+      assign resolved_url = best_match
+    elsif any_match != blank
+      assign resolved_url = any_match
+    endif
+  endif
+
+  if resolved_url == blank and fallback_url != blank
+    assign resolved_url = fallback_url
+  endif
+-%}
+{{- resolved_url | strip -}}

@@ -34,6 +34,11 @@
           <p class="adoxa-hero__subcopy">{{ section.settings.subcopy | escape }}</p>
         {%- endif -%}
 
+        {%- capture hero_sec_href -%}
+          {%- render 'adoxa-resolve-tier-url', tier: 'edition', configured_url: section.settings.secondary_cta_link, prefer_personalized: true, fallback_url: routes.all_products_collection_url -%}
+        {%- endcapture -%}
+        {%- assign hero_sec_href = hero_sec_href | strip -%}
+
         <div class="adoxa-hero__actions">
           <a
             href="{{ section.settings.primary_cta_link | default: routes.all_products_collection_url }}"
@@ -46,7 +51,7 @@
             {%- endif -%}
           </a>
           <a
-            href="{{ section.settings.secondary_cta_link | default: routes.all_products_collection_url }}"
+            href="{{ hero_sec_href }}"
             class="adoxa-btn adoxa-btn--secondary"
           >
             {%- if is_es -%}
@@ -58,6 +63,10 @@
         </div>
 
         {%- if section.settings.show_price_ladder -%}
+          {%- capture hero_t1_href -%}{%- render 'adoxa-resolve-tier-url', tier: 'paper', configured_url: section.settings.tier_1_link, fallback_url: '#adoxa-tiers' -%}{%- endcapture -%}
+          {%- capture hero_t2_href -%}{%- render 'adoxa-resolve-tier-url', tier: 'hanger', configured_url: section.settings.tier_2_link, fallback_url: '#adoxa-tiers' -%}{%- endcapture -%}
+          {%- capture hero_t3_href -%}{%- render 'adoxa-resolve-tier-url', tier: 'frame', configured_url: section.settings.tier_3_link, fallback_url: '#adoxa-tiers' -%}{%- endcapture -%}
+          {%- capture hero_t4_href -%}{%- render 'adoxa-resolve-tier-url', tier: 'metal', configured_url: section.settings.tier_4_link, fallback_url: '#adoxa-tiers' -%}{%- endcapture -%}
           <div class="adoxa-hero__tiers" aria-label="{{ 'adoxa.home.hero.tiers_aria' | t }}">
             <span class="adoxa-hero__tiers-label">
               {%- if is_es -%}
@@ -67,19 +76,19 @@
               {%- endif -%}
             </span>
             <div class="adoxa-hero__tiers-grid">
-              <a href="{{ section.settings.tier_1_link | default: '#adoxa-tiers' }}" class="adoxa-hero-tier">
+              <a href="{{ hero_t1_href | strip }}" class="adoxa-hero-tier">
                 <span class="adoxa-hero-tier__name">{{ 'adoxa.home.hero.tier_1_name' | t }}</span>
                 <strong class="adoxa-hero-tier__price">{{ 'adoxa.home.hero.tier_1_price' | t }}</strong>
               </a>
-              <a href="{{ section.settings.tier_2_link | default: '#adoxa-tiers' }}" class="adoxa-hero-tier adoxa-hero-tier--popular">
+              <a href="{{ hero_t2_href | strip }}" class="adoxa-hero-tier adoxa-hero-tier--popular">
                 <span class="adoxa-hero-tier__name">{{ 'adoxa.home.hero.tier_2_name' | t }}</span>
                 <strong class="adoxa-hero-tier__price">{{ 'adoxa.home.hero.tier_2_price' | t }}</strong>
               </a>
-              <a href="{{ section.settings.tier_3_link | default: '#adoxa-tiers' }}" class="adoxa-hero-tier">
+              <a href="{{ hero_t3_href | strip }}" class="adoxa-hero-tier">
                 <span class="adoxa-hero-tier__name">{{ 'adoxa.home.hero.tier_3_name' | t }}</span>
                 <strong class="adoxa-hero-tier__price">{{ 'adoxa.home.hero.tier_3_price' | t }}</strong>
               </a>
-              <a href="{{ section.settings.tier_4_link | default: '#adoxa-tiers' }}" class="adoxa-hero-tier">
+              <a href="{{ hero_t4_href | strip }}" class="adoxa-hero-tier">
                 <span class="adoxa-hero-tier__name">{{ 'adoxa.home.hero.tier_4_name' | t }}</span>
                 <strong class="adoxa-hero-tier__price">{{ 'adoxa.home.hero.tier_4_price' | t }}</strong>
               </a>

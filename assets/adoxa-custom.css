@@ -1790,6 +1790,17 @@ dialog.adoxa-modal::backdrop {
   color: var(--adoxa-canvas);
 }
 
+.adoxa-tier-pill.is-coming-soon {
+  opacity: 0.62;
+  cursor: default;
+  border-style: dashed;
+}
+
+.adoxa-tier-pill.is-coming-soon:hover {
+  border-color: var(--adoxa-border-strong);
+  background-color: var(--adoxa-canvas);
+}
+
 .adoxa-tier-pill__name {
   font-size: 12.5px;
   font-weight: 600;

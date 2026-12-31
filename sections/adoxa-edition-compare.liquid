@@ -106,8 +106,11 @@
             <li>{{ 'adoxa.home.editions.personalized_b4' | t }}</li>
           </ul>
 
+          {%- capture ed_pers_href -%}
+            {%- render 'adoxa-resolve-tier-url', tier: 'edition', configured_url: section.settings.personalized_link, prefer_personalized: true, fallback_url: routes.all_products_collection_url -%}
+          {%- endcapture -%}
           <a
-            href="{{ section.settings.personalized_link | default: routes.all_products_collection_url }}"
+            href="{{ ed_pers_href | strip }}"
             class="adoxa-btn adoxa-btn--light adoxa-btn--full"
           >
             {%- if is_es -%}
@@ -274,8 +277,11 @@
             <li>{{ 'adoxa.home.editions.blank_b4' | t }}</li>
           </ul>
 
+          {%- capture ed_blank_href -%}
+            {%- render 'adoxa-resolve-tier-url', tier: '', configured_url: section.settings.blank_link, fallback_url: routes.all_products_collection_url -%}
+          {%- endcapture -%}
           <a
-            href="{{ section.settings.blank_link | default: routes.all_products_collection_url }}"
+            href="{{ ed_blank_href | strip }}"
             class="adoxa-btn adoxa-btn--primary adoxa-btn--full"
           >
             {%- if is_es -%}

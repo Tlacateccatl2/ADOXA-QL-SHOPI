@@ -17,9 +17,9 @@
         "spec_3": "15-Sec Express Checkout",
         "show_price_ladder": true,
         "price_ladder_label": "4 Formats · Free Shipping Included",
-        "tier_1_link": "/collections/poster-paper",
-        "tier_2_link": "/collections/wood-hanger",
-        "tier_3_link": "/collections/wooden-frame",
+        "tier_1_link": "/products/classic-poster",
+        "tier_2_link": "/products/classic-matte-paper-poster-with-hanger",
+        "tier_3_link": "/products/classic-wooden-framed-poster-matte-paper",
         "tier_4_link": "/collections/metal-frame"
       }
     },
@@ -84,7 +84,7 @@
             "spec_2": "12×18″, 18×24″, 50×70 cm & 24×36″ sizes",
             "spec_3": "Ships rolled locally · Free tracked shipping",
             "cta_label": "Shop Poster Only",
-            "cta_link": "/collections/poster-paper"
+            "cta_link": "/products/classic-poster"
           }
         },
         "tier_hanger": {
@@ -101,7 +101,7 @@
             "spec_2": "Natural, Black, White & Dark Wood finishes",
             "spec_3": "Open paper surface · Free tracked shipping",
             "cta_label": "Shop Wood Hanger",
-            "cta_link": "/collections/wood-hanger"
+            "cta_link": "/products/classic-matte-paper-poster-with-hanger"
           }
         },
         "tier_frame": {
@@ -118,7 +118,7 @@
             "spec_2": "Shatterproof gallery plexiglass & wall hardware",
             "spec_3": "Ready to hang out of the box · Free shipping",
             "cta_label": "Shop Wooden Frame",
-            "cta_link": "/collections/wooden-frame"
+            "cta_link": "/products/classic-wooden-framed-poster-matte-paper"
           }
         },
         "tier_metal": {

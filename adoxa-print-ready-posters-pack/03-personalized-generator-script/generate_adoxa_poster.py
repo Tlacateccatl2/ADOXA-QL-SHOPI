@@ -45,12 +45,18 @@ except ImportError:
 
 BLEED_MM = 4.0
 
+# Exact 4 zero-redundancy Gelato combined metric/imperial sizes (plus CLI aliases)
 SIZES = {
-    "18x24in": {"trim_w": 457.2, "trim_h": 609.6},
-    "50x70cm": {"trim_w": 500.0, "trim_h": 700.0},
-    "24x36in": {"trim_w": 609.6, "trim_h": 914.4},
-    "60x90cm": {"trim_w": 600.0, "trim_h": 900.0},
+    "12x18in": {"trim_w": 304.8, "trim_h": 457.2, "file_tag": "12x18in-30x45cm"},
+    "18x24in": {"trim_w": 457.2, "trim_h": 609.6, "file_tag": "18x24in-45x60cm"},
+    "20x28in": {"trim_w": 500.0, "trim_h": 700.0, "file_tag": "20x28in-50x70cm"},
+    "24x36in": {"trim_w": 609.6, "trim_h": 914.4, "file_tag": "24x36in-60x90cm"},
+    # Backwards-compatible aliases
+    "50x70cm": {"trim_w": 500.0, "trim_h": 700.0, "file_tag": "20x28in-50x70cm"},
+    "60x90cm": {"trim_w": 609.6, "trim_h": 914.4, "file_tag": "24x36in-60x90cm"},
 }
+
+CANONICAL_SIZES = ["12x18in", "18x24in", "20x28in", "24x36in"]
 
 THEMES = {
     "light": {
@@ -275,22 +281,30 @@ def generate_poster(
     scale = trim_w / 457.2
     title_size_pt = round(23.0 * scale, 2)
     title_track_pt = round(4.6 * scale, 2)
-    footer_size_pt = round(11.5 * scale, 2)
+    footer_size_pt = max(8.2, round(11.5 * scale, 2))
     footer_track_pt = round(2.1 * scale, 2)
-    decade_size_pt = round(9.8 * scale, 2)
+    decade_size_pt = max(6.8, round(9.8 * scale, 2))
 
-    top_title_from_trim = max(50.0 if legend == "top" else 52.0, trim_h * (0.078 if legend == "top" else 0.080))
-    bottom_footer_from_trim = max(47.0, trim_h * 0.072)
+    # Hanger-safe top & bottom margins:
+    # 12x18in (457mm tall) uses 39-42mm safe zone (clears 30cm hanger ~22-25mm clamp cleanly);
+    # 18x24in+ uses >= 47mm bottom / >= 52mm top (clears 35mm large magnetic hanger clamp).
+    min_top = 41.0 if trim_h < 500.0 else (50.0 if legend == "top" else 52.0)
+    min_bot = 38.0 if trim_h < 500.0 else 47.0
+    top_title_from_trim = max(min_top, trim_h * (0.078 if legend == "top" else 0.080))
+    bottom_footer_from_trim = max(min_bot, trim_h * 0.072)
 
     title_y_mm = page_h - BLEED_MM - top_title_from_trim
     footer_y_mm = BLEED_MM + bottom_footer_from_trim
 
-    gap_below_title = max(24.0 if legend == "top" else 18.0, trim_h * (0.040 if legend == "top" else 0.029))
-    gap_above_footer = max(18.0, trim_h * 0.030)
+    min_gap_top = (16.0 if legend == "top" else 12.5) if trim_h < 500.0 else (24.0 if legend == "top" else 18.0)
+    min_gap_bot = 12.5 if trim_h < 500.0 else 18.0
+    gap_below_title = max(min_gap_top, trim_h * (0.040 if legend == "top" else 0.029))
+    gap_above_footer = max(min_gap_bot, trim_h * 0.030)
     grid_top_mm = title_y_mm - gap_below_title
     grid_bot_mm = footer_y_mm + gap_above_footer
     avail_h_mm = grid_top_mm - grid_bot_mm
-    avail_w_mm = trim_w - 2 * max(44.0, trim_w * 0.115)
+    min_side = 34.0 if trim_w < 360.0 else 44.0
+    avail_w_mm = trim_w - 2 * max(min_side, trim_w * 0.115)
 
     cols, rows = 52, years
     total_weeks = cols * rows
@@ -390,7 +404,7 @@ def generate_poster(
         mid_end_week = total_weeks
         late_end_week = total_weeks
 
-    hollow_stroke_pt = max(0.78, round(theme["blank_hollow_pt"] * scale, 2))
+    hollow_stroke_pt = max(0.66, round(theme["blank_hollow_pt"] * scale, 2))
     cap_h_mm = (decade_size_pt * 0.716) / mm
 
     # Optional Top Micro-Legend
@@ -521,10 +535,10 @@ def generate_poster(
 
     # Optional Right-Margin Vertical Legend (balances left decade rail, 100% frame-safe)
     if legend == "side" and legend_items:
-        leg_x_mm = grid_x1_mm + max(8.5, cell_mm * 1.9)
+        leg_x_mm = grid_x1_mm + max(5.2 if trim_w < 360.0 else 8.5, cell_mm * 1.75)
         swatch_mm = cell_mm * 0.92
-        row_step_mm = max(7.2, cell_mm * 1.65)
-        leg_font_pt = round(8.4 * scale, 2)
+        row_step_mm = max(5.0 if trim_w < 360.0 else 7.2, cell_mm * 1.65)
+        leg_font_pt = max(6.0, round(8.4 * scale, 2))
         leg_track_pt = round(1.4 * scale, 2)
         leg_cap_mm = (leg_font_pt * 0.716) / mm
 
@@ -532,7 +546,7 @@ def generate_poster(
             sy_mm = grid_y_top_mm - idx * row_step_mm - swatch_mm
             c.saveState()
             if is_hollow:
-                sw_pt = max(0.75, 0.88 * scale)
+                sw_pt = max(0.62, 0.88 * scale)
                 c.setStrokeColor(HexColor(col_hex))
                 c.setLineWidth(sw_pt)
                 ins = sw_pt / 2.0
@@ -542,7 +556,7 @@ def generate_poster(
                 c.roundRect(leg_x_mm * mm, sy_mm * mm, swatch_mm * mm, swatch_mm * mm, swatch_mm * mm * 0.16, stroke=0, fill=1)
             c.restoreState()
 
-            txt_x_mm = leg_x_mm + swatch_mm + max(2.6, 2.8 * scale)
+            txt_x_mm = leg_x_mm + swatch_mm + max(1.8, 2.8 * scale)
             txt_y_mm = sy_mm + (swatch_mm - leg_cap_mm) / 2.0
             draw_tracked_text(c, lbl, txt_x_mm * mm, txt_y_mm * mm, font_reg, leg_font_pt, leg_track_pt, theme["legend_text"], align="left")
 

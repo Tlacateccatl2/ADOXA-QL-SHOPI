@@ -45,18 +45,20 @@ except ImportError:
 
 BLEED_MM = 4.0
 
-# Exact 4 zero-redundancy Gelato combined metric/imperial sizes (plus CLI aliases)
+# Exact 5 zero-redundancy paired metric/imperial sizes (plus CLI aliases)
 SIZES = {
     "12x18in": {"trim_w": 304.8, "trim_h": 457.2, "file_tag": "12x18in-30x45cm"},
     "18x24in": {"trim_w": 457.2, "trim_h": 609.6, "file_tag": "18x24in-45x60cm"},
     "20x28in": {"trim_w": 500.0, "trim_h": 700.0, "file_tag": "20x28in-50x70cm"},
     "24x36in": {"trim_w": 609.6, "trim_h": 914.4, "file_tag": "24x36in-60x90cm"},
+    "36x48in": {"trim_w": 914.4, "trim_h": 1219.2, "file_tag": "36x48in-90x120cm"},
     # Backwards-compatible aliases
     "50x70cm": {"trim_w": 500.0, "trim_h": 700.0, "file_tag": "20x28in-50x70cm"},
     "60x90cm": {"trim_w": 609.6, "trim_h": 914.4, "file_tag": "24x36in-60x90cm"},
+    "90x120cm": {"trim_w": 914.4, "trim_h": 1219.2, "file_tag": "36x48in-90x120cm"},
 }
 
-CANONICAL_SIZES = ["12x18in", "18x24in", "20x28in", "24x36in"]
+CANONICAL_SIZES = ["12x18in", "18x24in", "20x28in", "24x36in", "36x48in"]
 
 THEMES = {
     "light": {
